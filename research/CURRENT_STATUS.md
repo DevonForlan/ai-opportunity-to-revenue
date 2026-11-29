@@ -54,3 +54,6 @@
 
 ## Phase 2（2026-11-17）
 判定 **HOLD**（非 GO、非 NO-GO）。審計推翻部分 Phase 1B 結論（20 筆 workflow purchase 為 RPA；internal-assistant 33→4；assessment 7→4）。私人買家嚴格證據天花板：真正私人且有金額=2。Pilot A/B（合成）完成：supportdesk PoC 21 測試通過，HELDOUT 0.80→0.833，危險方向錯誤 2/10；LLM 路徑未測。人工時間未量測，不計算 automation ratio。未滿足 Gate：#5 人工工時、#10 雇主/稅務/法律；需要使用者做 U1（雇主/稅務/收款）、U2（計時人機協作 run）、U4（客戶資料與 LLM 政策），之後才有 U3 獲客測試。未建立 product/ 規格。詳見 research/phase2_validation/00 與 18。PR 堆疊：#5（1A）→ #7（1B）→ Phase 2 PR；皆未 merge。
+
+## 解鎖工具包（2026-11-29）
+仍為 **HOLD**。新增 `research/phase2_validation/19_UNLOCK_KIT.md`：U2 改為指令 `supportdesk.cli timed-review`，自動計時，並交替分成手寫基準組與工具輔助組，所以基準不必另外量；U1 列出要問雇主與會計師的問題清單；U4 列出資料處理選項，建議 A（程式在客戶環境執行，LLM 由客戶帳號選用）。supportdesk 測試 21→26，全過。下一步由使用者執行 U2，並同時送出 U1 問題。

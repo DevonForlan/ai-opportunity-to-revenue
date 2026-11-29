@@ -116,6 +116,14 @@ class Store:
         row = self.db.execute("SELECT payload FROM results WHERE idem_key=?", (key,)).fetchone()
         return json.loads(row[0]) if row else None
 
+    def get_request_text(self, key: str) -> tuple[str, str]:
+        """Redacted subject/body only -- the raw text is never stored."""
+        row = self.db.execute("SELECT redacted_subject, redacted_body FROM requests WHERE idem_key=?",
+                              (key,)).fetchone()
+        if row is None:
+            raise KeyError(key)
+        return row[0], row[1]
+
     def set_status(self, key: str, status: str) -> None:
         res = self.get_result(key)
         if res is None:
