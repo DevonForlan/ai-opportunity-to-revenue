@@ -5,6 +5,7 @@ import hashlib
 import json
 import sqlite3
 import time
+from contextlib import contextmanager
 from typing import Callable, TypeVar
 
 T = TypeVar("T")
@@ -58,6 +59,30 @@ class Store:
         self.db = sqlite3.connect(path)
         self.db.executescript(SCHEMA)
         self.fail_next_writes = 0  # test hook: simulate transient failures
+        self._in_tx = False
+
+    # -- transactions ------------------------------------------------------------
+    @contextmanager
+    def transaction(self):
+        """All writes inside commit together or not at all (FIX Phase 3: a failed CRM/ticket
+        write used to leave a committed result behind, so a re-send was treated as a duplicate
+        and the ticket was never created)."""
+        if self._in_tx:  # nested: the outer transaction decides
+            yield
+            return
+        self._in_tx = True
+        try:
+            yield
+            self.db.commit()
+        except BaseException:
+            self.db.rollback()
+            raise
+        finally:
+            self._in_tx = False
+
+    def _commit(self) -> None:
+        if not self._in_tx:
+            self.db.commit()
 
     # -- audit -----------------------------------------------------------------
     def audit(self, event: str, key: str | None, detail: dict) -> str:
@@ -69,7 +94,7 @@ class Store:
             "INSERT INTO audit_log(ts,event,idem_key,detail,prev_hash,hash) VALUES (?,?,?,?,?,?)",
             (time.time(), event, key, body, prev, digest),
         )
-        self.db.commit()
+        self._commit()
         return digest
 
     def verify_audit_chain(self) -> bool:
@@ -102,7 +127,7 @@ class Store:
             (key, req.message_id, req.channel, sender_hash(req.sender), redacted_subject,
              redacted_body, req.received_at, time.time()),
         )
-        self.db.commit()
+        self._commit()
 
     def save_result(self, key: str, result) -> None:
         self._maybe_fail()
@@ -110,7 +135,7 @@ class Store:
             "INSERT OR REPLACE INTO results VALUES (?,?,?,?)",
             (key, json.dumps(result.to_dict(), ensure_ascii=False), result.status, time.time()),
         )
-        self.db.commit()
+        self._commit()
 
     def get_result(self, key: str) -> dict | None:
         row = self.db.execute("SELECT payload FROM results WHERE idem_key=?", (key,)).fetchone()
@@ -131,7 +156,7 @@ class Store:
         res["status"] = status
         self.db.execute("UPDATE results SET payload=?, status=?, updated_at=? WHERE idem_key=?",
                         (json.dumps(res, ensure_ascii=False), status, time.time(), key))
-        self.db.commit()
+        self._commit()
 
     def pending(self) -> list[dict]:
         rows = self.db.execute("SELECT idem_key,payload FROM results WHERE status IN ('pending_approval','escalated')")
@@ -145,18 +170,18 @@ class Store:
             "ON CONFLICT(idem_key) DO UPDATE SET status=excluded.status",
             (key, category, priority, order_id, status),
         )
-        self.db.commit()
+        self._commit()
 
     def add_dead_letter(self, reason: str, raw) -> None:
         preview = json.dumps(raw, ensure_ascii=False, default=str)[:200]
         self.db.execute("INSERT INTO dead_letters(reason,raw_preview,created_at) VALUES (?,?,?)",
                         (reason, preview, time.time()))
-        self.db.commit()
+        self._commit()
 
     def send(self, key: str, draft: str, approved_by: str) -> bool:
         cur = self.db.execute("INSERT OR IGNORE INTO outbox(idem_key,draft,approved_by,sent_at) VALUES (?,?,?,?)",
                               (key, draft, approved_by, time.time()))
-        self.db.commit()
+        self._commit()
         return cur.rowcount == 1
 
     def count(self, table: str) -> int:

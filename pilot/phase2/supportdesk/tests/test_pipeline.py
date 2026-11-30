@@ -170,14 +170,61 @@ class ReliabilityTests(unittest.TestCase):
         p.store.save_result = boom
         with self.assertRaises(TransientStoreError):
             p.process(raw)
-        self.assertEqual(p.store.count("requests"), 1)
+        # Phase 3: writes are one transaction, so the request row is rolled back too.
+        self.assertEqual(p.store.count("requests"), 0)
         self.assertEqual(p.store.count("results"), 0)
+        self.assertEqual(p.store.count("crm_tickets"), 0)
         p.store.save_result = orig
         out = p.process(raw)
         self.assertEqual(out["outcome"], "pending_approval")
         self.assertEqual(p.store.count("crm_tickets"), 1)
         self.assertEqual(p.store.count("results"), 1)
         self.assertEqual(p.store.count("requests"), 1)  # not duplicated
+
+
+class CrmCompletionTests(unittest.TestCase):
+    """Phase 3 fix: triage writes (request, result, CRM ticket, audit) must be all-or-nothing."""
+
+    def test_ticket_write_failure_does_not_strand_result(self):
+        p = fresh()
+        raw = mk(1, "Invoice", "Please send me the invoice.")
+        orig = p.store.upsert_ticket
+
+        def boom(*a, **k):
+            raise TransientStoreError("ticket write fails")
+        p.store.upsert_ticket = boom
+        with self.assertRaises(TransientStoreError):
+            p.process(raw)
+        p.store.upsert_ticket = orig
+        out = p.process(raw)
+        # Before the fix: outcome == "duplicate" and crm_tickets == 0 -> the ticket was never created.
+        self.assertEqual(out["outcome"], "pending_approval")
+        self.assertEqual(p.store.count("crm_tickets"), 1)
+        self.assertEqual(p.store.count("results"), 1)
+
+    def test_reject_closes_crm_ticket(self):
+        p = fresh()
+        key = p.process(mk(1, "Invoice", "Please send me the invoice."))["idem_key"]
+        p.reject(key, "qa", "wrong tone")
+        status = p.store.db.execute("SELECT status FROM crm_tickets WHERE idem_key=?", (key,)).fetchone()[0]
+        self.assertEqual(status, "needs_human_reply")
+
+    def test_approve_is_atomic(self):
+        p = fresh()
+        key = p.process(mk(1, "Invoice", "Please send me the invoice."))["idem_key"]
+        orig = p.store.upsert_ticket
+
+        def boom(*a, **k):
+            raise TransientStoreError("ticket write fails")
+        p.store.upsert_ticket = boom
+        with self.assertRaises(TransientStoreError):
+            p.approve(key, "qa")
+        p.store.upsert_ticket = orig
+        # Nothing half-done: not sent, still awaiting approval, can be approved again.
+        self.assertEqual(p.store.count("outbox"), 0)
+        self.assertEqual(p.store.get_result(key)["status"], "pending_approval")
+        self.assertEqual(p.approve(key, "qa"), {"sent": True})
+        self.assertTrue(p.store.verify_audit_chain())
 
 
 class RetrievalTests(unittest.TestCase):
