@@ -3,157 +3,429 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
-<title>Contact Audit for HubSpot</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-f3U4tSuS44X+CtDhEwdj+tFDZxfPdvTJY/BHarNkg6Q='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Contact Audit</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#5f5f5a;--line:#e2e2dc;--accent:#2f5d50;--accent-fg:#fff;
---high:#b3261e;--med:#9a5b00;--low:#3d6b3d;--warn-bg:#fff6e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#a3a39c;
---line:#33332f;--accent:#8fc5b2;--accent-fg:#10201b;--high:#ff8a80;--med:#ffb74d;--low:#a5d6a7;--warn-bg:#2b2410}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:980px;margin:0 auto;padding:24px 16px 64px}h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px}
-.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-#drop{border:2px dashed var(--line);border-radius:10px;padding:32px 16px;text-align:center;cursor:pointer}
-#drop.over{border-color:var(--accent)}label{display:block;font-size:14px;color:var(--muted);margin-top:12px}
-input[type=number],input[type=text]{width:100%;max-width:320px;padding:8px;border:1px solid var(--line);border-radius:6px;
-background:var(--card);color:var(--fg);font:inherit}button{background:var(--accent);color:var(--accent-fg);border:0;border-radius:6px;
-padding:9px 14px;font:inherit;cursor:pointer;margin:8px 8px 0 0}button[disabled]{opacity:.45;cursor:not-allowed}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi b{display:block;font-size:28px}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
-.sev-high{color:var(--high);font-weight:600}.sev-medium{color:var(--med);font-weight:600}.sev-low{color:var(--low)}
-.warn{background:var(--warn-bg);border-radius:8px;padding:12px;margin-top:12px}.ids{font-family:ui-monospace,monospace;font-size:13px;
-word-break:break-all;color:var(--muted)}.hidden{display:none}.table-wrap{overflow-x:auto}code{font-size:14px}
+:root{--bg:#f6f6f3;--card:#fff;--fg:#1b1b19;--muted:#55554f;--line:#8a8a82;--soft:#e4e4dd;--accent:#2f5d50;--accent-fg:#fff;
+--high:#b3261e;--med:#8a5200;--low:#3d6b3d;--warn-bg:#fff4d6;--ok-bg:#e6f2ea;--chip:#efefea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#b4b4ad;
+--line:#7c7c75;--soft:#33332f;--accent:#8fc5b2;--accent-fg:#10201b;--high:#ff8a80;--med:#ffb74d;--low:#a5d6a7;--warn-bg:#2f2710;
+--ok-bg:#16291f;--chip:#2a2a27}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:28px 0 10px}h3{font-size:17px;margin:0}
+.muted{color:var(--muted)}.small{font-size:14px}.card{background:var(--card);border:1px solid var(--soft);border-radius:12px;padding:16px;margin-top:12px}
+.privacy{background:var(--ok-bg);border-radius:10px;padding:10px 14px;margin-top:12px}
+.privacy summary{cursor:pointer;font-weight:600}
+button,.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;
+margin:6px 8px 0 0;text-decoration:none;display:inline-block}
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--line)}
+button.link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;margin:0}
+button[disabled]{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#drop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.tabs button{margin:0}
+.tabs button[aria-selected="false"]{background:var(--chip);color:var(--fg)}
+ol li{margin:4px 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--soft);vertical-align:top;font-size:15px}
+.table-wrap{overflow-x:auto}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer}
+#drop.over{border-color:var(--accent);background:var(--ok-bg)}
+.drop-mobile{display:none}
+@media (max-width:600px){.drop-desktop{display:none}.drop-mobile{display:inline}}
+label{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+input[type=number],input[type=text],select{width:100%;max-width:340px;padding:8px;border:1px solid var(--line);border-radius:8px;
+background:var(--card);color:var(--fg);font:inherit}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1 1 220px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}@media (max-width:600px){.kpis{grid-template-columns:1fr}}
+.kpi b{display:block;font-size:28px;line-height:1.2}
+.warn{background:var(--warn-bg);border-radius:10px;padding:12px 14px;margin-top:12px}
+.error{background:var(--warn-bg);border-left:4px solid var(--high);border-radius:8px;padding:12px 14px;margin-top:12px}
+.finding{border-left:5px solid var(--soft)}.finding.high{border-left-color:var(--high)}.finding.medium{border-left-color:var(--med)}.finding.low{border-left-color:var(--low)}
+.finding-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;background:var(--chip)}
+.badge.high{color:var(--high)}.badge.medium{color:var(--med)}.badge.low{color:var(--low)}
+.count{font-size:18px;font-weight:600;margin:6px 0}
+.ids{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--muted);word-break:normal;overflow-wrap:anywhere;
+max-height:220px;overflow:auto}
+.colcheck li{list-style:none;margin:2px 0}.colcheck ul{padding-left:0;columns:2;column-gap:24px}
+@media (max-width:600px){.colcheck ul{columns:1}}
+.ok{color:var(--low)}.miss{color:var(--high)}
+.hidden{display:none !important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.report-title{font-weight:600}
+footer{margin-top:32px;font-size:14px}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}.no-print,header .lang,#onboarding,#step2,#settings,#tier .actions,#tier .buy,#license-box,
+  #compare-controls,button{display:none !important}
+  .card{border:1px solid #999;break-inside:avoid}.finding{break-inside:avoid}.ids{max-height:none;overflow:visible}
+  .kpis{grid-template-columns:repeat(4,1fr)}a{color:#000}
+}
 </style>
 </head>
 <body>
 <main>
-  <h1>Contact Audit for HubSpot</h1>
-  <p class="muted">Find marketing contacts you are paying for but can never email, duplicates and data gaps —
-    in your browser. <b>Your file never leaves this computer</b>: this page makes no network requests.</p>
-
-  <section class="card">
-    <div id="drop" tabindex="0" role="button" aria-label="Choose a HubSpot contacts CSV export">
-      <b>Drop your HubSpot contacts export (.csv) here</b><br><span class="muted">or click to choose a file</span>
+  <header>
+    <div>
+      <h1 data-i18n="title">Contact Audit</h1>
+      <p class="muted" style="margin:0" data-i18n="subtitle"></p>
     </div>
-    <input id="file" type="file" accept=".csv,text/csv" class="hidden">
-    <label for="price">Your price per 1,000 marketing contacts per month (optional, from your HubSpot invoice)</label>
-    <input id="price" type="number" min="0" step="0.01" placeholder="e.g. 10">
-    <label for="days">Count a marketing contact as inactive after this many days without engagement</label>
-    <input id="days" type="number" min="30" step="1" value="365">
-    <details style="margin-top:12px"><summary>Which columns should I export?</summary>
-      <p class="muted">In HubSpot, export contacts with these properties (others are optional): Record ID, Email,
-        First name, Last name, Company name, Lifecycle stage, Contact owner, Marketing contact status,
-        Unsubscribed from all email, Email hard bounce reason, Last marketing email open date,
-        Last marketing email click date, Last activity date, Create date. Checks whose columns are missing are
-        shown as “not evaluated”, never as clean.</p></details>
+    <button id="lang" class="secondary lang" type="button" data-i18n="lang_toggle">中文</button>
+  </header>
+  <details class="privacy"><summary data-i18n="privacy"></summary><p class="small" style="margin:6px 0 0" data-i18n="privacy_more"></p></details>
+
+  <section id="onboarding" class="card" aria-labelledby="step1-h">
+    <details id="step1" open>
+      <summary><h2 id="step1-h" style="display:inline;margin:0" data-i18n="step1_h"></h2></summary>
+      <div class="tabs" role="tablist" style="margin-top:12px">
+        <button type="button" role="tab" id="tab-hubspot" aria-selected="true" aria-controls="pane-hubspot" data-i18n="step1_hubspot"></button>
+        <button type="button" role="tab" id="tab-mailchimp" aria-selected="false" aria-controls="pane-mailchimp" data-i18n="step1_mailchimp"></button>
+        <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="pane-other" data-i18n="step1_other"></button>
+      </div>
+      <div id="pane-hubspot" role="tabpanel" aria-labelledby="tab-hubspot">
+        <ol data-i18n-list="hs_steps"></ol><p class="small muted" data-i18n="hs_perm"></p>
+        <h3 data-i18n="columns_h"></h3>
+        <div class="table-wrap"><table class="small"><thead><tr data-i18n-row="col_head"></tr></thead><tbody id="col-table"></tbody></table></div>
+      </div>
+      <div id="pane-mailchimp" role="tabpanel" aria-labelledby="tab-mailchimp" class="hidden">
+        <ol data-i18n-list="mc_steps"></ol><p class="small muted" data-i18n="mc_note"></p>
+      </div>
+      <div id="pane-other" role="tabpanel" aria-labelledby="tab-other" class="hidden"><ol data-i18n-list="other_steps"></ol></div>
+    </details>
   </section>
 
-  <p id="error" class="warn hidden" role="alert"></p>
+  <section id="step2" class="card" aria-labelledby="step2-h">
+    <h2 id="step2-h" style="margin-top:0" data-i18n="step2_h"></h2>
+    <div id="drop" tabindex="0" role="button" aria-describedby="file-status">
+      <b class="drop-desktop" data-i18n="drop_main"></b><b class="drop-mobile" data-i18n="drop_mobile"></b><br>
+      <span class="muted drop-desktop"><span data-i18n="drop_or"></span> <u data-i18n="choose_file"></u></span>
+    </div>
+    <input id="file" type="file" multiple accept=".csv,.txt,.tsv,.zip,text/csv,application/zip" class="hidden">
+    <p id="file-status" class="small muted" role="status"></p>
+    <div id="file-list" class="small"></div>
+  </section>
 
-  <section id="results" class="hidden" aria-live="polite">
-    <h2>Results</h2>
+  <section id="settings" class="card" aria-labelledby="step3-h">
+    <details>
+      <summary><h2 id="step3-h" style="display:inline;margin:0" data-i18n="step3_h"></h2></summary>
+      <div class="row">
+        <div><label for="platform" data-i18n="platform_label"></label>
+          <select id="platform"><option value="auto" data-i18n="platform_auto"></option><option value="hubspot">HubSpot</option>
+            <option value="mailchimp">Mailchimp</option><option value="generic">Generic CSV</option></select>
+          <span id="platform-detected" class="small muted"></span></div>
+        <div><label for="encoding" data-i18n="encoding_label"></label>
+          <select id="encoding"><option value="auto" data-i18n="enc_auto"></option><option value="big5">Big5 (繁體中文)</option>
+            <option value="shift_jis">Shift_JIS (日本語)</option><option value="gb18030">GB18030 (简体中文)</option>
+            <option value="windows-1252">Windows-1252 (Western)</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="price" data-i18n="price_label"></label>
+          <input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 50">
+          <p class="small muted" style="margin:4px 0" data-i18n="price_help"></p></div>
+        <div><label for="block" data-i18n="block_label"></label>
+          <select id="block"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option>
+            <option value="custom" data-i18n="block_custom"></option></select>
+          <input id="block-custom" type="number" min="1" step="1" class="hidden" aria-label="Contacts per block">
+          <p class="small muted" style="margin:4px 0" data-i18n="block_help"></p></div>
+      </div>
+      <div class="row">
+        <div><label for="contracted" data-i18n="contracted_label"></label><input id="contracted" type="number" min="0" step="1"></div>
+        <div><label for="currency" data-i18n="currency_label"></label><input id="currency" type="text" maxlength="8" value="USD"></div>
+      </div>
+      <div class="row">
+        <div><label for="days" data-i18n="days_label"></label><input id="days" type="number" min="30" step="1" value="365">
+          <p id="days-msg" class="small muted hidden" style="margin:4px 0" data-i18n="days_min"></p></div>
+        <div><label for="report-for" data-i18n="report_for_label"></label><input id="report-for" type="text" maxlength="80" autocomplete="off"></div>
+      </div>
+    </details>
+  </section>
+
+  <div id="error" class="error hidden" role="alert"></div>
+
+  <section id="results" class="hidden" aria-labelledby="results-h">
+    <h2 id="results-h" tabindex="-1" data-i18n="results_h"></h2>
+    <p id="report-title" class="report-title"></p>
+    <div id="colcheck" class="card colcheck no-print"><h3 id="colcheck-h"></h3><ul id="colcheck-list"></ul></div>
+    <div id="coverage" class="warn hidden"></div>
     <div class="kpis">
-      <div class="card kpi"><b id="k-score">–</b><span class="muted">health score (heuristic)</span></div>
-      <div class="card kpi"><b id="k-removable">–</b><span class="muted">marketing contacts to downgrade</span></div>
-      <div class="card kpi"><b id="k-saving">–</b><span class="muted" id="k-saving-label">estimated monthly saving</span></div>
-      <div class="card kpi"><b id="k-contacts">–</b><span class="muted">contacts audited</span></div>
+      <div class="card kpi"><b id="k-removable"></b><span class="muted small" data-i18n="kpi_removable"></span></div>
+      <div class="card kpi"><b id="k-saving"></b><span class="muted small" id="k-saving-label"></span></div>
+      <div class="card kpi"><b id="k-score"></b><span class="muted small" data-i18n="kpi_score"></span>
+        <details class="small no-print"><summary>?</summary><span data-i18n="score_help"></span></details></div>
+      <div class="card kpi"><b id="k-contacts"></b><span class="muted small" data-i18n="kpi_contacts"></span></div>
     </div>
-    <p id="saving-note" class="muted"></p>
-    <div id="not-evaluated" class="warn hidden"></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Priority</th><th>Check</th><th>Affected</th><th>Share</th><th>What to do</th></tr></thead>
-      <tbody id="rows"></tbody></table></div>
-    <p id="issues" class="muted"></p>
+    <div id="notes" class="warn hidden"></div>
+    <p class="small muted" data-i18n="priority_help"></p>
+    <div id="findings"></div>
 
-    <h2>Full lists and fix file</h2>
-    <div class="card">
-      <p id="tier-msg" class="muted"></p>
-      <label for="license">License key</label>
-      <input id="license" type="text" autocomplete="off" spellcheck="false" placeholder="paste your key">
-      <button id="unlock">Unlock</button>
-      <div><button id="dl-json">Download results (JSON)</button><button id="dl-csv" disabled>Download fix list (CSV)</button></div>
+    <div id="saving-box" class="card hidden"><h3 data-i18n="saving_h"></h3><p id="saving-body"></p><ul id="saving-extra" class="small"></ul>
+      <ul class="small muted" data-i18n-list="saving_caveats"></ul></div>
+
+    <div id="compare" class="card"><h3 data-i18n="compare_h"></h3>
+      <p class="small muted" data-i18n="compare_help"></p>
+      <div id="compare-controls"><button id="compare-btn" type="button" class="secondary" data-i18n="compare_choose"></button>
+        <button id="compare-clear" type="button" class="secondary hidden" data-i18n="compare_clear"></button>
+        <input id="compare-file" type="file" multiple accept=".csv,.txt,.tsv,.zip,text/csv,application/zip" class="hidden"></div>
+      <div id="compare-out"></div>
     </div>
+
+    <section id="tier" class="card" aria-labelledby="tier-h">
+      <h3 id="tier-h" data-i18n="tier_h"></h3>
+      <p id="tier-msg"></p>
+      <ul id="tier-items" data-i18n-list="tier_paid_items"></ul>
+      <div class="buy"><span id="price-line" class="small"></span> <span id="buy" class="hidden"></span>
+        <span id="buy-unavailable" class="small muted hidden" data-i18n="buy_unavailable"></span></div>
+      <details id="license-box"><summary data-i18n="have_key"></summary>
+        <label for="license" data-i18n="license_label"></label>
+        <input id="license" type="text" autocomplete="off" spellcheck="false">
+        <button id="unlock" type="button" data-i18n="unlock"></button>
+        <p id="license-msg" class="small" aria-live="polite"></p></details>
+      <div class="actions">
+        <button id="dl-csv" type="button"></button>
+        <button id="dl-actions" type="button" class="secondary hidden" data-i18n="dl_actions"></button>
+        <button id="print" type="button" class="secondary" data-i18n="print"></button>
+        <button id="dl-json" type="button" class="link" data-i18n="dl_json"></button>
+      </div>
+      <p id="license-ref" class="small muted"></p>
+      <p id="free-print" class="small hidden" data-i18n="free_print"></p>
+    </section>
   </section>
-  <p class="muted" style="margin-top:32px;font-size:14px">Not affiliated with or endorsed by HubSpot. Engine <span id="ver"></span>.
-    Results are estimates; review before changing records.</p>
+  <p id="status" class="visually-hidden" role="status"></p>
+  <footer class="muted" id="footer"></footer>
 </main>
 <script>
 (() => {
 "use strict";
 const PUBLIC_KEY_JWK = null;
+const PRODUCT = {"price_display":null,"buy_url":null};
 const SELF_TEST = null;
+const BUILD_INFO = {"version":"0.2.0"};
 // RFC 4180 CSV parser: quoted fields, "" escapes, newlines inside quotes, BOM, CRLF/LF/CR.
-// Never throws on malformed input; problems are counted in `issues`.
+// The delimiter (, ; TAB |) is detected from the header line unless given. Never throws on malformed input;
+// problems are counted in `issues`.
 
-function parseCSV(text) {
+// Errors with a stable .code so the UI can show a translated message (engine messages stay English).
+function codedError(code, message) {
+  const err = new Error(message);
+  err.code = code;
+  return err;
+}
+
+function detectDelimiter(text) {
+  const counts = { ",": 0, ";": 0, "\t": 0, "|": 0 };
+  let inQuotes = false;
+  for (let i = 0; i < text.length && i < 100000; i++) {
+    const ch = text[i];
+    if (ch === '"') inQuotes = !inQuotes;
+    else if (!inQuotes && (ch === "\n" || ch === "\r")) break;
+    else if (!inQuotes && ch in counts) counts[ch]++;
+  }
+  let best = ",";
+  for (const d of [";", "\t", "|"]) if (counts[d] > counts[best]) best = d;
+  return best;
+}
+
+function parseCSV(text, opts = {}) {
   const issues = {};
   const note = (k, n = 1) => { issues[k] = (issues[k] || 0) + n; };
   if (typeof text !== "string") throw new TypeError("parseCSV expects a string");
   if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
-  const rows = [];
-  let row = [];
-  let field = "";
-  let i = 0;
-  let inQuotes = false;
+  const delim = opts.delimiter || detectDelimiter(text);
+  if (delim !== ",") note(delim === "\t" ? "delimiter_tab" : delim === ";" ? "delimiter_semicolon" : "delimiter_pipe");
+  // Fields are cut with slice() (no per-character string building). With opts.onRow(cells, rowNo) the records are
+  // streamed to the callback and not kept, so a large file is never held twice in memory.
+  const D = delim.charCodeAt(0), Q = 34, CR = 13, LF = 10;
   const n = text.length;
-  const endField = () => { row.push(field); field = ""; };
+  const onRow = opts.onRow || null;
+  const records = [];
+  let header = null;
+  let rowNo = 0;
+  let row = [];
   const endRow = () => {
-    endField();
-    if (!(row.length === 1 && row[0] === "")) rows.push(row); // skip blank lines
+    if (!(row.length === 1 && row[0] === "")) { // skip blank lines
+      if (!header) header = row.map((h) => h.trim());
+      else {
+        let cells = row;
+        if (cells.length !== header.length) {
+          note("row_width_mismatch");
+          cells = cells.length > header.length ? cells.slice(0, header.length)
+            : cells.concat(Array(header.length - cells.length).fill(""));
+        }
+        if (onRow) onRow(cells, rowNo++, header); else records.push(cells);
+      }
+    }
     row = [];
   };
+  let i = 0;
   while (i < n) {
-    const ch = text[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (text[i + 1] === '"') { field += '"'; i += 2; continue; }
-        inQuotes = false; i += 1; continue;
+    let field;
+    if (text.charCodeAt(i) === Q) {
+      let start = i + 1, j = start, parts = null;
+      for (;;) {
+        const q = text.indexOf('"', j);
+        if (q < 0) { note("unterminated_quote"); field = (parts ? parts.join("") : "") + text.slice(start); i = n; break; }
+        if (text.charCodeAt(q + 1) === Q) { (parts ||= []).push(text.slice(start, q + 1)); j = start = q + 2; continue; }
+        field = (parts ? parts.join("") : "") + text.slice(start, q);
+        i = q + 1;
+        break;
       }
-      field += ch; i += 1; continue;
+      // characters after the closing quote (malformed, e.g. "ab"c) are kept, as before
+      let k = i;
+      while (k < n) { const c = text.charCodeAt(k); if (c === D || c === CR || c === LF) break; if (c === Q) note("stray_quote"); k++; }
+      if (k > i) { field += text.slice(i, k); i = k; }
+    } else {
+      let j = i;
+      while (j < n) { const c = text.charCodeAt(j); if (c === D || c === CR || c === LF) break; if (c === Q) note("stray_quote"); j++; }
+      field = text.slice(i, j);
+      i = j;
     }
-    if (ch === '"') {
-      if (field === "") { inQuotes = true; } else { field += ch; note("stray_quote"); }
-      i += 1; continue;
-    }
-    if (ch === ",") { endField(); i += 1; continue; }
-    if (ch === "\r" || ch === "\n") {
-      endRow();
-      i += ch === "\r" && text[i + 1] === "\n" ? 2 : 1;
+    row.push(field);
+    if (i >= n) break;
+    const c = text.charCodeAt(i);
+    if (c === D) {
+      i++;
+      if (i >= n) row.push(""); // trailing delimiter at end of file
       continue;
     }
-    field += ch; i += 1;
+    endRow();
+    i += c === CR && text.charCodeAt(i + 1) === LF ? 2 : 1;
   }
-  if (inQuotes) note("unterminated_quote");
-  if (field !== "" || row.length) endRow();
-  if (!rows.length) return { header: [], records: [], issues };
-  const header = rows[0].map((h) => h.trim());
-  const records = [];
-  for (let r = 1; r < rows.length; r++) {
-    let cells = rows[r];
-    if (cells.length !== header.length) {
-      note("row_width_mismatch");
-      cells = cells.length > header.length ? cells.slice(0, header.length)
-        : cells.concat(Array(header.length - cells.length).fill(""));
-    }
-    records.push(cells);
-  }
-  return { header, records, issues };
+  if (row.length) endRow();
+  if (!header) return { header: [], records: [], issues, rowCount: 0 };
+  return { header, records, issues, rowCount: onRow ? rowNo : records.length };
 }
 
 function toCSV(rows) {
   const esc = (v) => {
     let s = v == null ? "" : String(v);
-    // Spreadsheet formula injection guard: a cell starting with = + - @ (or tab/CR) is prefixed with '.
-    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    // Spreadsheet formula injection guard: a cell starting with = + - @ (or tab/CR), including their full-width
+    // forms (checked after NFKC), is prefixed with '.
+    if (/^[=+\-@\t\r]/.test(s.slice(0, 2).normalize("NFKC"))) s = "'" + s;
     return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
   };
   return rows.map((r) => r.map(esc).join(",")).join("\r\n") + "\r\n";
 }
 
-// Header -> field mapping. Display labels VERIFIED against HubSpot's "default contact properties"
-// article (2026-11-30); internal names from HubSpot API docs. Matching is case/space-insensitive.
+// Date parsing for CRM exports. Accepts ISO 8601 (with or without time/zone/fraction), epoch milliseconds,
+// Y/M/D with "-", "/", "." or 年月日, D/M/Y or M/D/Y (order inferred per column, see inferDayFirst), and
+// English month names ("Jan 15, 2024", "15 January 2024"). Times are optional; AM/PM and 上午/下午 accepted.
+// Values without a zone are read as UTC (checks work at day precision). Returns a Date or null; never throws.
 
-const FIELD_ALIASES = {
+const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10,
+  nov: 11, dec: 12, january: 1, february: 2, march: 3, april: 4, june: 6, july: 7, august: 8, september: 9,
+  october: 10, november: 11, december: 12 };
+const TIME_PART = "(?:[ T]+(上午|下午)?\\s*(\\d{1,2}):(\\d{2})(?::(\\d{2})(\\.\\d+)?)?\\s*([AaPp][Mm])?)?";
+const RE_ISO = /^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2})(\.\d+)?)?)?\s*(Z|[+-]\d{2}:?\d{2})?$/;
+const RE_YMD = new RegExp("^(\\d{4})[/.](\\d{1,2})[/.](\\d{1,2})" + TIME_PART + "$");
+const RE_CJK = new RegExp("^(\\d{4})年(\\d{1,2})月(\\d{1,2})日?" + TIME_PART + "$");
+const RE_DMY = new RegExp("^(\\d{1,2})[/.-](\\d{1,2})[/.-](\\d{4})" + TIME_PART + "$");
+const RE_MON1 = new RegExp("^([A-Za-z]{3,9})\\.? (\\d{1,2}),? (\\d{4})" + TIME_PART + "$");
+const RE_MON2 = new RegExp("^(\\d{1,2})[ -]([A-Za-z]{3,9})\\.?[ -](\\d{4})" + TIME_PART + "$");
+
+function make(y, mo, d, h = 0, mi = 0, s = 0, ms = 0) {
+  if (mo < 1 || mo > 12 || d < 1 || d > 31 || h > 23 || mi > 59 || s > 59) return null;
+  const dt = new Date(Date.UTC(y, mo - 1, d, h, mi, s, ms));
+  // reject rolled-over dates such as 2026-02-31
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return dt;
+}
+
+function clock(m, i) { // m[i..i+5] = 上午/下午, h, mi, s, .frac, am/pm
+  if (m[i + 1] === undefined) return [0, 0, 0, 0];
+  let h = Number(m[i + 1]);
+  const pm = (m[i + 5] && m[i + 5].toLowerCase() === "pm") || m[i] === "下午";
+  const am = (m[i + 5] && m[i + 5].toLowerCase() === "am") || m[i] === "上午";
+  if ((pm || am) && (h < 1 || h > 12)) return null;
+  if (pm && h < 12) h += 12;
+  if (am && h === 12) h = 0;
+  const ms = m[i + 4] ? Math.round(Number("0" + m[i + 4]) * 1000) : 0;
+  return [h, Number(m[i + 2]), Number(m[i + 3] || 0), ms];
+}
+
+// dayFirst: true (D/M/Y), false (M/D/Y) or null (unknown: an ambiguous value such as 03/04/2024 returns null).
+function parseDate(v, dayFirst = null) {
+  const s = String(v ?? "").trim();
+  if (!s) return null;
+  if (/^\d{12,13}$/.test(s)) return new Date(Number(s));
+  let m = s.match(RE_ISO);
+  if (m) {
+    const [, y, mo, d, h, mi, se, frac, tz] = m;
+    if (!tz) return make(+y, +mo, +d, +(h || 0), +(mi || 0), +(se || 0), frac ? Math.round(Number("0" + frac) * 1000) : 0);
+    const base = make(+y, +mo, +d, +(h || 0), +(mi || 0), +(se || 0), frac ? Math.round(Number("0" + frac) * 1000) : 0);
+    if (!base) return null;
+    if (tz === "Z") return base;
+    const sign = tz[0] === "-" ? -1 : 1;
+    const digits = tz.replace(/[^0-9]/g, "");
+    const offset = sign * (Number(digits.slice(0, 2)) * 60 + Number(digits.slice(2)));
+    return new Date(base.getTime() - offset * 60000);
+  }
+  let t;
+  if ((m = s.match(RE_YMD)) || (m = s.match(RE_CJK))) {
+    if (!(t = clock(m, 4))) return null;
+    return make(+m[1], +m[2], +m[3], ...t);
+  }
+  if ((m = s.match(RE_DMY))) {
+    const a = +m[1], b = +m[2];
+    let df = dayFirst;
+    if (a > 12 && b <= 12) df = true; else if (b > 12 && a <= 12) df = false; else if (a === b) df = true;
+    if (df === null) return null;
+    if (!(t = clock(m, 4))) return null;
+    return df ? make(+m[3], b, a, ...t) : make(+m[3], a, b, ...t);
+  }
+  if ((m = s.match(RE_MON1))) {
+    const mo = MONTHS[m[1].toLowerCase()];
+    if (!mo || !(t = clock(m, 4))) return null;
+    return make(+m[3], mo, +m[2], ...t);
+  }
+  if ((m = s.match(RE_MON2))) {
+    const mo = MONTHS[m[2].toLowerCase()];
+    if (!mo || !(t = clock(m, 4))) return null;
+    return make(+m[3], mo, +m[1], ...t);
+  }
+  return null;
+}
+
+// Decide D/M/Y vs M/D/Y for one column from its values: any first part > 12 means day-first, any second part > 12
+// means month-first. Returns true / false / null (no evidence, or contradictory evidence).
+function inferDayFirst(values) {
+  let dayFirst = false, monthFirst = false;
+  for (const v of values) {
+    const m = String(v ?? "").trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-]\d{4}/);
+    if (!m) continue;
+    if (+m[1] > 12) dayFirst = true;
+    if (+m[2] > 12) monthFirst = true;
+    if (dayFirst && monthFirst) return null;
+  }
+  return dayFirst ? true : monthFirst ? false : null;
+}
+
+// GENERATED by tools/gen-hubspot-labels.mjs from research/phase4_launch/hubspot_schema.json — do not edit.
+// English labels and internal names: VERIFIED (HubSpot developer docs, 2026-11-30). Localized labels (zh_tw, ja,
+// de, fr, es): PARTIALLY VERIFIED (HubSpot knowledge-base pages, machine-translated). Not yet checked against a
+// real export.
+const HUBSPOT_LABELS = {"id":["hs_object_id","Record ID","記錄 ID","レコードID","Datensatz-ID","ID de fiche d'informations","ID del registro"],"email":["email","Email","電子郵件","Eメール","E-Mail","E-mail","Correo electrónico"],"firstname":["firstname","First Name","名字","名","Vorname","Prénom","Nombre"],"lastname":["lastname","Last Name","姓氏","姓","Nachname","Nom","Apellido"],"phone":["phone","Phone Number","電話號碼","電話番号","Telefonnummer","Numéro de téléphone","Número de teléfono"],"company":["company","Company Name","公司名稱","会社名","Unternehmensname","Nom de l'entreprise","Nombre de la empresa"],"lifecyclestage":["lifecyclestage","Lifecycle Stage","生命週期階段","ライフサイクルステージ","Lifecycle-Phase","Cycle de vie","Etapa del ciclo de vida"],"hubspot_owner_id":["hubspot_owner_id","Contact owner","聯絡人負責人","コンタクト担当者","Für Kontakt zuständiger Mitarbeiter","Propriétaire du contact","Propietario del contacto"],"hs_marketable_status":["hs_marketable_status","Marketing contact status","行銷聯絡人狀態","マーケティングコンタクトのステータス","Marketingkontaktstatus","Contact marketing","Estado del contacto de marketing"],"hs_marketable_until_renewal":["hs_marketable_until_renewal","Marketing contact until next update","行銷聯絡人至下次更新","次回の変更反映までのマーケティングコンタクト","Marketingkontakt bis zur nächsten Aktualisierung","Contact marketing jusqu'à la prochaine mise à jour"],"hs_email_optout":["hs_email_optout","Unsubscribed from all email","已取消訂閱所有電子郵件","すべてのEメールを配信解除済み","Von allen E-Mails abgemeldet","Désabonnement de tous les e-mails","Darse de baja de todo el correo electrónico"],"hs_email_hard_bounce_reason_enum":["hs_email_hard_bounce_reason_enum","Email hard bounce reason","電子郵件硬退信原因","Eメールハードバウンスの理由","Grund für Hard Bounce der E-Mail","Raison du rejet permanent de l'e-mail","Motivo del rebote duro del correo electrónico"],"hs_email_quarantined":["hs_email_quarantined","Email Address Quarantined"],"hs_email_bad_address":["hs_email_bad_address","Invalid email address","電子郵件地址無效","無効なEメールアドレス","Ungültige E-Mail-Adresse"],"hs_email_last_open_date":["hs_email_last_open_date","Last marketing email open date","最後一次行銷電子郵件開啟日期","マーケティングEメール前回開封日","Datum des letzten Öffnens einer Marketing-E-Mail","Date d'ouverture du dernier e-mail marketing"],"hs_email_last_click_date":["hs_email_last_click_date","Last marketing email click date","最後一次行銷電子郵件點擊日期","マーケティングEメール前回クリック日","Datum des letzten Klicks auf eine Marketing-E-Mail","Date du dernier clic effectué dans un e-mail marketing"],"notes_last_updated":["notes_last_updated","Last Activity Date","最後活動日期","前回のアクティビティー日","Datum der letzten Aktivität","Date de la dernière activité","Última fecha de actividad"],"notes_last_contacted":["notes_last_contacted","Last Contacted","最後聯絡時間","前回の連絡","Zuletzt kontaktiert"],"hs_last_sales_activity_timestamp":["hs_last_sales_activity_timestamp","Last Engagement Date","最後互動日期","前回のエンゲージメント日","Datum der letzten Interaktion","Date du dernier engagement","Última fecha de interacción"],"hs_sales_email_last_opened":["hs_sales_email_last_opened","Recent Sales Email Opened Date"],"hs_sales_email_last_clicked":["hs_sales_email_last_clicked","Recent Sales Email Clicked Date"],"hs_sales_email_last_replied":["hs_sales_email_last_replied","Recent Sales Email Replied Date"],"createdate":["createdate","Create Date","建立日期","作成日","Erstellungsdatum","Date de création","Fecha de creación"]};
+// Default (non-custom) HubSpot contact property labels; columns with these names are not counted by A6.
+const HUBSPOT_DEFAULT_LABELS = ["Annual Revenue","Average Pageviews","Bing click id","Brands","Broadcast Clicks","Buying Role","Campaign of last booking in meetings tool","Chat Assistant IQL Date","Chat Assistant Source","City","Close Date","Company Name","Company size","Contact creation legal basis source instance ID","Contact owner","Contact priority","Contact unworked","Country/Region","Country/Region Code","Create Date","Created by user ID","Cumulative time in \"Customer (Lifecycle Stage Pipeline)\"","Cumulative time in \"Evangelist (Lifecycle Stage Pipeline)\"","Cumulative time in \"Lead (Lifecycle Stage Pipeline)\"","Cumulative time in \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"","Cumulative time in \"Opportunity (Lifecycle Stage Pipeline)\"","Cumulative time in \"Other (Lifecycle Stage Pipeline)\"","Cumulative time in \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"","Cumulative time in \"Subscriber (Lifecycle Stage Pipeline)\"","Current Customer","Currently Enrolled in Prospecting Agent","Currently in Sequence","Customer Agent Lead Status","Date entered \"Customer (Lifecycle Stage Pipeline)\"","Date entered \"Evangelist (Lifecycle Stage Pipeline)\"","Date entered \"Lead (Lifecycle Stage Pipeline)\"","Date entered \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"","Date entered \"Opportunity (Lifecycle Stage Pipeline)\"","Date entered \"Other (Lifecycle Stage Pipeline)\"","Date entered \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"","Date entered \"Subscriber (Lifecycle Stage Pipeline)\"","Date entered current stage","Date exited \"Customer (Lifecycle Stage Pipeline)\"","Date exited \"Evangelist (Lifecycle Stage Pipeline)\"","Date exited \"Lead (Lifecycle Stage Pipeline)\"","Date exited \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"","Date exited \"Opportunity (Lifecycle Stage Pipeline)\"","Date exited \"Other (Lifecycle Stage Pipeline)\"","Date exited \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"","Date exited \"Subscriber (Lifecycle Stage Pipeline)\"","Date of birth","Date of first engagement","Date of last meeting booked in meetings tool","Days To Close","Degree","Description of first engagement","Domain to which registration email was sent","Email","Email address automated quarantine reason","Email address quarantine reason","Email Address Quarantined","Email Confirmed","Email Domain","Email hard bounce reason","Email live sourcing restricted","Email type","Employment change detected date","Employment Role","Employment Seniority","Employment Sub Role","Enrichment opt out","Enrichment opt out timestamp","Event Revenue","Facebook click id","Facebook Clicks","Fax Number","Field of study","First Closed Order ID","First Conversion","First Conversion Date","First Deal Created Date","First marketing email click date","First marketing email open date","First marketing email reply date","First marketing email send date","First Name","First Order Closed Date","First Page Seen","First Referring Site","First Touch Converting Campaign","Follower Count","Gender","Google ad click id","Google Plus Clicks","GPS Error","Graduation date","Has been enriched","HubSpot Owner Email (legacy)","HubSpot Owner Name (legacy)","HubSpot Score","HubSpot Team","ID of first engagement","Industry","Inferred Language Codes","Intent Signals active","Invalid email address","IP City","IP Country","IP Country Code","IP State Code/Region Code","IP State/Region","IP Timezone","Job change detected date","Job function","Job Title","Journey Stage","Klout Score","Last Activity Date","Last CES survey comment","Last CES survey date","Last CES survey rating","Last Contacted","Last CSAT survey comment","Last CSAT survey date","Last CSAT survey rating","Last Engagement Date","Last marketing email click date","Last marketing email name","Last marketing email open date","Last marketing email reply date","Last marketing email send date","Last Modified Date","Last Name","Last NPS survey comment","Last NPS survey date","Last NPS survey rating (deprecated)","Last Page Seen","Last Referring Site","Last sequence ended date","Last sequence enrolled","Last sequence enrolled date","Last Touch Converting Campaign","Latest Disqualified Lead Date","Latest NPS survey rating","Latest Open Lead Date","Latest Qualified Lead Date","Latest time in \"Customer (Lifecycle Stage Pipeline)\"","Latest time in \"Evangelist (Lifecycle Stage Pipeline)\"","Latest time in \"Lead (Lifecycle Stage Pipeline)\"","Latest time in \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"","Latest time in \"Opportunity (Lifecycle Stage Pipeline)\"","Latest time in \"Other (Lifecycle Stage Pipeline)\"","Latest time in \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"","Latest time in \"Subscriber (Lifecycle Stage Pipeline)\"","Latest Traffic Source","Latest Traffic Source Date","Latest Traffic Source Drill-Down 1","Latest Traffic Source Drill-Down 2","Latitude","Lead Rating","Lead response time","Lead Status","Legal basis for processing contact's data","Lifecycle Stage","Likelihood to close","LinkedIn Bio","LinkedIn click id","LinkedIn Clicks","LinkedIn Connections","LinkedIn URL","Longitude","Marital Status","Marketing contact status","Marketing contact status source name","Marketing contact status source type","Marketing contact until next update","Marketing email confirmation status","Marketing emails bounced","Marketing emails clicked","Marketing emails delivered","Marketing emails opened","Marketing emails replied","Medium of last booking in meetings tool","Member email","Member has accessed private content","Membership last private content access date","Membership Notes","Merged Contact IDs","Message","Military status","Mobile Phone Number","Most Recent Social Click","Next Activity Date","Number of Associated Deals","Number of Employees","Number of event completions","Number of Form Submissions","Number of Pageviews","Number of Sales Activities","Number of sequences enrolled","Number of Sessions","Number of times contacted","Number of Unique Forms Submitted","Original Traffic Source","Original Traffic Source Drill-Down 1","Original Traffic Source Drill-Down 2","Owner assigned date","Persona","Phone Number","Postal Code","Predictive Lead Score","Preferred language","Prospecting Agent Last Enrolled","Prospecting Agent Total Enrolled Count","Quarantined Emails","Recent Closed Order Date","Recent Conversion","Recent Conversion Date","Recent Deal Amount","Recent Deal Close Date","Recent Sales Email Clicked Date","Recent Sales Email Opened Date","Recent Sales Email Replied Date","Record ID","Record source","Record source detail 1","Record source detail 2","Record source detail 3","Registered At","Registered member","Registration Method","Relationship Status","Returning to office detected date","Salutation","School","Sends Since Last Engagement","Seniority","Shared teams","Shared users","Source of last booking in meetings tool","Start date","State/Region","State/Region Code","Status","Street Address","TikTok click id","Time between contact creation and deal close","Time between contact creation and deal creation","Time enrolled in registration follow up emails","Time First Seen","Time in current stage","Time Last Seen","Time of First Session","Time of Last Session","Time registration email was sent","Time to move from lead to customer","Time to move from marketing qualified lead to customer","Time to move from opportunity to customer","Time to move from sales qualified lead to customer","Time to move from subscriber to customer","Time Zone","Total Revenue","Twitter Bio","Twitter Clicks","Twitter Profile Photo","Twitter Username","Type of first engagement","Unsubscribed from all email","Updated by user ID","Website URL","WhatsApp Phone Number","Work email"];
+
+// Platform adapters: header aliases → canonical fields, platform detection, value interpretation and billing
+// rules. The audit engine (audit.js) only sees canonical fields, so adding a CRM means adding an adapter here.
+// Evidence for each alias table: research/phase4_launch/01_HUBSPOT_EXPORT_FORMAT.md (HubSpot),
+// 04_MULTI_CRM_EXPANSION.md + crm_export_schemas.json (Mailchimp, generic/Salesforce/Zoho labels).
+// Matching is case-, space- and full-width-insensitive (NFKC).
+
+
+// Canonical fields (names kept from HubSpot internal names for backward compatibility of results).
+const CANONICAL = ["id", "firstname", "lastname", "email", "phone", "company", "lifecyclestage",
+  "hubspot_owner_id", "hs_marketable_status", "hs_email_optout", "hs_email_hard_bounce_reason_enum",
+  "hs_email_last_open_date", "hs_email_last_click_date", "notes_last_updated", "createdate", "record_source",
+  "status", "unsub_time", "clean_time", "hs_marketable_until_renewal", "hs_email_quarantined", "hs_email_bad_address",
+  "notes_last_contacted", "hs_last_sales_activity_timestamp", "hs_sales_email_last_opened",
+  "hs_sales_email_last_clicked", "hs_sales_email_last_replied"];
+
+const HUBSPOT_BASE_ALIASES = {
   id: ["record id", "hs_object_id", "contact id", "id"],
   firstname: ["first name", "firstname"],
   lastname: ["last name", "lastname"],
@@ -169,87 +441,356 @@ const FIELD_ALIASES = {
   hs_email_last_click_date: ["last marketing email click date", "hs_email_last_click_date"],
   notes_last_updated: ["last activity date", "notes_last_updated"],
   createdate: ["create date", "createdate"],
+  record_source: ["record source", "hs_object_source_label", "original source", "original traffic source",
+    "hs_analytics_source"],
+};
+// Researched labels (incl. zh-TW/ja/de/fr/es, PARTIALLY VERIFIED) merged over the base list.
+const HUBSPOT_ALIASES = Object.fromEntries([...new Set([...Object.keys(HUBSPOT_BASE_ALIASES),
+  ...Object.keys(HUBSPOT_LABELS)])].map((k) => [k, [...(HUBSPOT_BASE_ALIASES[k] || []), ...(HUBSPOT_LABELS[k] || [])]]));
+// Standard HubSpot columns that no check uses (so they are not counted as "custom" in A6), plus label patterns that
+// HubSpot generates per pipeline stage or subscription type.
+const HUBSPOT_KNOWN_PATTERNS = [/^opted out of email:/, /^date entered /, /^date exited /, /^cumulative time in /,
+  /^latest time in /, /^became an? .* date$/, /^time in /, /^time to move from /];
+const HUBSPOT_KNOWN = [...HUBSPOT_DEFAULT_LABELS, "associated company", "associated company id", "job title", "city", "country/region",
+  "state/region", "lead status", "website url", "mobile phone number", "last modified date",
+  "original source drill-down 1", "original source drill-down 2", "latest source", "last engagement date",
+  "hs_lead_status", "jobtitle", "lastmodifieddate", "street address", "postal code", "industry",
+  "number of employees", "annual revenue", "time zone", "preferred language", "associated deal",
+  "first conversion", "recent conversion", "first conversion date", "recent conversion date"];
+
+const MAILCHIMP_ALIASES = {
+  id: ["leid", "euid"],
+  email: ["email address", "email"],
+  firstname: ["first name", "fname"],
+  lastname: ["last name", "lname"],
+  company: ["company"],
+  phone: ["phone number", "phone"],
+  createdate: ["optin_time", "confirm_time"],
+  status: ["status", "audience status"],
+  unsub_time: ["unsub_time"],
+  clean_time: ["clean_time"],
+};
+// Mailchimp system columns (names VERIFIED for OPTIN_TIME/CONFIRM_TIME/LEID/EUID/MEMBER_RATING/LAST_CHANGED;
+// the UNSUB_* and CLEAN_* names are UNVERIFIED and only used as hints).
+const MAILCHIMP_KNOWN = ["member_rating", "optin_ip", "confirm_ip", "latitude", "longitude", "gmtoff", "dstoff",
+  "timezone", "cc", "region", "last_changed", "notes", "tags", "unsub_campaign_title", "unsub_campaign_id",
+  "unsub_reason", "unsub_reason_other", "clean_campaign_title", "clean_campaign_id", "address", "birthday"];
+
+const GENERIC_ALIASES = {
+  id: ["id", "record id", "contact id", "lead id", "person id", "record id"],
+  email: ["email", "e-mail", "email address", "emailaddress", "mail", "電子郵件", "電子郵件地址", "メールアドレス"],
+  firstname: ["first name", "firstname", "first_name", "given name", "fname", "名", "名字"],
+  lastname: ["last name", "lastname", "last_name", "surname", "family name", "lname", "姓", "姓氏"],
+  company: ["company", "company name", "organization", "organisation", "account name", "account_name", "account",
+    "公司", "公司名稱", "会社名"],
+  hubspot_owner_id: ["owner", "contact owner", "lead owner", "record owner", "assigned to", "ownerid", "負責人"],
+  lifecyclestage: ["lifecycle stage", "stage", "lead status", "lead_status"],
+  createdate: ["created", "created date", "create date", "created at", "created time", "created_time",
+    "createddate", "date added", "建立日期", "建立時間"],
+  notes_last_updated: ["last activity", "last activity date", "last activity time", "last_activity_time",
+    "lastactivitydate", "last active", "last contacted", "最後活動日期"],
+  hs_email_optout: ["unsubscribed", "opt out", "email opt out", "email_opt_out", "hasoptedoutofemail", "opted out",
+    "do not email", "unsubscribed from all email"],
+  hs_email_hard_bounce_reason_enum: ["bounced", "email bounced", "hard bounce", "bounce reason", "isemailbounced",
+    "email bounced reason", "emailbouncedreason"],
+  hs_marketable_status: ["marketing contact", "marketing contact status", "marketing status"],
+  status: ["status", "subscription status", "email status", "subscriber status"],
+  phone: ["phone", "phone number", "mobile", "電話"],
 };
 
-// Columns that are standard HubSpot properties but not used by any check (not "custom").
-const KNOWN_OTHER = new Set(["associated company", "associated company id", "job title", "city", "country/region",
-  "state/region", "lead status", "original source", "website url", "mobile phone number", "last modified date"]);
+const normHeader = (h) => String(h ?? "").normalize("NFKC").replace(/^﻿/, "")
+  .replace(/[‘’ʼ]/g, "'").trim().toLowerCase().replace(/\s+/g, " ").replace(/\s*:$/, "");
 
-const normHeader = (h) => String(h).replace(/^﻿/, "").trim().toLowerCase().replace(/\s+/g, " ");
+const makeLookup = (aliases) => {
+  const m = new Map();
+  for (const [field, list] of Object.entries(aliases)) for (const a of list) if (!m.has(normHeader(a))) m.set(normHeader(a), field);
+  return m;
+};
 
-function mapHeader(header) {
-  const lookup = new Map();
-  for (const [field, aliases] of Object.entries(FIELD_ALIASES)) for (const a of aliases) lookup.set(a, field);
-  const fieldIndex = {};
+// Value helpers -----------------------------------------------------------------------------------------------
+const TRUE_WORDS = new Set(["true", "yes", "y", "1", "checked", "x", "是", "はい", "marketing contact", "marketing",
+  "行銷聯絡人", "マーケティングコンタクト"]);
+const FALSE_WORDS = new Set(["false", "no", "n", "0", "unchecked", "否", "いいえ", "none", "null", "n/a", "-", "--", "---", "(no value)"]);
+
+// Marketing status / boolean columns. "Non-marketing ..." (incl. "set to become non-marketing") is false.
+function isTrue(v) {
+  const s = String(v ?? "").normalize("NFKC").trim().toLowerCase();
+  if (!s || /^non[- ]?marketing/.test(s) || s.includes("非行銷") || s.includes("set to become")) return false;
+  return TRUE_WORDS.has(s);
+}
+// A bounce-reason style column: any non-empty value that is not an explicit "no".
+function isFlagged(v) {
+  const s = String(v ?? "").normalize("NFKC").trim().toLowerCase();
+  return !!s && !FALSE_WORDS.has(s);
+}
+
+function mailchimpStatus(c, fileName, override) {
+  if (override) return override;
+  const s = String(c.status || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (["subscribed", "unsubscribed", "cleaned", "nonsubscribed", "transactional", "archived", "pending"].includes(s))
+    return s === "transactional" ? "nonsubscribed" : s;
+  if (c.unsub_time) return "unsubscribed";
+  if (c.clean_time) return "cleaned";
+  const f = String(fileName || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (f.includes("unsubscribed")) return "unsubscribed";
+  if (f.includes("nonsubscribed")) return "nonsubscribed";
+  if (f.includes("cleaned")) return "cleaned";
+  if (f.includes("subscribed") || f.includes("members")) return "subscribed";
+  return null;
+}
+
+// Adapters ----------------------------------------------------------------------------------------------------
+// Each adapter: id, name, lookup, known (Set of non-custom headers), signature (header keys that identify it),
+// prepare(contact, ctx) → sets c.billable / c.optedOut / c.bounced / c.marketingKnown, billing description.
+const PLATFORMS = {
+  hubspot: {
+    id: "hubspot", name: "HubSpot",
+    lookup: makeLookup(HUBSPOT_ALIASES),
+    known: new Set(HUBSPOT_KNOWN.map(normHeader)),
+    knownPatterns: HUBSPOT_KNOWN_PATTERNS,
+    signature: ["id", "hs_marketable_status", "lifecyclestage", "hubspot_owner_id", "hs_email_optout",
+      "hs_email_hard_bounce_reason_enum", "hs_email_last_open_date", "hs_marketable_until_renewal"]
+      .flatMap((f) => HUBSPOT_ALIASES[f]).filter((a) => a !== "id").map(normHeader),
+    requiresId: true,
+    requiredFields: ["lifecyclestage", "hubspot_owner_id"],
+    billingField: "hs_marketable_status",
+    billing: "Marketing Hub bills by marketing contacts; HubSpot sells marketing contacts in tiers.",
+    removeAction: "Set as non-marketing contacts (no email can reach them).",
+    prepare(c) {
+      c.billable = isTrue(c.p.hs_marketable_status);
+      c.pending = c.billable && isTrue(c.p.hs_marketable_until_renewal); // already set to become non-marketing
+      c.optedOut = isTrue(c.p.hs_email_optout);
+      c.bounced = isFlagged(c.p.hs_email_hard_bounce_reason_enum) || isTrue(c.p.hs_email_quarantined) ||
+        isTrue(c.p.hs_email_bad_address);
+    },
+  },
+  mailchimp: {
+    id: "mailchimp", name: "Mailchimp",
+    lookup: makeLookup(MAILCHIMP_ALIASES),
+    known: new Set(MAILCHIMP_KNOWN.map(normHeader)),
+    signature: ["leid", "euid", "member_rating", "optin_time", "confirm_time", "last_changed"],
+    requiresId: false,
+    requiredFields: [],
+    billingField: null, // billable is derived from status
+    billing: "Mailchimp counts subscribed, unsubscribed and non-subscribed contacts toward your plan; archived " +
+      "and cleaned contacts do not count.",
+    removeAction: "Archive these contacts (archived contacts do not count toward your Mailchimp plan).",
+    prepare(c, ctx) {
+      const st = mailchimpStatus(c.p, ctx.fileName, ctx.fileStatus);
+      c.status = st;
+      if (!st) ctx.note("mailchimp_status_unknown");
+      c.billable = st === "subscribed" || st === "unsubscribed" || st === "nonsubscribed" || st === null;
+      c.optedOut = st === "unsubscribed";
+      c.bounced = false; // cleaned contacts are already non-billable
+    },
+  },
+  generic: {
+    id: "generic", name: "Generic CSV",
+    lookup: makeLookup(GENERIC_ALIASES),
+    known: new Set(["full name", "name", "title", "job title", "city", "country", "state", "address", "website",
+      "industry", "notes", "tags", "description", "姓名", "職稱"].map(normHeader)),
+    signature: [],
+    requiresId: false,
+    requiredFields: ["lifecyclestage", "hubspot_owner_id"],
+    billingField: "hs_marketable_status",
+    billing: "If your platform bills by contact count, unsubscribed and bounced contacts are usually paid for but " +
+      "unreachable. Check your platform's billing rules.",
+    removeAction: "Remove, archive or suppress these contacts according to your platform's billing rules.",
+    prepare(c, ctx) {
+      const st = String(c.p.status || "").toLowerCase();
+      c.optedOut = isTrue(c.p.hs_email_optout) || /unsub|opt.?out|退訂/.test(st);
+      c.bounced = isFlagged(c.p.hs_email_hard_bounce_reason_enum) || /bounce|cleaned|退信/.test(st);
+      c.billable = ctx.has("hs_marketable_status") ? isTrue(c.p.hs_marketable_status) : true;
+    },
+  },
+};
+
+function detectPlatform(header) {
+  const keys = header.map(normHeader);
+  const score = (p) => keys.filter((k) => p.signature.includes(k) || /^hs_/.test(k) && p.id === "hubspot").length;
+  const hs = score(PLATFORMS.hubspot), mc = score(PLATFORMS.mailchimp);
+  if (hs >= 2 && hs >= mc) return "hubspot";
+  if (mc >= 1) return "mailchimp";
+  if (keys.includes("record id") || keys.includes("hs_object_id")) return "hubspot";
+  return "generic";
+}
+
+function mapHeader(header, platformId = "hubspot") {
+  const platform = PLATFORMS[platformId] || PLATFORMS.generic;
+  const fieldIndex = Object.create(null);
   const custom = [];
   const duplicates = [];
   header.forEach((h, idx) => {
     const key = normHeader(h);
-    const field = lookup.get(key);
+    const field = platform.lookup.get(key);
     if (field) {
-      if (field in fieldIndex) duplicates.push(h); else fieldIndex[field] = idx;
-    } else if (key && !KNOWN_OTHER.has(key)) {
+      if (field in fieldIndex) duplicates.push(String(h)); else fieldIndex[field] = idx;
+    } else if (key && !platform.known.has(key) && !(platform.knownPatterns || []).some((re) => re.test(key))) {
       custom.push({ name: String(h).trim(), index: idx });
     }
   });
-  const missing = Object.keys(FIELD_ALIASES).filter((f) => !(f in fieldIndex));
-  return { fieldIndex, custom, missing, duplicateColumns: duplicates };
+  const relevant = Object.keys(Object.fromEntries([...platform.lookup.values()].map((f) => [f, 1])));
+  const missing = relevant.filter((f) => !(f in fieldIndex));
+  return { fieldIndex, custom, missing, duplicateColumns: duplicates, platform: platform.id };
 }
 
-// Value normalisation. Export value formats are NOT verified -> accept the plausible variants.
-function isTrue(v) {
-  const s = String(v ?? "").trim().toLowerCase();
-  if (!s || s.startsWith("non-marketing") || s.startsWith("non marketing")) return false;
-  return s === "true" || s === "yes" || s === "1" || s === "marketing contact" || s === "marketing";
+// File intake: byte sniffing, text decoding and a minimal ZIP reader (stored + deflate entries via the
+// platform's DecompressionStream). HubSpot e-mails large exports as .zip and Mailchimp exports a .zip with one
+// CSV per status, so unzipping locally removes a manual step. Nothing here touches the network.
+
+
+
+const SIG_ZIP = [0x50, 0x4b, 0x03, 0x04];
+const startsWith = (b, sig) => sig.every((x, i) => b[i] === x);
+
+function sniff(bytes) {
+  const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  if (startsWith(b, SIG_ZIP)) return "zip";
+  if (startsWith(b, [0xd0, 0xcf, 0x11, 0xe0])) return "xls";
+  if (startsWith(b, [0x25, 0x50, 0x44, 0x46])) return "pdf";
+  return "text";
 }
 
-// Audit engine (pure functions, no DOM, no network). Mirrors pilot/phase3/crm_audit (Python reference);
-// parity is enforced by tests/parity.test.mjs. Outputs carry record IDs and counts only.
+// Returns { text, encoding, note }. Order: BOM → UTF-16 heuristic (NUL bytes) → strict UTF-8 → fallback.
+// fallback is a WHATWG label such as "big5", "shift_jis", "windows-1252" (chosen by the user / UI language).
+function decodeBytes(bytes, fallback = "windows-1252") {
+  const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const dec = (label, opts) => new TextDecoder(label, opts).decode(b);
+  if (startsWith(b, [0xef, 0xbb, 0xbf])) return { text: dec("utf-8"), encoding: "utf-8", note: null };
+  if (startsWith(b, [0xff, 0xfe])) return { text: dec("utf-16le"), encoding: "utf-16le", note: null };
+  if (startsWith(b, [0xfe, 0xff])) return { text: dec("utf-16be"), encoding: "utf-16be", note: null };
+  const n = Math.min(b.length, 4000);
+  let evenNul = 0, oddNul = 0;
+  for (let i = 0; i < n; i++) if (b[i] === 0) { if (i % 2) oddNul++; else evenNul++; }
+  if (n >= 4 && oddNul > n / 8 && evenNul < n / 100) return { text: dec("utf-16le"), encoding: "utf-16le", note: null };
+  if (n >= 4 && evenNul > n / 8 && oddNul < n / 100) return { text: dec("utf-16be"), encoding: "utf-16be", note: null };
+  try {
+    return { text: dec("utf-8", { fatal: true }), encoding: "utf-8", note: null };
+  } catch {
+    try {
+      return { text: dec(fallback), encoding: fallback, note: "not_utf8_decoded_as_" + fallback };
+    } catch {
+      return { text: dec("windows-1252"), encoding: "windows-1252", note: "not_utf8_decoded_as_windows-1252" };
+    }
+  }
+}
+
+const u16 = (b, o) => b[o] | (b[o + 1] << 8);
+const u32 = (b, o) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+
+async function inflateRaw(data) {
+  if (typeof DecompressionStream === "undefined") throw codedError("E_ZIP_UNSUPPORTED", "This browser cannot open ZIP files. Unzip it first.");
+  const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+// Lists and extracts entries. Returns [{ name, bytes }] for files (directories skipped). Throws a readable Error
+// for encrypted, ZIP64 or unsupported archives. maxTotal guards against zip bombs.
+async function unzip(bytes, maxTotal = 1024 * 1024 * 1024) {
+  const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  let eocd = -1;
+  for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) {
+    if (u32(b, i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw codedError("E_ZIP_DAMAGED", "The ZIP file is damaged (no directory found).");
+  const count = u16(b, eocd + 10);
+  let p = u32(b, eocd + 16);
+  if (p === 0xffffffff || count === 0xffff) throw codedError("E_ZIP_UNSUPPORTED", "ZIP64 archives are not supported. Unzip the file first.");
+  const out = [];
+  let total = 0;
+  for (let k = 0; k < count; k++) {
+    if (u32(b, p) !== 0x02014b50) throw codedError("E_ZIP_DAMAGED", "The ZIP file is damaged (bad directory entry).");
+    const flags = u16(b, p + 8), method = u16(b, p + 10);
+    const csize = u32(b, p + 20), usize = u32(b, p + 24);
+    const nlen = u16(b, p + 28), xlen = u16(b, p + 30), clen = u16(b, p + 32);
+    const local = u32(b, p + 42);
+    const name = new TextDecoder(flags & 0x800 ? "utf-8" : "utf-8").decode(b.subarray(p + 46, p + 46 + nlen));
+    p += 46 + nlen + xlen + clen;
+    if (name.endsWith("/")) continue;
+    if (flags & 1) throw codedError("E_ZIP_ENCRYPTED", "The ZIP file is password-protected. Unzip it first.");
+    total += usize;
+    if (total > maxTotal) throw codedError("E_TOO_BIG", "The ZIP file expands to more than 1 GB, which this tool does not support.");
+    if (u32(b, local) !== 0x04034b50) throw codedError("E_ZIP_DAMAGED", "The ZIP file is damaged (bad entry header).");
+    const start = local + 30 + u16(b, local + 26) + u16(b, local + 28);
+    const data = b.subarray(start, start + csize);
+    let content;
+    if (method === 0) content = data.slice();
+    else if (method === 8) content = await inflateRaw(data);
+    else throw codedError("E_ZIP_UNSUPPORTED", `Unsupported compression in ZIP entry "${name}". Unzip the file first.`);
+    out.push({ name, bytes: content });
+  }
+  return out;
+}
+
+const isXlsxEntries = (entries) => entries.some((e) => e.name === "xl/workbook.xml");
+
+// Turns one uploaded file into CSV texts: [{ name, text, encoding, note }]. Throws readable errors for formats
+// that are not supported (xlsx/xls/pdf). Used by the UI and by tests.
+async function fileToTexts(name, bytes, fallback) {
+  const kind = sniff(bytes);
+  if (kind === "xls")
+    throw codedError("E_EXCEL", "This looks like an Excel file. In Excel choose File → Save As → \"CSV UTF-8\", then load the CSV.");
+  if (kind === "pdf") throw codedError("E_NOT_CSV", "This is a PDF. Export your contacts as CSV instead.");
+  if (kind === "zip") {
+    const entries = await unzip(bytes);
+    if (isXlsxEntries(entries))
+      throw codedError("E_EXCEL", "This looks like an Excel file. In Excel choose File → Save As → \"CSV UTF-8\", then load the CSV.");
+    const csvs = entries.filter((e) => /\.(csv|tsv)$/i.test(e.name) && !/(^|\/)__MACOSX\//.test(e.name));
+    if (!csvs.length) throw codedError("E_ZIP_NO_CSV", "The ZIP file contains no CSV files.");
+    return csvs.map((e) => ({ name: e.name.split("/").pop(), ...decodeBytes(e.bytes, fallback) }));
+  }
+  return [{ name, ...decodeBytes(bytes, fallback) }];
+}
+
+// Audit engine (pure functions, no DOM, no network). Two stages so the UI can re-run checks without re-parsing:
+//   prepare(input, opts)  → dataset (parsed, mapped to canonical fields by a platform adapter, dates parsed)
+//   audit(dataset, opts)  → result (checks A1–A6, score, savings). runAudit(input, opts) does both.
+// Results carry record IDs and counts only (never emails, names or phones).
 
 
 
-const ENGINE_VERSION = "0.1.0";
-const DAY = 86400000;
+
+const ENGINE_VERSION = "0.2.0";
+const DAY_MS = 86400000;
 const SEVERITY_WEIGHT = { high: 30, medium: 15, low: 5 };
 const PRIORITY = { high: 0, medium: 1, low: 2 };
-const ENGAGEMENT = ["hs_email_last_open_date", "hs_email_last_click_date", "notes_last_updated"];
+const ENGAGEMENT = ["hs_email_last_open_date", "hs_email_last_click_date", "notes_last_updated",
+  "notes_last_contacted", "hs_last_sales_activity_timestamp", "hs_sales_email_last_opened",
+  "hs_sales_email_last_clicked", "hs_sales_email_last_replied"];
+const DATE_FIELDS = ENGAGEMENT.concat(["createdate"]);
 const ROLE_LOCALPARTS = new Set(["info", "sales", "support", "admin", "contact", "hello", "office", "service",
-  "marketing", "noreply", "no-reply", "billing", "team", "hr", "jobs", "webmaster", "postmaster"]);
+  "marketing", "noreply", "no-reply", "billing", "team", "hr", "jobs", "webmaster", "postmaster", "enquiries",
+  "inquiries", "help", "accounts", "careers", "press", "news", "newsletter", "donotreply", "do-not-reply"]);
 const EMAIL_RE = new RegExp(
   "^(?:[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*|\"[^\"\\r\\n]+\")" +
   "@(?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}_-]*[\\p{L}\\p{N}])?\\.)+[\\p{L}\\p{Nl}\\p{No}]{2,}$", "u");
-const COMPANY_SUFFIX = /(incorporated|inc|llc|ltd|limited|corporation|corp|company|co|gmbh|plc|股份有限公司|有限公司|公司)$/u;
+const COMPANY_SUFFIX = /(incorporated|inc|llc|ltd|limited|corporation|corp|company|co|gmbh|plc|pteltd|pte|sdnbhd|bv|ag|sa|srl|kk|股份有限公司|有限公司|公司|集團)$/u;
+const JP_COMPANY = /株式会社|有限会社|合同会社|\(株\)|\(有\)/gu;
+const CJK = /[぀-ヿ㐀-鿿豈-﫿]/u;
 const FREE_SAMPLE_IDS = 10;
-
-function parseDate(v) {
-  const s = String(v ?? "").trim();
-  if (!s) return null;
-  if (/^\d{12,}$/.test(s)) return new Date(Number(s));
-  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?)?(Z|[+-]\d{2}:?\d{2})?$/);
-  if (!m) return null;
-  const [, y, mo, d, h = "00", mi = "00", se = "00", tz] = m;
-  const iso = `${y}-${mo}-${d}T${h}:${mi}:${se}${tz ? (tz === "Z" ? "Z" : tz.length === 5 ? tz.slice(0, 3) + ":" + tz.slice(3) : tz) : "Z"}`;
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return null;
-  const dt = new Date(t);
-  // reject rolled-over dates such as 2026-02-31
-  if (!tz && (dt.getUTCMonth() + 1 !== Number(mo) || dt.getUTCDate() !== Number(d))) return null;
-  return dt;
-}
+const MAX_ROWS = 1000000;
+const EMPTY = Object.freeze(Object.create(null));
 
 const nfkc = (s) => String(s ?? "").normalize("NFKC");
-const normText = (s) => nfkc(s).toLowerCase().replace(/[^0-9a-z一-鿿]+/gu, "");
+const normText = (s) => nfkc(s).toLowerCase().replace(/[^0-9\p{L}]+/gu, "");
 function normCompany(s) {
-  let c = normText(s);
+  // Capped at 200 characters: real company names are far shorter, and the cap keeps suffix stripping linear.
+  let c = normText(nfkc(String(s ?? "").slice(0, 400)).replace(JP_COMPANY, "")).slice(0, 200);
   for (;;) {
     const stripped = c.replace(COMPANY_SUFFIX, "");
     if (stripped === c || !stripped) return c;
     c = stripped;
   }
 }
+// Drops single-letter initials ("John A." → "john") when another token remains.
+function normGiven(s) {
+  const tokens = nfkc(s).toLowerCase().split(/[\s.,]+/u).filter(Boolean);
+  const kept = tokens.filter((t) => !/^\p{L}$/u.test(t) || CJK.test(t));
+  return normText((kept.length ? kept : tokens).join(""));
+}
 function normEmail(e) {
   e = nfkc(e).trim().toLowerCase();
-  const at = e.indexOf("@");
+  const at = e.lastIndexOf("@");
   if (at < 0) return e;
   let local = e.slice(0, at);
   let domain = e.slice(at + 1);
@@ -267,171 +808,352 @@ function finding(id, title, severity, ids, action, denominator, extra = {}) {
     share: denominator ? Math.round((uniq.length / denominator) * 1e4) / 1e4 : 0,
     affected_ids: uniq, action, ...extra };
 }
-const notEvaluated = (id, title, needs) =>
+const notEvaluated = (id, title, needs, extra = {}) =>
   ({ id, title, severity: "low", count: 0, share: 0, affected_ids: [], action: "", not_evaluated: true,
-    needs_columns: needs });
+    needs_columns: needs, ...extra });
 
-// ---------------------------------------------------------------------------------------------
-function loadContacts(csvText) {
-  const { header, records, issues } = parseCSV(csvText);
-  if (!header.length) throw new Error("The file is empty or is not a CSV export.");
-  const mapping = mapHeader(header);
-  if (!("id" in mapping.fieldIndex)) throw new Error('No "Record ID" column found. Export contacts from HubSpot ' +
-    'with the Record ID column included.');
-  const fi = mapping.fieldIndex;
-  const contacts = [];
-  const seen = new Set();
-  for (const cells of records) {
-    const id = String(cells[fi.id] ?? "").trim();
-    if (!id) { issues.contact_without_id_skipped = (issues.contact_without_id_skipped || 0) + 1; continue; }
-    if (seen.has(id)) { issues.duplicate_record_id_skipped = (issues.duplicate_record_id_skipped || 0) + 1; continue; }
-    seen.add(id);
-    const p = {};
-    for (const [field, idx] of Object.entries(fi)) if (field !== "id") p[field] = String(cells[idx] ?? "").trim();
-    const custom = {};
-    for (const c of mapping.custom) custom[c.name] = String(cells[c.index] ?? "").trim();
-    contacts.push({ id, p, custom });
-  }
-  return { contacts, mapping, issues };
+// ---------------------------------------------------------------------------------------------------------------
+function asFiles(input) {
+  if (typeof input === "string") return [{ name: "contacts.csv", text: input }];
+  if (Array.isArray(input) && input.every((f) => f && typeof f.text === "string")) return input;
+  throw new TypeError("Expected CSV text or an array of { name, text } files");
 }
 
-function runAudit(csvText, opts = {}) {
+function prepare(input, opts = {}) {
+  const files = asFiles(input);
+  const issues = {};
+  const note = (k, n = 1) => { issues[k] = (issues[k] || 0) + n; };
+  const contacts = [];
+  const seen = new Set();
+  const fields = new Set();
+  const customStats = new Map(); // name → filled count
+  const duplicateColumns = [];
+  const fileInfo = [];
+  let platformId = opts.platform && opts.platform !== "auto" ? opts.platform : null;
+  let platform = platformId ? PLATFORMS[platformId] : null;
+  if (platformId && !platform) throw new Error(`Unknown platform "${opts.platform}".`);
+  let missingIdFile = false, sawHeader = false;
+
+  // Called once per file with its header (before its first row). Returns per-file state, or null to skip the file.
+  const setup = (header, fileNo, name) => {
+    if (header.every((h) => !h.trim())) return null;
+    if (!sawHeader) {
+      sawHeader = true;
+      if (header.some((h) => h.includes("�") || h.includes("\u0000")))
+        throw codedError("E_ENCODING", "The file's text encoding could not be read. Save it as \"CSV UTF-8\" and load it again.");
+      if (!platformId) { platformId = detectPlatform(header); platform = PLATFORMS[platformId]; }
+    }
+    const mapping = mapHeader(header, platformId);
+    const fi = mapping.fieldIndex;
+    duplicateColumns.push(...mapping.duplicateColumns);
+    if (!("id" in fi)) {
+      if (platform.requiresId) {
+        const cjk = header.some((h) => CJK.test(h));
+        throw codedError(cjk ? "E_NO_ID_LANG" : "E_NO_ID", 'No "Record ID" column found. Export contacts from HubSpot with the Record ID column included.' +
+          (cjk ? " Your column names look non-English: switch your HubSpot language to English before exporting, or " +
+            "choose \"Generic CSV\" as the platform." : ""));
+      }
+      missingIdFile = true;
+    }
+    for (const k of Object.keys(fi)) fields.add(k);
+    for (const c of mapping.custom) if (!customStats.has(c.name)) customStats.set(c.name, 0);
+    const pairs = Object.keys(fi).filter((k) => k !== "id").map((k) => [k, fi[k]]);
+    return { fileNo, name, fi, pairs, custom: mapping.custom,
+      ctx: { fileName: name, fileStatus: opts.fileStatus ? opts.fileStatus[name] : undefined, note, has: (x) => x in fi } };
+  };
+
+  for (const [fileNo, f] of files.entries()) {
+    let st;
+    const row = (cells, rowNo) => {
+      if (!st) return;
+      if (contacts.length >= MAX_ROWS) { note("rows_over_limit_skipped"); return; }
+      const fi = st.fi;
+      const id = "id" in fi ? String(cells[fi.id] ?? "").trim() : `row-${fileNo + 1}-${rowNo + 2}`;
+      if (!id) { note("contact_without_id_skipped"); return; }
+      if (seen.has(id)) { note("duplicate_record_id_skipped"); return; }
+      if (platformId === "hubspot" && !/^\d+$/.test(id)) note("non_numeric_record_id");
+      seen.add(id);
+      const p = {}; // canonical field names only (never header text), so a plain object is safe
+      for (const [field, idx] of st.pairs) p[field] = (cells[idx] ?? "").trim();
+      let custom = null; // only non-empty custom values are kept (memory); keys come from headers → null prototype
+      for (const col of st.custom) {
+        const v = (cells[col.index] ?? "").trim();
+        if (v) { (custom ||= Object.create(null))[col.name] = v; customStats.set(col.name, customStats.get(col.name) + 1); }
+      }
+      const c = { id, p, custom: custom || EMPTY, dates: null, file: st.name, billable: false, pending: false,
+        optedOut: false, bounced: false, status: null };
+      platform.prepare(c, st.ctx);
+      contacts.push(c);
+    };
+    const res = parseCSV(f.text, { onRow: (cells, rowNo, header) => {
+      if (st === undefined) st = setup(header, fileNo, f.name);
+      row(cells, rowNo);
+    } });
+    if (st === undefined && res.header.length) st = setup(res.header, fileNo, f.name);
+    for (const [k, v] of Object.entries(res.issues)) note(k, v);
+    fileInfo.push({ name: f.name, rows: res.rowCount });
+  }
+  if (!sawHeader) throw codedError("E_EMPTY", "The file is empty or is not a CSV export.");
+  if (missingIdFile) note("no_id_column_row_numbers_used");
+
+  // Dates: infer D/M vs M/D per column from the values, then parse once.
+  const dayFirst = {};
+  const present = DATE_FIELDS.filter((f) => fields.has(f));
+  for (const field of present) dayFirst[field] = opts.dayFirst ?? inferDayFirst(contacts.map((c) => c.p[field]));
+  const bad = {};
+  for (const c of contacts) {
+    let dates = null;
+    for (const field of present) {
+      const raw = c.p[field];
+      if (!raw) continue;
+      const d = parseDate(raw, dayFirst[field]);
+      (dates ||= {})[field] = d || "bad";
+      if (!d) bad[field] = true;
+    }
+    c.dates = dates || EMPTY;
+  }
+  for (const field of present) if (dayFirst[field] === null && bad[field]) note("ambiguous_or_unparsable_dates_" + field);
+  const relevant = new Set([...platform.lookup.values()]);
+  return {
+    platform: platformId, platformName: platform.name, contacts, fields, issues, dayFirst,
+    custom: [...customStats.entries()].map(([name, filled]) => ({ name, filled })),
+    duplicateColumns, files: fileInfo,
+    missing: [...relevant].filter((x) => !fields.has(x)),
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Savings by billing block. HubSpot/Mailchimp sell contacts in tiers; removing contacts only lowers the bill when
+// it lets you drop to a smaller tier at renewal. Inputs come from the user (price per block, block size, optional
+// current contracted tier). Returns null when no valid price was given.
+function computeSavings({ billable, removable, price, blockSize = 1000, contracted = null }) {
+  const p = Number(price), size = Number(blockSize);
+  if (price === null || price === undefined || price === "" || !Number.isFinite(p) || p < 0) return null;
+  if (!Number.isFinite(size) || size < 1) return null;
+  const k = Math.floor(size);
+  const need = (n) => Math.max(1, Math.ceil(n / k)) * k;
+  const cNum = Number(contracted);
+  const hasContract = contracted !== null && contracted !== undefined && contracted !== "" && Number.isFinite(cNum) && cNum > 0;
+  const tierNow = hasContract ? Math.max(need(cNum), need(billable)) : need(billable);
+  const after = Math.max(0, billable - removable);
+  const tierAfter = need(after);
+  const blocksSaved = Math.max(0, (tierNow - tierAfter) / k);
+  return {
+    billable_contacts: billable, removable_contacts: removable, removable_marketing_contacts: removable,
+    contacts_after_cleanup: after,
+    block_size: k, price_per_block: p, contracted_tier_input: hasContract ? cNum : null,
+    tier_now: tierNow, tier_after: tierAfter, blocks_saved: blocksSaved,
+    estimated_monthly_saving: Math.round(blocksSaved * p * 100) / 100,
+    linear_estimate: Math.round((removable / k) * p * 100) / 100,
+    headroom_before_next_tier: tierNow - billable,
+    headroom_after_cleanup: tierAfter - after,
+    note: "Estimate only. It uses the price and block size you entered. Contacts set as non-marketing (HubSpot) " +
+      "stop counting after the next marketing-contact update date; your purchased tier does not go down by itself — you " +
+      "choose a lower tier at renewal. Check your own contract.",
+  };
+}
+
+function audit(ds, opts = {}) {
   const t0 = Date.now();
   const asOf = opts.asOf ? new Date(opts.asOf) : new Date();
   const inactiveDays = opts.inactiveDays ?? 365;
-  const { contacts, mapping, issues } = loadContacts(csvText);
-  const has = (f) => f in mapping.fieldIndex;
-  const marketable = contacts.filter((c) => isTrue(c.p.hs_marketable_status));
+  const platform = PLATFORMS[ds.platform];
+  const issues = { ...ds.issues };
+  const note = (k, n = 1) => { issues[k] = (issues[k] || 0) + n; };
+  const has = (f) => ds.fields.has(f);
+  const contacts = ds.contacts;
+  const billingKnown = !platform.billingField || has(platform.billingField) || ds.platform === "generic";
+  const billable = billingKnown ? contacts.filter((c) => c.billable) : [];
   const findings = [];
+  const removeTitle = ds.platform === "mailchimp" ? "Contacts you pay for that can never receive email (unsubscribed)"
+    : "Marketing contacts that can never receive email (unsubscribed or hard-bounced)";
 
-  // A1 unsubscribed or hard-bounced marketing contacts
+  // A1 unsubscribed or hard-bounced billable contacts
   let a1ids = [];
-  if (has("hs_marketable_status") && (has("hs_email_optout") || has("hs_email_hard_bounce_reason_enum"))) {
-    a1ids = marketable.filter((c) => isTrue(c.p.hs_email_optout) || c.p.hs_email_hard_bounce_reason_enum).map((c) => c.id);
-    findings.push(finding("A1", "Marketing contacts that can never receive email (unsubscribed or hard-bounced)",
-      "high", a1ids, "Set as non-marketing contacts (no email can reach them).", marketable.length, { removable: true }));
+  const a1Possible = ds.platform === "mailchimp" || has("hs_email_optout") || has("hs_email_hard_bounce_reason_enum") ||
+    has("hs_email_quarantined") || has("hs_email_bad_address") ||
+    (ds.platform === "generic" && has("status"));
+  if (billingKnown && a1Possible) {
+    a1ids = billable.filter((c) => c.optedOut || c.bounced).map((c) => c.id);
+    findings.push(finding("A1", removeTitle, "high", a1ids, platform.removeAction, billable.length, { removable: true }));
   } else findings.push(notEvaluated("A1", "Unsubscribed or hard-bounced marketing contacts",
     ["Marketing contact status", "Unsubscribed from all email", "Email hard bounce reason"]));
 
-  // A2 inactive marketing contacts
-  if (has("hs_marketable_status") && ENGAGEMENT.some(has)) {
-    const cutoff = asOf.getTime() - inactiveDays * DAY;
+  // A2 inactive billable contacts. A contact with an unreadable date is excluded (not guessed) and counted.
+  if (billingKnown && ENGAGEMENT.some(has)) {
+    const cutoff = asOf.getTime() - inactiveDays * DAY_MS;
     const a1 = new Set(a1ids);
     const ids = [];
-    let unparsable = 0;
-    for (const c of marketable) {
+    let bad = 0, none = 0;
+    for (const c of billable) {
       if (a1.has(c.id)) continue;
-      let last = null;
+      let last = null, unreadable = false;
       for (const f of ENGAGEMENT) {
-        const raw = c.p[f];
-        const d = parseDate(raw);
-        if (raw && !d) unparsable++;
-        if (d && (!last || d > last)) last = d;
+        const d = c.dates[f];
+        if (d === "bad") unreadable = true;
+        else if (d && (!last || d > last)) last = d;
       }
-      const created = parseDate(c.p.createdate);
-      if ((last && last.getTime() < cutoff) || (!last && created && created.getTime() < cutoff)) ids.push(c.id);
+      if (unreadable) { bad++; continue; }
+      if (last) { if (last.getTime() <= cutoff) ids.push(c.id); continue; }
+      const created = c.dates.createdate;
+      if (created === "bad") { bad++; continue; }
+      if (created) { if (created.getTime() <= cutoff) ids.push(c.id); continue; }
+      none++;
     }
-    if (unparsable) issues.unparsable_engagement_dates = unparsable;
+    if (bad) note("a2_skipped_unreadable_dates", bad);
+    if (none) note("a2_skipped_no_dates", none);
     findings.push(finding("A2", `Marketing contacts with no engagement for ${inactiveDays}+ days`, "medium", ids,
-      "Review, then set as non-marketing or run a re-engagement campaign first.", marketable.length,
-      { removable: !!opts.countInactive }));
+      "Review, then set as non-marketing or run a re-engagement campaign first.", billable.length,
+      { removable: !!opts.countInactive, skipped_unreadable_dates: bad, skipped_no_dates: none }));
   } else findings.push(notEvaluated("A2", "Inactive marketing contacts",
     ["Marketing contact status", "Last marketing email open date / click date / Last activity date"]));
 
-  // A3 duplicates (union-find over normalised email and name+company keys)
+  // A3 duplicates (union-find over normalised email and name + company keys)
   if (has("email") || (has("firstname") && has("lastname") && has("company"))) {
-    const parent = new Map(contacts.map((c) => [c.id, c.id]));
-    const find = (x) => { while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); } return x; };
-    const byKey = new Map();
-    for (const c of contacts) {
-      const keys = [];
+    // Union-find over contact indexes (Int32Array) — far less memory than string-keyed maps on large files.
+    const parent = new Int32Array(contacts.length);
+    for (let i = 0; i < parent.length; i++) parent[i] = i;
+    const find = (x) => { while (parent[x] !== x) { parent[x] = parent[parent[x]]; x = parent[x]; } return x; };
+    const byKey = new Map(); // normalised key → first contact index
+    const union = (k, i) => {
+      const j = byKey.get(k);
+      if (j === undefined) { byKey.set(k, i); return; }
+      const ra = find(j), rb = find(i);
+      if (ra !== rb) parent[rb] = ra;
+    };
+    // A name with a middle initial ("John A.") is only matched to the same name WITHOUT an initial; it never
+    // registers the initial-less key itself, so "John A." and "John B." are not merged with each other.
+    const probes = [];
+    for (let i = 0; i < contacts.length; i++) {
+      const c = contacts[i];
       const e = normEmail(c.p.email);
-      if (e) keys.push("e\u0000" + e);
-      const fn = normText(c.p.firstname), ln = normText(c.p.lastname), co = normCompany(c.p.company);
-      if (fn && ln && co) keys.push("n\u0000" + [fn, ln].sort().join("\u0000") + "\u0000" + co);
-      for (const k of keys) {
-        if (byKey.has(k)) { const ra = find(byKey.get(k)), rb = find(c.id); if (ra !== rb) parent.set(rb, ra); }
-        else byKey.set(k, c.id);
+      if (e && e.includes("@")) union("e\u0000" + e, i);
+      const co = normCompany(c.p.company);
+      if (co) {
+        const fnFull = normText(c.p.firstname), fn = normGiven(c.p.firstname), ln = normText(c.p.lastname);
+        if (fnFull && ln) union("n\u0000" + (fnFull < ln ? fnFull + "\u0000" + ln : ln + "\u0000" + fnFull) + "\u0000" + co, i);
+        if (fn && ln && fn !== fnFull) probes.push(i, "n\u0000" + (fn < ln ? fn + "\u0000" + ln : ln + "\u0000" + fn) + "\u0000" + co);
+        const full = fnFull + ln;
+        if (full.length >= 2 && CJK.test(full)) {
+          union("c\u0000" + ln + fnFull + "\u0000" + co, i);
+          union("c\u0000" + fnFull + ln + "\u0000" + co, i);
+        }
       }
     }
-    const groups = new Map();
-    for (const c of contacts) { const r = find(c.id); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(c.id); }
-    const dup = [...groups.values()].filter((g) => g.length > 1).map((g) => g.sort(idSort));
+    for (let p = 0; p < probes.length; p += 2) if (byKey.has(probes[p + 1])) union(probes[p + 1], probes[p]);
+    byKey.clear();
+    const size = new Int32Array(contacts.length);
+    for (let i = 0; i < contacts.length; i++) size[find(i)]++;
+    const groups = new Map(); // only roots of groups with 2+ members, in order of first member
+    for (let i = 0; i < contacts.length; i++) {
+      const r = parent[i] === i ? i : find(i);
+      if (size[r] < 2) continue;
+      let g = groups.get(r);
+      if (!g) groups.set(r, (g = []));
+      g.push(contacts[i]);
+    }
+    const dupGroups = [...groups.values()];
+    const ageKey = (c) => { const d = c.dates.createdate; return d && d !== "bad" ? d.getTime() : Infinity; };
+    const sources = {};
+    for (const g of dupGroups) {
+      g.sort((a, b) => ageKey(a) - ageKey(b) || idSort(a.id, b.id));
+      if (has("record_source")) for (const c of g.slice(1)) {
+        const s = c.p.record_source || "(blank)";
+        sources[s] = (sources[s] || 0) + 1;
+      }
+    }
+    const dup = dupGroups.map((g) => g.map((c) => c.id));
     findings.push(finding("A3", "Duplicate contacts (same email, or same name + company)", "high", dup.flat(),
-      "Merge each group (keep the oldest record).", contacts.length,
-      { groups: dup, extra_records: dup.reduce((s, g) => s + g.length - 1, 0) }));
+      "Merge each group into its oldest record.", contacts.length,
+      { groups: dup, group_count: dup.length, extra_records: dup.reduce((s, g) => s + g.length - 1, 0),
+        duplicate_sources: has("record_source") ? sources : null }));
   } else findings.push(notEvaluated("A3", "Duplicate contacts", ["Email", "or First name + Last name + Company name"]));
 
-  // A4 invalid or role-based emails among marketing contacts
-  if (has("hs_marketable_status") && has("email")) {
+  // A4 invalid or role-based emails among billable contacts
+  if (billingKnown && has("email")) {
     const invalid = [], role = [];
-    for (const c of marketable) {
-      const e = nfkc(c.p.email);
+    for (const c of billable) {
+      const e = nfkc(c.p.email).trim();
       if (!e || !EMAIL_RE.test(e)) invalid.push(c.id);
       else if (ROLE_LOCALPARTS.has(e.split("@")[0].toLowerCase())) role.push(c.id);
     }
     findings.push(finding("A4", "Marketing contacts with invalid or role-based email addresses", "medium",
-      invalid.concat(role), "Fix invalid addresses; consider non-marketing for role inboxes.", marketable.length,
+      invalid.concat(role), "Fix invalid addresses; consider non-marketing for role inboxes.", billable.length,
       { invalid_ids: invalid.sort(idSort), role_ids: role.sort(idSort) }));
   } else findings.push(notEvaluated("A4", "Invalid or role-based emails", ["Marketing contact status", "Email"]));
 
   // A5 missing key fields
-  const required = ["lifecyclestage", "hubspot_owner_id"].filter(has);
-  if (required.length) {
+  const required = platform.requiredFields.filter(has);
+  if (required.length && contacts.length) {
     const ids = [];
     const fill = {};
     for (const f of required) {
       const miss = contacts.filter((c) => !c.p[f]).map((c) => c.id);
       ids.push(...miss);
-      fill[f] = Math.round((1 - miss.length / (contacts.length || 1)) * 1e4) / 1e4;
+      fill[f] = Math.round((1 - miss.length / contacts.length) * 1e4) / 1e4;
     }
     const sev = Object.values(fill).some((r) => r < 0.8) ? "medium" : "low";
     findings.push(finding("A5", `Contacts missing key fields (${required.join(", ")})`, sev, ids,
       "Backfill with a workflow or import; make the fields required on forms.", contacts.length, { fill_rate: fill }));
-  } else findings.push(notEvaluated("A5", "Missing key fields", ["Lifecycle stage", "Contact owner"]));
+  } else findings.push(notEvaluated("A5", "Missing key fields", platform.requiredFields.length
+    ? ["Lifecycle stage", "Contact owner"] : [], platform.requiredFields.length ? {} : { not_applicable: true }));
 
   // A6 custom columns filled on < 1% of contacts
-  if (mapping.custom.length) {
+  if (ds.custom.length && contacts.length) {
     const threshold = opts.propertyMinFill ?? 0.01;
-    const n = contacts.length || 1;
-    const unused = mapping.custom.filter((col) => contacts.filter((c) => c.custom[col.name]).length / n < threshold)
-      .map((col) => col.name);
+    const unused = ds.custom.filter((col) => col.filled / contacts.length < threshold).map((col) => col.name);
     findings.push(finding("A6", "Custom properties filled on <1% of contacts", "low", unused,
-      "Archive or hide unused properties to keep forms and reports clean.", mapping.custom.length));
+      "Archive or hide unused properties to keep forms and reports clean.", ds.custom.length));
   } else findings.push(notEvaluated("A6", "Unused custom properties", ["(any custom property columns)"]));
 
   findings.sort((a, b) => PRIORITY[a.severity] - PRIORITY[b.severity] || b.count - a.count);
   const penalty = findings.filter((f) => f.count && !f.not_evaluated)
     .reduce((s, f) => s + SEVERITY_WEIGHT[f.severity] * Math.min(1, 4 * f.share), 0);
-  const removable = [...new Set(findings.filter((f) => f.removable).flatMap((f) => f.affected_ids))];
-  let savings = null;
-  if (opts.pricePer1000 != null && opts.pricePer1000 !== "" && !Number.isNaN(Number(opts.pricePer1000))) {
-    const price = Number(opts.pricePer1000);
-    savings = { removable_marketing_contacts: removable.length, price_per_1000_input: price,
-      estimated_monthly_saving: Math.round((removable.length / 1000) * price * 100) / 100,
-      note: "Estimate = removable contacts / 1,000 × the price you entered. HubSpot applies non-marketing " +
-        "changes after your next marketing-contact update date, and your contact tier is not downgraded " +
-        "automatically — it changes at renewal. Check your own contract." };
-  }
+  // Contacts already set to become non-marketing at the next update are not counted as savings from this audit.
+  const pending = new Set(billable.filter((c) => c.pending).map((c) => c.id));
+  if (pending.size) note("already_set_to_non_marketing", pending.size);
+  const removable = [...new Set(findings.filter((f) => f.removable).flatMap((f) => f.affected_ids))]
+    .filter((id) => !pending.has(id));
+  const priceInput = opts.price ?? opts.pricePer1000;
+  const savings = computeSavings({ billable: billable.length - pending.size, removable: removable.length,
+    price: priceInput, blockSize: opts.price != null ? (opts.blockSize ?? 1000) : 1000, contracted: opts.contracted });
+  if (savings) savings.already_pending_non_marketing = pending.size;
+  if (priceInput !== undefined && priceInput !== null && priceInput !== "" && !savings) note("invalid_price_ignored");
   return {
     engine_version: ENGINE_VERSION, as_of: asOf.toISOString().slice(0, 10),
-    totals: { contacts: contacts.length, marketing_contacts: marketable.length,
-      custom_properties: mapping.custom.length },
-    health_score: Math.max(0, Math.round(100 - penalty)),
+    platform: ds.platform, platform_name: ds.platformName, billing_rule: platform.billing,
+    totals: { contacts: contacts.length, marketing_contacts: billable.length, custom_properties: ds.custom.length,
+      files: ds.files.length },
+    health_score: contacts.length ? Math.max(0, Math.round(100 - penalty)) : null,
     evaluated: findings.filter((f) => !f.not_evaluated).map((f) => f.id).sort(),
     not_evaluated: findings.filter((f) => f.not_evaluated).map((f) => f.id).sort(),
     findings, removable_marketing_contacts: removable.length, savings,
-    columns: { mapped: Object.keys(mapping.fieldIndex), missing: mapping.missing,
-      custom: mapping.custom.map((c) => c.name), duplicate_columns: mapping.duplicateColumns },
+    columns: { mapped: [...ds.fields], missing: ds.missing, custom: ds.custom.map((c) => c.name),
+      duplicate_columns: ds.duplicateColumns },
     data_issues: issues, runtime_ms: Date.now() - t0,
   };
 }
 
-// Free tier: counts + up to FREE_SAMPLE_IDS example IDs per check. Licensed: everything.
-function applyTier(result, licensed) {
-  if (licensed) return { ...result, tier: "licensed" };
+function runAudit(input, opts = {}) {
+  return audit(prepare(input, opts), opts);
+}
+
+// Backward-compatible names (v0.1 API).
+const loadContacts = (input, opts) => prepare(input, opts);
+
+// Free tier: counts + up to FREE_SAMPLE_IDS example IDs per check. Licensed: everything, stamped with the license
+// reference (a random order ID, not personal data) so shared reports are traceable.
+function applyTier(result, license) {
+  const licensed = license === true || (license && license.valid === true);
+  if (licensed) return { ...result, tier: "licensed", license_ref: license && license.sub ? String(license.sub) : null };
   return { ...result, tier: "free", findings: result.findings.map((f) => {
     const { groups, invalid_ids, role_ids, ...rest } = f;
+    if (groups) { // example groups, whole, while the total stays within FREE_SAMPLE_IDS
+      const sample = [];
+      let n = 0;
+      for (const g of groups) { if (n + g.length > FREE_SAMPLE_IDS || sample.length >= 3) break; sample.push(g); n += g.length; }
+      return { ...rest, groups: sample, affected_ids: sample.flat(), truncated: f.affected_ids.length > n };
+    }
     return { ...rest, affected_ids: f.affected_ids.slice(0, FREE_SAMPLE_IDS),
       truncated: f.affected_ids.length > FREE_SAMPLE_IDS };
   }) };
@@ -446,9 +1168,55 @@ function fixCSV(result) {
   return toCSV(rows);
 }
 
+// One import-ready file per contact check (paid). HubSpot: a single "Record ID" column, which can be imported to
+// build a static list and then filtered in HubSpot. Mailchimp: "Email Address" (Mailchimp matches on email; the
+// file is created locally and never leaves the computer). Returns [{ name, csv, count }].
+function actionFiles(result, ds) {
+  if (result.tier !== "licensed") throw new Error("Action files are part of the paid plan.");
+  const byId = ds ? new Map(ds.contacts.map((c) => [c.id, c])) : new Map();
+  const slug = { A1: "unreachable", A2: "inactive", A3: "duplicates", A4: "invalid-or-role-email", A5: "missing-fields" };
+  const out = [];
+  for (const f of result.findings) {
+    if (f.not_evaluated || !f.count || !(f.id in slug)) continue;
+    let rows;
+    if (result.platform === "mailchimp") {
+      rows = [["Email Address"]].concat(f.affected_ids.map((id) => [byId.get(id)?.p.email || ""]).filter((r) => r[0]));
+    } else rows = [["Record ID"]].concat(f.affected_ids.map((id) => [id]));
+    out.push({ name: `${f.id}-${slug[f.id]}.csv`, csv: toCSV(rows), count: rows.length - 1 });
+  }
+  return out;
+}
+
+// Before/after comparison of two full (licensed-internal) results, e.g. a cleanup or a CRM migration.
+function compareResults(before, after) {
+  const fb = new Map(before.findings.map((f) => [f.id, f]));
+  const checks = after.findings.map((fa) => {
+    const b = fb.get(fa.id);
+    if (!b || b.not_evaluated || fa.not_evaluated) return { id: fa.id, title: fa.title, comparable: false };
+    const sb = new Set(b.affected_ids), sa = new Set(fa.affected_ids);
+    return { id: fa.id, title: fa.title, comparable: true, before: b.count, after: fa.count,
+      delta: fa.count - b.count, resolved: [...sb].filter((x) => !sa.has(x)).length,
+      new: [...sa].filter((x) => !sb.has(x)).length };
+  });
+  const d = (a, b) => (a == null || b == null ? null : a - b);
+  return {
+    before_as_of: before.as_of, after_as_of: after.as_of, platform_before: before.platform, platform_after: after.platform,
+    contacts: { before: before.totals.contacts, after: after.totals.contacts, delta: d(after.totals.contacts, before.totals.contacts) },
+    marketing_contacts: { before: before.totals.marketing_contacts, after: after.totals.marketing_contacts,
+      delta: d(after.totals.marketing_contacts, before.totals.marketing_contacts) },
+    health_score: { before: before.health_score, after: after.health_score, delta: d(after.health_score, before.health_score) },
+    checks,
+  };
+}
+
 // Offline license keys: "<base64url(JSON payload)>.<base64url(ECDSA P-256 / SHA-256 signature, IEEE P1363)>".
-// Payload: {v:1, sub:<sha256 hex of buyer email>, plan:"pro", exp:"YYYY-MM-DD"}. Only the PUBLIC key ships
-// in the page. Note: client-side gating can be bypassed by editing the page; accepted for v0.1 (see PRD).
+// Payload: {v:1, sub:<random order reference, e.g. "ord_8f3k2m9q">, plan:"pro"|"agency", exp:"YYYY-MM-DD",
+// seats?:n}. sub is NOT derived from the buyer's email (an unsalted email hash can be confirmed by guessing).
+// Only the PUBLIC key ships in the page. Client-side gating can be bypassed by editing the page; this is an
+// accepted, documented risk (research/phase4_launch/05_SECURITY_REVIEW.md, 10_LICENSING_DECISION in docs).
+
+// Order references revoked after refunds/chargebacks; shipped with each release (see docs/RUNBOOK.md).
+const REVOKED_SUBS = new Set([]);
 
 const b64urlToBytes = (s) => {
   const b64 = s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4);
@@ -471,11 +1239,29 @@ async function verifyLicense(key, publicJwk, now = new Date()) {
     if (!ok) return { valid: false, reason: "signature does not match" };
     const payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(payloadPart)));
     if (payload.v !== 1 || !payload.plan) return { valid: false, reason: "unsupported key version" };
-    if (payload.exp && new Date(payload.exp + "T23:59:59Z") < now) return { valid: false, reason: "key expired" };
-    return { valid: true, plan: payload.plan, exp: payload.exp || null };
+    // exp is required and must be a real calendar date (fail closed on seller mistakes such as "someday").
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(payload.exp || ""));
+    const expDate = m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 23, 59, 59)) : null;
+    if (!expDate || expDate.getUTCMonth() !== +m[2] - 1 || expDate.getUTCDate() !== +m[3])
+      return { valid: false, reason: "key has no valid expiry date" };
+    if (expDate < now) return { valid: false, reason: "key expired" };
+    if (REVOKED_SUBS.has(String(payload.sub))) return { valid: false, reason: "key revoked" };
+    return { valid: true, plan: payload.plan, exp: payload.exp, sub: payload.sub ? String(payload.sub) : null,
+      seats: Number.isInteger(payload.seats) ? payload.seats : null };
   } catch (err) {
     return { valid: false, reason: "invalid key" };
   }
+}
+
+// Seller-side: a license payload with a random order reference (no personal data). plan: "pro" | "agency".
+function newLicensePayload({ plan = "pro", exp = "2099-12-31", seats = null, orderRef = null } = {}) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(exp)) throw new Error("exp must be YYYY-MM-DD");
+  const rnd = crypto.getRandomValues(new Uint8Array(8));
+  const sub = orderRef || "ord_" + [...rnd].map((b) => "abcdefghijkmnpqrstuvwxyz23456789"[b % 32]).join("");
+  if (!/^[A-Za-z0-9_-]{4,40}$/.test(sub)) throw new Error("order reference must be 4-40 letters, digits, _ or -");
+  const p = { v: 1, sub, plan, exp };
+  if (seats != null) p.seats = Number(seats);
+  return p;
 }
 
 // Seller-side only (used by tools/issue-license.mjs and tests; never needs to run in the page).
@@ -492,110 +1278,952 @@ async function sha256Hex(text) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-// UI glue. Bundled with the engine into one inline script by build.mjs (no imports at runtime).
-/* global runAudit, applyTier, fixCSV, verifyLicense, ENGINE_VERSION, FREE_SAMPLE_IDS, PUBLIC_KEY_JWK */
+// UI strings (EN + zh-TW). Copy follows research/phase4_launch/06_UX_REVIEW.md §4. Rules: no unverified accuracy,
+// savings or customer claims; HubSpot UI paths only where VERIFIED in official docs (others say "in HubSpot").
+// {name} placeholders are filled by t(). Strings are inserted with textContent only (never as HTML).
+
+const STRINGS = {
+  en: {
+    lang_toggle: "中文",
+    title: "Contact Audit",
+    subtitle: "Find contacts you pay for but can't email, plus duplicates and data gaps — for HubSpot, Mailchimp or any CRM export.",
+    privacy: "Runs only in this browser. Your file is not uploaded anywhere — this page is blocked from making network requests.",
+    privacy_more: "The report shows record IDs and counts, not names or emails. Nothing is saved after you close the tab.",
+    step1_h: "Step 1 — Export your contacts",
+    step1_hubspot: "HubSpot",
+    step1_mailchimp: "Mailchimp",
+    step1_other: "Other CRM / spreadsheet",
+    hs_steps: [
+      "In HubSpot, go to CRM > Contacts and open the All contacts view.",
+      "Open View settings (the settings icon at the top right), then choose Export.",
+      "Set File format to CSV.",
+      "Set Language of column headers to English (recommended). Chinese, Japanese, German, French and Spanish headers are also recognised, but are less tested.",
+      "Click Customize and choose All properties on records — or make sure your view includes the columns listed below.",
+      "Click Export. HubSpot emails you a download link. Large exports arrive as a .zip — you can drop the .zip here directly.",
+      "Don't open and re-save the file in Excel first — this can change IDs, dates or Chinese characters.",
+    ],
+    hs_perm: "You need Export permission in HubSpot. If you don't see Export, ask your HubSpot admin.",
+    mc_steps: [
+      "In Mailchimp, open Audience > Export audience and export as CSV.",
+      "Mailchimp gives you a .zip with one CSV per contact status (subscribed, unsubscribed, cleaned…). Drop the whole .zip here.",
+      "If you only have separate CSV files, select all of them together.",
+    ],
+    mc_note: "Mailchimp file names and some column names are not yet confirmed against a real export. Each file's status is read from its name, a status column, or UNSUB_TIME / CLEAN_TIME columns — check it below and correct it if needed.",
+    other_steps: [
+      "Export contacts as CSV with a header row. Useful columns: ID, Email, First name, Last name, Company, Owner, Status or stage, Created date, Last activity date, Unsubscribed / opt-out, Bounced.",
+      "Choose \"Generic CSV\" below if your file isn't detected automatically.",
+    ],
+    columns_h: "Columns this tool uses",
+    col_table: [
+      ["Record ID", "Required (HubSpot): identifies each record", "All"],
+      ["Marketing contact status", "Is the contact billed as a marketing contact?", "A1, A2, A4"],
+      ["Unsubscribed from all email", "Unsubscribed from all email", "A1"],
+      ["Email hard bounce reason", "Hard-bounced", "A1"],
+      ["Last marketing email open / click date, Last activity date", "Last engagement", "A2"],
+      ["Create date", "When never-engaged contacts were created", "A2"],
+      ["Email", "Duplicates and invalid addresses", "A3, A4"],
+      ["First name, Last name, Company name", "Duplicates by name + company", "A3"],
+      ["Lifecycle stage, Contact owner", "Key field fill rates", "A5"],
+      ["Any custom properties", "Rarely used custom properties", "A6"],
+    ],
+    col_head: ["Column", "Used for", "Checks"],
+    step2_h: "Step 2 — Choose your file",
+    drop_main: "Drop your contacts file here (.csv or .zip)",
+    drop_mobile: "Choose a file",
+    drop_or: "or",
+    choose_file: "choose a file",
+    reading: "Reading {file}…",
+    analysing: "Checking {n} contacts…",
+    done_status: "{file} · {n} contacts · checked in {s} s",
+    step3_h: "Step 3 (optional) — Settings",
+    platform_label: "Platform",
+    platform_auto: "Detect automatically",
+    platform_detected: "Detected: {p}",
+    price_label: "What you pay per block of contacts per month (optional)",
+    price_help: "Find it on your invoice or contract. Leave empty to skip the saving estimate.",
+    block_label: "Contacts per block",
+    block_help: "HubSpot sells extra marketing contacts in blocks (official HubSpot table, may change): Starter 1,000 · Professional 5,000 · Enterprise 10,000. Use your own contract if different.",
+    block_custom: "Other…",
+    contracted_label: "Contacts in your current plan/tier (optional)",
+    currency_label: "Currency (display only)",
+    days_label: "Count a contact as inactive after this many days without engagement",
+    days_min: "Minimum is 30 days; 30 was used.",
+    report_for_label: "Report for (client or account name, optional — stays in this browser)",
+    encoding_label: "If the file is not UTF-8, read it as",
+    enc_auto: "Automatic",
+    colcheck_h: "Column check — {found} of {total} found",
+    colcheck_missing_adds: "missing — would enable: {checks}",
+    results_h: "Results",
+    report_title: "Contact audit{name} · {date} · {n} contacts · checks run: {k}/{t}",
+    report_for_sep: " for {name}",
+    coverage: "{k} of {t} checks ran. These couldn't be checked because your file is missing columns: {list}. The numbers below do not include them.",
+    kpi_removable: "Contacts you can likely stop paying for",
+    kpi_saving: "Estimated saving per month, at your price",
+    kpi_saving_none: "Enter your price to estimate",
+    kpi_score: "Contact health score",
+    kpi_contacts: "Contacts checked",
+    not_checked: "— not checked",
+    partial: "Partial — {k}/{t} checks",
+    score_help: "A rough indicator from 0 to 100, calculated by this tool: it starts at 100 and goes down for each issue, more for high-priority issues and for issues affecting a larger share of contacts. It is not a HubSpot metric and not a benchmark against other companies.",
+    priority_help: "High = costs you money or breaks sending now. Medium = worth reviewing. Low = housekeeping.",
+    sev: { high: "High", medium: "Medium", low: "Low" },
+    check_code: "Check {id}",
+    why: "Why it matters",
+    how: "How to fix",
+    of_billable: "{n} of {d} billed contacts ({p})",
+    of_all: "{n} of {d} contacts ({p})",
+    of_props: "{n} of {d} custom properties are filled on under 1% of contacts",
+    dup_counts: "{g} groups · {m} extra records",
+    dup_sources: "Where the extra copies came from: {list}",
+    fill_rates: "Filled: {list}",
+    examples: "Example record IDs ({k} of {n}):",
+    example_groups: "Example duplicate groups ({k} of {g}):",
+    all_ids: "All record IDs ({n}):",
+    copy_ids: "Copy IDs",
+    copied: "Copied",
+    copy_ids_aria: "Copy record IDs for check {id}",
+    ids_help_hubspot: "These are HubSpot Record IDs. Search or filter by Record ID in HubSpot to find a contact.",
+    ids_help_other: "These are the IDs from your file. If your file has no ID column, they look like row-1-25 (file 1, line 25 of the file).",
+    no_issues: "No issues found for this check.",
+    skipped_dates: "{n} contacts were skipped because a date could not be read, and {m} because they have no dates at all. They are not counted as inactive.",
+    checks: {
+      A1: {
+        t: "Contacts you pay for that can't receive email",
+        t_mc: "Unsubscribed contacts that still count toward your Mailchimp plan",
+        why: "These contacts unsubscribed from all email or their address hard-bounced (or was quarantined / marked invalid), so marketing email can't reach them — but as marketing contacts they still count toward your billed contact tier.",
+        why_mc: "Mailchimp counts subscribed, unsubscribed and non-subscribed contacts toward your plan; archived and cleaned contacts do not. Unsubscribed contacts can't be emailed but are still billed.",
+        how: [
+          "HubSpot's own Clean up contacts tool (account name > Account & Billing > Marketing Contacts > Clean up contacts) lists unsubscribed and bounced contacts by default — review, Continue, then Schedule changes.",
+          "Or in CRM > Contacts, select the contacts, then More > Set as non-marketing contacts.",
+          "The change takes effect on your next marketing-contact update date. Your contact tier is not lowered automatically; it can change at renewal.",
+        ],
+        how_mc: [
+          "Archive these contacts in Mailchimp (archived contacts do not count toward your plan; you can unarchive them later).",
+          "With a license, download the action file and use it to find these contacts in Mailchimp.",
+        ],
+        how_generic: ["Remove, archive or suppress these contacts according to your platform's billing rules."],
+      },
+      A2: {
+        t: "Contacts with no engagement in {days} days",
+        why: "No email open, click or recorded activity in this period (or, if never engaged, created before it). They may still be valuable — this is a judgement call, not an automatic removal.",
+        how: [
+          "Decide with your team whether to try a re-engagement email first.",
+          "For contacts you decide to drop, set them as non-marketing (same steps as above).",
+          "Not counted in the saving estimate.",
+        ],
+      },
+      A3: {
+        t: "Duplicate contacts",
+        why: "The same person appears more than once (same email — including Gmail dot and +tag variants — or same name and company). Duplicates can inflate your contact count and split activity history.",
+        how: [
+          "Open the records in each group and merge them, keeping the record with the most history.",
+          "Check name + company matches by eye — they can be different people.",
+          "If most extra copies come from one source (for example an import or an integration), fix that source too.",
+        ],
+      },
+      A4: {
+        t: "Invalid or shared-inbox email addresses",
+        why: "Addresses that are not in a valid email format, or role inboxes such as info@ or sales@. This is a format check by this tool, not a delivery test.",
+        how: [
+          "Correct typos where you know the right address.",
+          "For role inboxes, decide whether they should stay marketing contacts.",
+        ],
+      },
+      A5: {
+        t: "Contacts missing lifecycle stage or owner",
+        why: "Without these, contacts fall out of reports, lists and assignment rules.",
+        how: [
+          "Fill them in bulk (for example by editing records or re-importing with Record ID).",
+          "Consider making them required where contacts are created.",
+        ],
+      },
+      A6: {
+        t: "Custom properties almost never filled",
+        why: "Unused fields clutter forms, filters and reports. This only looks at the columns in your export.",
+        how: ["Check with your team that the property isn't used elsewhere (forms, workflows, integrations) before hiding or archiving it."],
+      },
+    },
+    not_applicable: "Not applicable for this platform",
+    saving_h: "How the saving estimate works",
+    saving_body: "Billed contacts now: {now}. After removing {r} unreachable contacts: {after}. Your tier now: {tierNow} → needed after cleanup: {tierAfter} ({blocks} block(s) of {size} at {price} {cur}) = {saving} {cur} per month.",
+    saving_linear: "If you were billed per contact instead of per block, the same cleanup would be about {lin} {cur} per month.",
+    saving_headroom: "Room before your next tier: {h} contacts now; {h2} after cleanup.",
+    saving_pending: "{n} contacts are already set to become non-marketing at the next update and are not counted here.",
+    saving_caveats: [
+      "Only contacts that can't receive email (check A1) are counted, at the price and block size you entered — nothing else.",
+      "HubSpot applies non-marketing changes on your next marketing-contact update date.",
+      "Your contact tier is not lowered automatically; you can choose a lower tier at renewal. Check your invoice or contract.",
+    ],
+    tier_h: "Get the full lists",
+    tier_free: "You're using the free audit: counts for every check and up to 10 example record IDs each.",
+    tier_paid_items: [
+      "Every affected record ID, grouped by check (duplicates shown in their groups).",
+      "Ready-to-use action files per check, plus a fix list (CSV: Record ID + issue).",
+      "A printable report you can hand to a client or manager, and before/after comparison IDs.",
+    ],
+    tier_licensed: "License active — full lists and files are unlocked.",
+    tier_ref: "License reference: {ref}",
+    buy: "Get a license",
+    buy_at: "Get a license at {url} (copy this address into your browser).",
+    buy_unavailable: "Licenses are not on sale yet (preview build).",
+    price_line: "{price} one-time for one account",
+    have_key: "Already have a key?",
+    license_label: "License key",
+    unlock: "Unlock",
+    lic_ok: "License active — full lists and the fix files are unlocked.",
+    lic_malformed: "That doesn't look like a complete license key. Copy the whole key from your purchase email and paste it again.",
+    lic_bad: "This key isn't valid for this tool. Check you copied it exactly.",
+    lic_expired: "This key has expired.",
+    lic_revoked: "This key is no longer valid.",
+    lic_nokey: "This copy of the tool can't check license keys.",
+    lic_noexp: "This key has no valid expiry date. Please contact the seller.",
+    dl_fix: "Download fix list (CSV)",
+    dl_fix_locked: "Fix list (CSV) — included with a license",
+    dl_actions: "Download action files",
+    print: "Print / Save as PDF",
+    dl_json: "Download raw results (JSON, for developers)",
+    compare_h: "Before / after comparison (optional)",
+    compare_help: "Load an earlier export of the same account to see what changed — for example before and after a cleanup or a CRM migration.",
+    compare_choose: "Choose earlier export",
+    compare_clear: "Remove comparison",
+    compare_head: ["Check", "Before", "After", "Change", "Resolved", "New"],
+    compare_totals: "Contacts {b} → {a} · Billed contacts {mb} → {ma} · Score {sb} → {sa}",
+    compare_na: "not comparable",
+    files_loaded: "Files: {list}",
+    file_status: "status for {file}",
+    mc_status: { subscribed: "subscribed", unsubscribed: "unsubscribed", nonsubscribed: "non-subscribed", cleaned: "cleaned", archived: "archived" },
+    notes_h: "Notes on your file",
+    issues: {
+      row_width_mismatch: "{n} rows had a different number of columns than the header",
+      unterminated_quote: "the file ends inside a quoted value",
+      stray_quote: "{n} stray quote characters",
+      contact_without_id_skipped: "{n} rows were skipped (missing ID)",
+      duplicate_record_id_skipped: "{n} rows were skipped (repeated ID)",
+      non_numeric_record_id: "{n} Record IDs are not numbers — check the file was not edited",
+      a2_skipped_unreadable_dates: "{n} contacts have a date that couldn't be read and were not counted as inactive",
+      a2_skipped_no_dates: "{n} contacts have no engagement or create date and were not counted as inactive",
+      delimiter_semicolon: "columns are separated by semicolons",
+      delimiter_tab: "columns are separated by tabs",
+      delimiter_pipe: "columns are separated by | characters",
+      no_id_column_row_numbers_used: "no ID column — row numbers are used as IDs",
+      mailchimp_status_unknown: "{n} contacts have an unknown Mailchimp status (counted as billed); set the status for each file",
+      invalid_price_ignored: "the price you entered isn't a valid number, so no saving was estimated",
+      already_set_to_non_marketing: "{n} contacts are already set to become non-marketing at the next update",
+      rows_over_limit_skipped: "{n} rows over the 1,000,000-row limit were skipped",
+      encoding: "the file was not UTF-8 and was read as {enc} — if names look wrong, choose another encoding in Settings",
+      garbled: "some text looks garbled — duplicate checks by name may be affected",
+    },
+    issue_generic: "{k} ({n})",
+    errors: {
+      E_ZIP_DAMAGED: "This .zip file seems damaged. Download it again, or unzip it and choose the .csv inside.",
+      E_ZIP_UNSUPPORTED: "This .zip file can't be opened here. Unzip it first, then choose the .csv file inside.",
+      E_ZIP_ENCRYPTED: "This .zip file is password-protected. Unzip it first, then choose the .csv file inside.",
+      E_ZIP_NO_CSV: "This .zip file has no CSV file inside.",
+      E_EXCEL: "This is an Excel file. Export again with File format set to CSV, or in Excel use Save As → \"CSV UTF-8\".",
+      E_NOT_CSV: "This file isn't a CSV. Please choose the .csv file you exported.",
+      E_EMPTY: "This file looks empty or isn't a CSV. Please choose the .csv file you exported.",
+      E_ENCODING: "The file's text encoding couldn't be read. Save it as \"CSV UTF-8\" and try again.",
+      E_NO_ID_LANG: "We couldn't find the \"Record ID\" column. Export again and set Language of column headers to English — or choose \"Generic CSV\" as the platform in Settings.",
+      E_NO_ID: "We couldn't find the \"Record ID\" column. Export again and include Record ID (choosing All properties on records includes it) — or choose \"Generic CSV\" as the platform in Settings.",
+      E_TOO_BIG: "This file is larger than {mb} MB, which is too big to check in the browser. Export only the columns listed in Step 1.",
+      E_READ: "The file couldn't be read. If it's open in another program, close it and try again.",
+      E_UNKNOWN: "Something went wrong while checking this file: {msg}",
+    },
+    footer: "Not affiliated with or endorsed by HubSpot or Mailchimp. Results are estimates — review before changing records. Engine {v}.",
+    free_print: "Free audit — example IDs only.",
+    status_done: "Audit complete: {k} of {t} checks ran, {f} issues found.",
+  },
+
+  "zh-TW": {
+    lang_toggle: "English",
+    title: "聯絡人健檢",
+    subtitle: "找出你付了費卻寄不到信的聯絡人，以及重複與資料缺漏。支援 HubSpot、Mailchimp 及其他 CRM 的匯出檔。",
+    privacy: "只在這個瀏覽器裡執行。你的檔案不會上傳到任何地方，這個頁面已被設定為無法發出網路請求。",
+    privacy_more: "報告只顯示紀錄 ID 和數量，不顯示姓名或 email。關閉分頁後，不會留下任何資料。",
+    step1_h: "步驟 1：匯出聯絡人",
+    step1_hubspot: "HubSpot",
+    step1_mailchimp: "Mailchimp",
+    step1_other: "其他 CRM／試算表",
+    hs_steps: [
+      "在 HubSpot 進入 CRM > Contacts（聯絡人），打開 All contacts（所有聯絡人）檢視。",
+      "點右上角的檢視設定圖示，打開 View settings，再選 Export（匯出）。",
+      "File format 選 CSV。",
+      "Language of column headers（欄位標題語言）建議選 English。中文、日文、德文、法文、西班牙文的標題也能辨識，但測試較少。",
+      "點 Customize，選 All properties on records（紀錄的所有屬性）；或者確認你的檢視包含下面列出的欄位。",
+      "點 Export。HubSpot 會用 email 寄下載連結給你。較大的檔案會是 .zip，可以直接把 .zip 拖到這裡。",
+      "使用前請不要先用 Excel 開啟再存檔，這可能改變 ID、日期或中文字。",
+    ],
+    hs_perm: "你需要 HubSpot 的 Export（匯出）權限。如果看不到 Export，請洽你的 HubSpot 管理員。",
+    mc_steps: [
+      "在 Mailchimp 打開 Audience > Export audience，以 CSV 匯出受眾名單。",
+      "Mailchimp 會給你一個 .zip，每種聯絡人狀態（subscribed、unsubscribed、cleaned…）各一個 CSV。直接把整個 .zip 拖到這裡。",
+      "如果你只有分開的 CSV 檔，請一次全選。",
+    ],
+    mc_note: "Mailchimp 的檔名與部分欄位名稱尚未用真實匯出檔確認。每個檔案的狀態是依檔名、狀態欄位，或 UNSUB_TIME／CLEAN_TIME 欄位判斷；請在下方確認，必要時手動修正。",
+    other_steps: [
+      "以 CSV 匯出聯絡人，第一列需為欄位標題。有用的欄位：ID、Email、名字、姓氏、公司、負責人、狀態或階段、建立日期、最後活動日期、退訂、退信。",
+      "如果沒有自動辨識，請在下方設定選擇「Generic CSV」。",
+    ],
+    columns_h: "本工具使用的欄位",
+    col_table: [
+      ["Record ID", "必要（HubSpot）：用來辨識每一筆紀錄", "全部"],
+      ["Marketing contact status", "是否為計費的行銷聯絡人", "A1、A2、A4"],
+      ["Unsubscribed from all email", "是否已退訂所有 email", "A1"],
+      ["Email hard bounce reason", "是否硬退信", "A1"],
+      ["Last marketing email open / click date、Last activity date", "最後互動時間", "A2"],
+      ["Create date", "從未互動者的建立時間", "A2"],
+      ["Email", "判斷重複、無效信箱", "A3、A4"],
+      ["First name、Last name、Company name", "以姓名加公司判斷重複", "A3"],
+      ["Lifecycle stage、Contact owner", "關鍵欄位的填寫率", "A5"],
+      ["任何自訂屬性", "低使用率的自訂屬性", "A6"],
+    ],
+    col_head: ["欄位", "用途", "檢查"],
+    step2_h: "步驟 2：選擇檔案",
+    drop_main: "把聯絡人檔案拖到這裡（.csv 或 .zip）",
+    drop_mobile: "選擇檔案",
+    drop_or: "或",
+    choose_file: "選擇檔案",
+    reading: "正在讀取 {file}…",
+    analysing: "正在檢查 {n} 位聯絡人…",
+    done_status: "{file} · {n} 位聯絡人 · {s} 秒完成",
+    step3_h: "步驟 3（選填）：設定",
+    platform_label: "平台",
+    platform_auto: "自動偵測",
+    platform_detected: "偵測結果：{p}",
+    price_label: "你每月每個聯絡人區塊支付的金額（選填）",
+    price_help: "可以在帳單或合約上找到。留空則不估算節省金額。",
+    block_label: "每個區塊的聯絡人數",
+    block_help: "HubSpot 以區塊加購行銷聯絡人（HubSpot 官方表格，可能變動）：Starter 1,000・Professional 5,000・Enterprise 10,000。若合約不同，請以合約為準。",
+    block_custom: "其他…",
+    contracted_label: "目前方案／級距包含的聯絡人數（選填）",
+    currency_label: "幣別（僅顯示用）",
+    days_label: "超過幾天沒有互動，就算不活躍",
+    days_min: "最少 30 天；已改用 30 天。",
+    report_for_label: "報告對象（客戶或帳號名稱，選填，只存在這個瀏覽器中）",
+    encoding_label: "如果檔案不是 UTF-8，改用此編碼讀取",
+    enc_auto: "自動",
+    colcheck_h: "欄位檢查：找到 {total} 個中的 {found} 個",
+    colcheck_missing_adds: "缺少：補上後可啟用 {checks}",
+    results_h: "結果",
+    report_title: "{name}聯絡人健檢 · {date} · {n} 位聯絡人 · 已執行 {k}/{t} 項檢查",
+    report_for_sep: "{name} ",
+    coverage: "{t} 項檢查中執行了 {k} 項。因為檔案缺少部分欄位，無法檢查：{list}。下方數字不包含這些項目。",
+    kpi_removable: "可考慮不再付費的聯絡人",
+    kpi_saving: "依你輸入的單價，每月預估可省",
+    kpi_saving_none: "輸入單價後估算",
+    kpi_score: "聯絡人健康分數",
+    kpi_contacts: "已檢查的聯絡人",
+    not_checked: "— 未檢查",
+    partial: "部分分數：{k}/{t} 項",
+    score_help: "這是本工具計算的粗略指標（0–100）：從 100 分開始，每發現一項問題就扣分；高優先級的問題、影響比例越高的問題，扣得越多。這不是 HubSpot 的官方指標，也不是和其他公司比較的結果。",
+    priority_help: "高＝目前就在花錢，或影響寄送。中＝值得檢查。低＝例行整理。",
+    sev: { high: "高", medium: "中", low: "低" },
+    check_code: "檢查 {id}",
+    why: "為什麼重要",
+    how: "怎麼修",
+    of_billable: "{d} 位計費聯絡人中的 {n} 位（{p}）",
+    of_all: "{d} 位聯絡人中的 {n} 位（{p}）",
+    of_props: "{d} 個自訂屬性中，有 {n} 個的填寫率低於 1%",
+    dup_counts: "{g} 組 · 多出 {m} 筆",
+    dup_sources: "多出來的紀錄來源：{list}",
+    fill_rates: "填寫率：{list}",
+    examples: "範例紀錄 ID（{n} 筆中的 {k} 筆）：",
+    example_groups: "範例重複組別（{g} 組中的 {k} 組）：",
+    all_ids: "全部紀錄 ID（{n} 筆）：",
+    copy_ids: "複製 ID",
+    copied: "已複製",
+    copy_ids_aria: "複製檢查 {id} 的紀錄 ID",
+    ids_help_hubspot: "這些是 HubSpot 的 Record ID（紀錄 ID）。在 HubSpot 中搜尋或篩選 Record ID，就能找到對應的聯絡人。",
+    ids_help_other: "這些是你檔案中的 ID。若檔案沒有 ID 欄，會顯示成 row-1-25（第 1 個檔案的第 25 行）。",
+    no_issues: "這項檢查沒有發現問題。",
+    skipped_dates: "{n} 位聯絡人因日期無法判讀、{m} 位因完全沒有日期而略過，未計入不活躍。",
+    checks: {
+      A1: {
+        t: "付了費卻收不到信的聯絡人",
+        t_mc: "已退訂、但仍計入 Mailchimp 方案的聯絡人",
+        why: "這些聯絡人已經退訂所有 email，或信箱已經硬退信（或被隔離／標示為無效），所以行銷信寄不到他們。但只要他們還是「行銷聯絡人」，就仍然計入你的計費方案。",
+        why_mc: "Mailchimp 會把 subscribed、unsubscribed、non-subscribed 的聯絡人計入方案；archived 與 cleaned 不計入。已退訂的聯絡人寄不到信，卻仍然計費。",
+        how: [
+          "HubSpot 內建的 Clean up contacts 工具（帳號名稱 > Account & Billing > Marketing Contacts > Clean up contacts）預設就會列出退訂與退信的聯絡人；確認後點 Continue，再點 Schedule changes。",
+          "或者在 CRM > Contacts 勾選聯絡人，點 More > Set as non-marketing contacts。",
+          "變更會在下一個「行銷聯絡人更新日」生效。方案級距不會自動調降，要到續約時才可能調整。",
+        ],
+        how_mc: [
+          "在 Mailchimp 封存（archive）這些聯絡人；封存的聯絡人不計入方案，之後也能取消封存。",
+          "購買授權後，可下載動作檔，用來在 Mailchimp 找到這些聯絡人。",
+        ],
+        how_generic: ["依你的平台計費規則，移除、封存或停用這些聯絡人。"],
+      },
+      A2: {
+        t: "超過 {days} 天沒有互動的聯絡人",
+        why: "在這段期間內沒有開信、點擊或活動紀錄；從未互動的聯絡人，則是在這段期間之前就建立的。他們仍然可能有價值，所以這需要你自己判斷，不是自動刪除的名單。",
+        how: [
+          "先和團隊決定是否要先寄一封喚回信。",
+          "決定不保留的聯絡人，設為非行銷聯絡人（步驟同上）。",
+          "這一項不計入節省金額。",
+        ],
+      },
+      A3: {
+        t: "重複的聯絡人",
+        why: "同一個人出現不只一次：email 相同（包含 Gmail 的點號與 +tag 變化），或姓名加公司相同。重複會讓聯絡人數量灌水，活動紀錄也會分散。",
+        how: [
+          "打開每一組的紀錄並合併，保留歷史最完整的那一筆。",
+          "以「姓名加公司」比對出來的組別，請人工確認，因為可能是不同的人。",
+          "如果多出來的紀錄大多來自同一個來源（例如某次匯入或某個整合），也要一併修正該來源。",
+        ],
+      },
+      A4: {
+        t: "無效或共用信箱（如 info@）",
+        why: "格式不正確的 email，或 info@、sales@ 這類角色信箱。這是本工具的格式檢查，不是實際寄信測試。",
+        how: ["知道正確地址的，就修正錯字。", "角色信箱請判斷是否還要保留為行銷聯絡人。"],
+      },
+      A5: {
+        t: "缺少生命週期階段或負責人的聯絡人",
+        why: "缺少這些欄位，聯絡人就會從報表、名單和分派規則中漏掉。",
+        how: ["批次補上這些欄位（例如直接編輯紀錄，或用 Record ID 重新匯入更新）。", "考慮在建立聯絡人的地方設為必填。"],
+      },
+      A6: {
+        t: "幾乎沒有使用的自訂屬性",
+        why: "沒在用的欄位會讓表單、篩選和報表變得雜亂。本項只檢查匯出檔裡有的欄位。",
+        how: ["隱藏或封存屬性之前，先和團隊確認它沒有在其他地方使用（表單、workflow、整合）。"],
+      },
+    },
+    not_applicable: "此平台不適用",
+    saving_h: "節省金額怎麼算",
+    saving_body: "目前計費聯絡人：{now}。移除 {r} 位收不到信的聯絡人後：{after}。目前級距 {tierNow} → 清理後需要 {tierAfter}（{blocks} 個 {size} 人區塊，每塊 {price} {cur}）＝ 每月 {saving} {cur}。",
+    saving_linear: "如果改為按人數計費，同樣的清理約為每月 {lin} {cur}。",
+    saving_headroom: "距離下一個級距：目前還有 {h} 位；清理後 {h2} 位。",
+    saving_pending: "{n} 位聯絡人已排定在下次更新時變為非行銷聯絡人，這裡不重複計算。",
+    saving_caveats: [
+      "只計算收不到信（檢查 A1）的聯絡人，並只使用你輸入的單價與區塊大小，沒有其他假設。",
+      "HubSpot 會在下一個行銷聯絡人更新日套用非行銷的變更。",
+      "方案級距不會自動調降，你可以在續約時選擇較低的級距。請以帳單或合約為準。",
+    ],
+    tier_h: "取得完整名單",
+    tier_free: "你正在使用免費健檢：每項檢查都有數量，並各提供最多 10 個範例紀錄 ID。",
+    tier_paid_items: [
+      "每項檢查的所有紀錄 ID（重複的聯絡人按組列出）。",
+      "每項檢查可直接使用的動作檔，以及修正清單（CSV：Record ID 加問題代碼）。",
+      "可列印、可交給客戶或主管的報告，以及前後比較的 ID。",
+    ],
+    tier_licensed: "授權已啟用：完整清單與檔案已解鎖。",
+    tier_ref: "授權編號：{ref}",
+    buy: "購買授權",
+    buy_at: "購買授權：{url}（請將此網址複製到瀏覽器開啟）。",
+    buy_unavailable: "授權尚未開賣（預覽版）。",
+    price_line: "單一帳號，一次付費 {price}",
+    have_key: "已經有授權碼？",
+    license_label: "授權碼",
+    unlock: "解鎖",
+    lic_ok: "授權已啟用：完整清單與修正檔已解鎖。",
+    lic_malformed: "這看起來不是完整的授權碼。請從購買確認信中複製完整的授權碼，再貼上一次。",
+    lic_bad: "這組授權碼不適用於本工具。請確認複製正確。",
+    lic_expired: "這組授權碼已到期。",
+    lic_revoked: "這組授權碼已失效。",
+    lic_nokey: "這份工具無法驗證授權碼。",
+    lic_noexp: "這組授權碼沒有有效的到期日，請聯絡賣方。",
+    dl_fix: "下載修正清單（CSV）",
+    dl_fix_locked: "修正清單（CSV）：購買授權後提供",
+    dl_actions: "下載動作檔",
+    print: "列印／另存 PDF",
+    dl_json: "下載原始結果（JSON，給開發人員）",
+    compare_h: "前後比較（選填）",
+    compare_help: "載入同一個帳號較早的匯出檔，看看有什麼變化，例如清理前後或 CRM 搬遷前後。",
+    compare_choose: "選擇較早的匯出檔",
+    compare_clear: "移除比較",
+    compare_head: ["檢查", "之前", "之後", "變化", "已解決", "新增"],
+    compare_totals: "聯絡人 {b} → {a} · 計費聯絡人 {mb} → {ma} · 分數 {sb} → {sa}",
+    compare_na: "無法比較",
+    files_loaded: "檔案：{list}",
+    file_status: "{file} 的狀態",
+    mc_status: { subscribed: "subscribed（已訂閱）", unsubscribed: "unsubscribed（已退訂）", nonsubscribed: "non-subscribed（未訂閱）", cleaned: "cleaned（已清除）", archived: "archived（已封存）" },
+    notes_h: "關於你的檔案",
+    issues: {
+      row_width_mismatch: "{n} 列的欄位數和標題列不同",
+      unterminated_quote: "檔案在引號內結束",
+      stray_quote: "{n} 個多餘的引號",
+      contact_without_id_skipped: "已略過 {n} 列（缺少 ID）",
+      duplicate_record_id_skipped: "已略過 {n} 列（ID 重複）",
+      non_numeric_record_id: "{n} 個 Record ID 不是數字，請確認檔案沒有被修改過",
+      a2_skipped_unreadable_dates: "{n} 位聯絡人的日期無法判讀，未計入不活躍",
+      a2_skipped_no_dates: "{n} 位聯絡人沒有任何互動或建立日期，未計入不活躍",
+      delimiter_semicolon: "欄位以分號分隔",
+      delimiter_tab: "欄位以 Tab 分隔",
+      delimiter_pipe: "欄位以 | 分隔",
+      no_id_column_row_numbers_used: "沒有 ID 欄位，改用列號作為 ID",
+      mailchimp_status_unknown: "{n} 位聯絡人的 Mailchimp 狀態不明（視為計費）；請為每個檔案設定狀態",
+      invalid_price_ignored: "輸入的單價不是有效數字，因此沒有估算節省金額",
+      already_set_to_non_marketing: "{n} 位聯絡人已排定在下次更新時變為非行銷聯絡人",
+      rows_over_limit_skipped: "超過 1,000,000 列上限的 {n} 列已略過",
+      encoding: "檔案不是 UTF-8，已用 {enc} 讀取；如果姓名看起來不對，請在設定中改用其他編碼",
+      garbled: "部分文字看起來是亂碼，以姓名比對重複的結果可能受到影響",
+    },
+    issue_generic: "{k}（{n}）",
+    errors: {
+      E_ZIP_DAMAGED: "這個 .zip 檔似乎已損壞。請重新下載，或解壓縮後選擇裡面的 .csv 檔。",
+      E_ZIP_UNSUPPORTED: "這裡無法開啟這個 .zip 檔。請先解壓縮，再選擇裡面的 .csv 檔。",
+      E_ZIP_ENCRYPTED: "這個 .zip 檔有密碼保護。請先解壓縮，再選擇裡面的 .csv 檔。",
+      E_ZIP_NO_CSV: "這個 .zip 檔裡沒有 CSV 檔。",
+      E_EXCEL: "這是 Excel 檔。請重新匯出並把 File format 設為 CSV，或在 Excel 用「另存新檔 → CSV UTF-8」。",
+      E_NOT_CSV: "這不是 CSV 檔。請選擇你匯出的 .csv 檔。",
+      E_EMPTY: "這個檔案看起來是空的，或不是 CSV。請選擇你匯出的 .csv 檔。",
+      E_ENCODING: "無法判讀檔案的文字編碼。請另存為「CSV UTF-8」後再試一次。",
+      E_NO_ID_LANG: "找不到「Record ID」欄位。請重新匯出，並把 Language of column headers 設為 English；或在設定中把平台改為「Generic CSV」。",
+      E_NO_ID: "找不到「Record ID」欄位。請重新匯出並包含 Record ID（選擇 All properties on records 就會包含）；或在設定中把平台改為「Generic CSV」。",
+      E_TOO_BIG: "檔案超過 {mb} MB，無法在瀏覽器中檢查。請只匯出步驟 1 列出的欄位。",
+      E_READ: "無法讀取檔案。如果它正在其他程式中開啟，請先關閉再試一次。",
+      E_UNKNOWN: "檢查這個檔案時發生錯誤：{msg}",
+    },
+    footer: "本工具與 HubSpot、Mailchimp 無關，也未經其背書。結果為估計值，變更紀錄前請先確認。Engine {v}。",
+    free_print: "免費健檢：僅含範例 ID。",
+    status_done: "健檢完成：已執行 {t} 項檢查中的 {k} 項，發現 {f} 項問題。",
+  },
+};
+
+function makeT(lang) {
+  const table = STRINGS[lang] || STRINGS.en;
+  const get = (key) => key.split(".").reduce((o, k) => (o == null ? o : o[k]), table) ??
+    key.split(".").reduce((o, k) => (o == null ? o : o[k]), STRINGS.en);
+  return (key, vars = {}) => {
+    const v = get(key);
+    if (typeof v !== "string") return v ?? key;
+    return v.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  };
+}
+
+// UI glue. Bundled with the engine into one inline script by build.mjs (no imports at runtime, no network).
+// All user/file-derived text is inserted with textContent / createTextNode — never as HTML.
+/* global prepare, audit, applyTier, fixCSV, actionFiles, compareResults, fileToTexts, verifyLicense, makeT,
+   STRINGS, ENGINE_VERSION, FREE_SAMPLE_IDS, PUBLIC_KEY_JWK, PRODUCT, SELF_TEST */
+// Capacity: chosen from tools/perf-browser.mjs + tests/security/resource-limits.test.mjs (2 GiB heap budget).
+const MAX_FILE_MB = 100;
+const CHECK_IDS = ["A1", "A2", "A3", "A4", "A5", "A6"];
 const $ = (id) => document.getElementById(id);
-const state = { csv: null, full: null, licensed: false };
-const SEV = { high: "High", medium: "Medium", low: "Low" };
+const ui = {
+  lang: /^zh/i.test((typeof navigator !== "undefined" && navigator.language) || "") ? "zh-TW" : "en",
+  raw: [], texts: [], ds: null, full: null, license: null, licenseMsg: null, fileStatus: {},
+  compare: null, error: null, busy: false, lastStatus: "",
+};
+let t = makeT(ui.lang);
 
-function show(el, on) { el.classList.toggle("hidden", !on); }
-function setError(msg) { $("error").textContent = msg || ""; show($("error"), !!msg); }
-function text(el, value) { el.textContent = value; return el; }
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else n.setAttribute(k, v);
+  }
+  for (const k of kids) n.append(k);
+  return n;
+};
+const show = (node, on) => node.classList.toggle("hidden", !on);
+const fmt = (n, d = 0) => (n == null || Number.isNaN(n) ? "—" : Number(n).toLocaleString(ui.lang === "zh-TW" ? "zh-TW" : "en-US",
+  { maximumFractionDigits: d, minimumFractionDigits: 0 }));
+const pct = (x) => `${(x * 100).toFixed(1)}%`;
+const currency = () => ($("currency").value || "").trim().slice(0, 8);
 
-function download(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const a = document.createElement("a");
-  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+// ---------------------------------------------------------------------------------------------- i18n
+function applyStatic() {
+  document.documentElement.lang = ui.lang === "zh-TW" ? "zh-Hant-TW" : "en";
+  document.title = t("title");
+  for (const n of document.querySelectorAll("[data-i18n]")) n.textContent = t(n.getAttribute("data-i18n"));
+  for (const n of document.querySelectorAll("[data-i18n-list]"))
+    n.replaceChildren(...t(n.getAttribute("data-i18n-list")).map((s) => el("li", { text: s })));
+  for (const n of document.querySelectorAll("[data-i18n-row]"))
+    n.replaceChildren(...t(n.getAttribute("data-i18n-row")).map((s) => el("th", { text: s, scope: "col" })));
+  $("col-table").replaceChildren(...t("col_table").map((r) => el("tr", {}, ...r.map((c) => el("td", { text: c })))));
+  $("footer").textContent = t("footer", { v: ENGINE_VERSION });
+  const price = PRODUCT && PRODUCT.price_display;
+  $("price-line").textContent = price ? t("price_line", { price }) : "";
+  // The purchase address is shown as plain text, not a link: the page contains no outbound links at all.
+  const buyUrl = PRODUCT && /^https:\/\/[^\s<>"]+$/.test(PRODUCT.buy_url || "") ? PRODUCT.buy_url : null;
+  show($("buy"), !!buyUrl);
+  $("buy").textContent = buyUrl ? t("buy_at", { url: buyUrl }) : "";
+  show($("buy-unavailable"), !buyUrl);
+}
+
+// ---------------------------------------------------------------------------------------------- errors / status
+function setError(code, vars = {}) {
+  ui.error = code ? { code, vars } : null;
+  const box = $("error");
+  if (!code) { box.textContent = ""; show(box, false); return; }
+  box.textContent = t("errors." + code, vars);
+  show(box, true);
+}
+function errorCodeOf(err) {
+  if (err && err.code && STRINGS.en.errors[err.code]) return [err.code, {}];
+  return ["E_UNKNOWN", { msg: String((err && err.message) || err).slice(0, 200) }];
+}
+const fileStatus = (msg) => { $("file-status").textContent = msg; };
+
+// ---------------------------------------------------------------------------------------------- loading
+function readOpts() {
+  const blockSel = $("block").value;
+  const block = blockSel === "custom" ? Number($("block-custom").value) || 1000 : Number(blockSel);
+  let days = Number($("days").value) || 365;
+  show($("days-msg"), days < 30);
+  days = Math.max(30, days);
+  const price = $("price").value.trim();
+  return { inactiveDays: days, price: price === "" ? null : Number(price), blockSize: block,
+    contracted: $("contracted").value.trim() === "" ? null : Number($("contracted").value) };
+}
+
+async function decodeAll() {
+  const enc = $("encoding").value;
+  const fallback = enc === "auto" ? (ui.lang === "zh-TW" ? "big5" : "windows-1252") : enc;
+  const texts = [];
+  for (const f of ui.raw) texts.push(...await fileToTexts(f.name, f.bytes, fallback));
+  return texts;
+}
+
+async function loadFiles(list) {
+  const files = [...(list || [])];
+  if (!files.length) return;
+  setError(null);
+  const total = files.reduce((s, f) => s + f.size, 0);
+  if (total > MAX_FILE_MB * 1024 * 1024) { setError("E_TOO_BIG", { mb: MAX_FILE_MB }); return; }
+  fileStatus(t("reading", { file: files.map((f) => f.name).join(", ") }));
+  try {
+    ui.raw = [];
+    for (const f of files) ui.raw.push({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) });
+    ui.texts = await decodeAll();
+  } catch (err) {
+    ui.raw = []; ui.texts = [];
+    fileStatus("");
+    if (err && err.code) setError(...errorCodeOf(err)); else setError("E_READ");
+    show($("results"), false);
+    return;
+  }
+  ui.fileStatus = {};
+  ui.compare = null;
+  await prepareAndRender(true);
+}
+
+async function prepareAndRender(focus) {
+  if (!ui.texts.length) return;
+  const t0 = performance.now();
+  const rows = ui.texts.reduce((s, x) => s + (x.text.match(/\n/g) || []).length, 0);
+  fileStatus(t("analysing", { n: fmt(rows) }));
+  await new Promise((r) => setTimeout(r, 0)); // let the status paint before heavy work
+  try {
+    ui.ds = prepare(ui.texts.map((x) => ({ name: x.name, text: x.text })), { platform: $("platform").value,
+      fileStatus: ui.fileStatus });
+  } catch (err) {
+    ui.ds = null;
+    setError(...errorCodeOf(err));
+    show($("results"), false);
+    fileStatus("");
+    return;
+  }
+  setError(null);
+  render();
+  const s = ((performance.now() - t0) / 1000).toFixed(1);
+  fileStatus(t("done_status", { file: ui.texts.map((x) => x.name).join(", "), n: fmt(ui.ds.contacts.length), s }));
+  $("step1").open = false;
+  if (focus) $("results-h").focus();
+}
+
+// ---------------------------------------------------------------------------------------------- rendering
+function checkTitle(f, r) {
+  const c = `checks.${f.id}`;
+  if (f.id === "A1" && r.platform === "mailchimp") return t(c + ".t_mc");
+  return t(c + ".t", { days: readOpts().inactiveDays });
+}
+
+function copyButton(id, ids) {
+  const b = el("button", { type: "button", class: "secondary", "aria-label": t("copy_ids_aria", { id }) });
+  b.textContent = t("copy_ids");
+  b.addEventListener("click", async () => {
+    const txt = ids.join("\n");
+    try { await navigator.clipboard.writeText(txt); } catch {
+      const ta = el("textarea"); ta.value = txt; document.body.append(ta); ta.select();
+      try { document.execCommand("copy"); } catch { /* ignore */ } ta.remove();
+    }
+    b.textContent = t("copied");
+    setTimeout(() => { b.textContent = t("copy_ids"); }, 1500);
+  });
+  return b;
+}
+
+function findingCard(f, r, licensed) {
+  const card = el("article", { class: `card finding ${f.severity}`, "data-check": f.id });
+  const head = el("div", { class: "finding-head" },
+    el("h3", {}, el("span", { class: `badge ${f.severity}`, text: t("sev." + f.severity) }), checkTitle(f, r)),
+    el("span", { class: "small muted", text: t("check_code", { id: f.id }) }));
+  card.append(head);
+  let countText;
+  if (f.id === "A6") countText = t("of_props", { n: fmt(f.count), d: fmt(r.totals.custom_properties) });
+  else if (f.id === "A3") countText = t("dup_counts", { g: fmt(f.group_count), m: fmt(f.extra_records) }) + " · " +
+    t("of_all", { n: fmt(f.count), d: fmt(r.totals.contacts), p: pct(f.share) });
+  else if (f.id === "A5") countText = t("of_all", { n: fmt(f.count), d: fmt(r.totals.contacts), p: pct(f.share) });
+  else countText = t("of_billable", { n: fmt(f.count), d: fmt(r.totals.marketing_contacts), p: pct(f.share) });
+  card.append(el("p", { class: "count", text: countText }));
+  if (f.id === "A5" && f.fill_rate) card.append(el("p", { class: "small", text: t("fill_rates", { list:
+    Object.entries(f.fill_rate).map(([k, v]) => `${k === "lifecyclestage" ? "Lifecycle stage" : "Contact owner"} ${pct(v)}`).join(" · ") }) }));
+  if (f.id === "A3" && f.duplicate_sources && Object.keys(f.duplicate_sources).length) {
+    const list = Object.entries(f.duplicate_sources).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, v]) => `${k} (${fmt(v)})`).join(", ");
+    card.append(el("p", { class: "small", text: t("dup_sources", { list }) }));
+  }
+  if (f.id === "A2" && (f.skipped_unreadable_dates || f.skipped_no_dates))
+    card.append(el("p", { class: "small warn", text: t("skipped_dates", { n: fmt(f.skipped_unreadable_dates), m: fmt(f.skipped_no_dates) }) }));
+  const why = f.id === "A1" && r.platform === "mailchimp" ? t("checks.A1.why_mc") : t(`checks.${f.id}.why`);
+  card.append(el("p", {}, el("b", { text: t("why") + ": " }), why));
+  let how = t(`checks.${f.id}.how`);
+  if (f.id === "A1" && r.platform === "mailchimp") how = t("checks.A1.how_mc");
+  else if (f.id === "A1" && r.platform === "generic") how = t("checks.A1.how_generic");
+  card.append(el("p", { style: "margin-bottom:0" }, el("b", { text: t("how") + ":" })), el("ol", {}, ...how.map((s) => el("li", { text: s }))));
+  if (!f.count) { card.append(el("p", { class: "small muted", text: t("no_issues") })); return card; }
+  const ids = f.affected_ids;
+  let label;
+  if (licensed) label = t("all_ids", { n: fmt(f.count) });
+  else if (f.id === "A3") label = t("example_groups", { k: (f.groups || []).length, g: fmt(f.group_count) });
+  else label = t("examples", { k: ids.length, n: fmt(f.count) });
+  const idText = f.id === "A3" && f.groups ? f.groups.map((g) => g.join(" + ")).join(" | ") : ids.join(", ");
+  card.append(el("p", { class: "small", style: "margin-bottom:2px", text: label }), el("div", { class: "ids", text: idText }));
+  if (f.id !== "A6") card.append(el("p", { class: "small muted", style: "margin:4px 0",
+    text: r.platform === "hubspot" ? t("ids_help_hubspot") : t("ids_help_other") }));
+  card.append(copyButton(f.id, ids));
+  return card;
+}
+
+function renderColumnCheck(r) {
+  const needs = { id: ["A1", "A2", "A3", "A4", "A5", "A6"], hs_marketable_status: ["A1", "A2", "A4"],
+    hs_email_optout: ["A1"], hs_email_hard_bounce_reason_enum: ["A1"], hs_email_last_open_date: ["A2"],
+    hs_email_last_click_date: ["A2"], notes_last_updated: ["A2"], createdate: ["A2"], email: ["A3", "A4"],
+    firstname: ["A3"], lastname: ["A3"], company: ["A3"], lifecyclestage: ["A5"], hubspot_owner_id: ["A5"] };
+  const label = { id: "Record ID", hs_marketable_status: "Marketing contact status", hs_email_optout: "Unsubscribed from all email",
+    hs_email_hard_bounce_reason_enum: "Email hard bounce reason", hs_email_last_open_date: "Last marketing email open date",
+    hs_email_last_click_date: "Last marketing email click date", notes_last_updated: "Last activity date",
+    createdate: "Create date", email: "Email", firstname: "First name", lastname: "Last name", company: "Company name",
+    lifecyclestage: "Lifecycle stage", hubspot_owner_id: "Contact owner" };
+  const fields = r.platform === "hubspot" ? Object.keys(label)
+    : Object.keys(label).filter((k) => !["hs_marketable_status"].includes(k) || r.platform === "generic");
+  const mapped = new Set(r.columns.mapped);
+  const items = fields.map((k) => {
+    const ok = mapped.has(k);
+    return el("li", {}, el("span", { class: ok ? "ok" : "miss", text: ok ? "✓ " : "✗ " }), label[k],
+      ok ? "" : el("span", { class: "small muted", text: " — " + t("colcheck_missing_adds", { checks: needs[k].join(", ") }) }));
+  });
+  $("colcheck-h").textContent = t("colcheck_h", { found: fields.filter((k) => mapped.has(k)).length, total: fields.length });
+  $("colcheck-list").replaceChildren(...items);
+}
+
+function renderNotes(r) {
+  const notes = [];
+  for (const [k, v] of Object.entries(r.data_issues)) {
+    if (/^ambiguous_or_unparsable_dates_/.test(k)) continue;
+    const key = "issues." + k;
+    const s = t(key, { n: fmt(v) });
+    notes.push(s === key || typeof s !== "string" ? t("issue_generic", { k: k.replace(/_/g, " "), n: fmt(v) }) : s);
+  }
+  for (const x of ui.texts) if (x.note) notes.push(t("issues.encoding", { enc: x.encoding }));
+  const sample = ui.texts.map((x) => x.text.slice(0, 200000)).join("");
+  if (sample.length && (sample.match(/�/g) || []).length > Math.max(3, sample.length / 1000)) notes.push(t("issues.garbled"));
+  const box = $("notes");
+  box.replaceChildren(el("b", { text: t("notes_h") + ": " }), el("ul", {}, ...notes.map((s) => el("li", { text: s }))));
+  show(box, notes.length > 0);
+}
+
+function renderFileList(r) {
+  const box = $("file-list");
+  box.replaceChildren();
+  if (r.platform !== "mailchimp" && ui.texts.length < 2) return;
+  box.append(el("p", { style: "margin:4px 0", text: t("files_loaded", { list: "" }) }));
+  for (const f of ui.texts) {
+    const row = el("div", {}, el("span", { text: f.name + " " }));
+    if (r.platform === "mailchimp") {
+      const sel = el("select", { "aria-label": t("file_status", { file: f.name }) });
+      const current = ui.fileStatus[f.name] || "";
+      sel.append(el("option", { value: "", text: t("platform_auto") }));
+      for (const s of ["subscribed", "unsubscribed", "nonsubscribed", "cleaned", "archived"])
+        sel.append(el("option", { value: s, text: t("mc_status." + s) }));
+      sel.value = current;
+      sel.addEventListener("change", () => {
+        if (sel.value) ui.fileStatus[f.name] = sel.value; else delete ui.fileStatus[f.name];
+        prepareAndRender(false);
+      });
+      row.append(sel);
+    }
+    box.append(row);
+  }
 }
 
 function render() {
-  if (!state.csv) return;
-  try {
-    state.full = runAudit(state.csv, { pricePer1000: $("price").value === "" ? null : Number($("price").value),
-      inactiveDays: Math.max(30, Number($("days").value) || 365) });
-  } catch (err) { setError(err.message); show($("results"), false); return; }
-  setError("");
-  const r = applyTier(state.full, state.licensed);
-  text($("k-score"), `${r.health_score}/100`);
-  text($("k-removable"), r.removable_marketing_contacts.toLocaleString());
-  text($("k-contacts"), r.totals.contacts.toLocaleString());
-  text($("k-saving"), r.savings ? r.savings.estimated_monthly_saving.toLocaleString() : "–");
-  text($("k-saving-label"), r.savings ? "estimated monthly saving (your currency)" : "enter your price to estimate savings");
-  text($("saving-note"), r.savings ? r.savings.note : "");
-  const ne = r.findings.filter((f) => f.not_evaluated);
-  show($("not-evaluated"), ne.length > 0);
-  $("not-evaluated").textContent = ne.length ? "Not evaluated (columns missing from your export): " +
-    ne.map((f) => `${f.id} ${f.title} — needs ${f.needs_columns.join(", ")}`).join("; ") : "";
-  const tbody = $("rows");
-  tbody.replaceChildren();
-  for (const f of r.findings.filter((x) => !x.not_evaluated)) {
-    const tr = document.createElement("tr");
-    const sev = text(document.createElement("td"), SEV[f.severity]); sev.className = `sev-${f.severity}`;
-    const check = document.createElement("td");
-    check.append(text(document.createElement("b"), f.id + " "), f.title);
-    if (f.affected_ids.length) {
-      const ids = text(document.createElement("div"), (f.id === "A6" ? "Properties: " : "Record IDs: ") +
-        f.affected_ids.join(", ") + (f.truncated ? ` … (${f.count - f.affected_ids.length} more in the full list)` : ""));
-      ids.className = "ids"; check.append(ids);
-    }
-    tr.append(sev, check, text(document.createElement("td"), f.count.toLocaleString()),
-      text(document.createElement("td"), (f.share * 100).toFixed(1) + "%"), text(document.createElement("td"), f.action));
-    tbody.append(tr);
+  if (!ui.ds) return;
+  const opts = readOpts();
+  ui.full = audit(ui.ds, opts);
+  const licensed = !!(ui.license && ui.license.valid);
+  const r = applyTier(ui.full, ui.license);
+  const lang = ui.lang;
+  $("platform-detected").textContent = t("platform_detected", { p: ui.ds.platformName });
+  const name = $("report-for").value.trim();
+  const k = r.evaluated.length, total = CHECK_IDS.length - r.findings.filter((f) => f.not_applicable).length;
+  $("report-title").textContent = t("report_title", { name: name ? t("report_for_sep", { name }) : "", date: r.as_of,
+    n: fmt(r.totals.contacts), k, t: total });
+  renderColumnCheck(r);
+  renderFileList(r);
+  const missing = r.findings.filter((f) => f.not_evaluated && !f.not_applicable);
+  show($("coverage"), missing.length > 0);
+  $("coverage").textContent = missing.length ? t("coverage", { k, t: total, list: missing.map((f) => checkTitle(f, r)).join("; ") }) : "";
+  const a1 = r.findings.find((f) => f.id === "A1");
+  const a1ok = a1 && !a1.not_evaluated;
+  $("k-removable").textContent = a1ok ? fmt(r.removable_marketing_contacts) : t("not_checked");
+  if (!a1ok) { $("k-saving").textContent = t("not_checked"); $("k-saving-label").textContent = t("kpi_saving"); }
+  else if (!r.savings) { $("k-saving").textContent = "—"; $("k-saving-label").textContent = t("kpi_saving_none"); }
+  else { $("k-saving").textContent = `${fmt(r.savings.estimated_monthly_saving, 2)} ${currency()}`; $("k-saving-label").textContent = t("kpi_saving"); }
+  $("k-score").textContent = r.health_score == null ? "—"
+    : missing.length ? `${r.health_score}/100 · ${t("partial", { k, t: total })}` : `${r.health_score}/100`;
+  $("k-contacts").textContent = fmt(r.totals.contacts);
+  renderNotes(r);
+  $("findings").replaceChildren(...r.findings.filter((f) => !f.not_evaluated).map((f) => findingCard(f, r, licensed)));
+  // savings explanation
+  const s = r.savings;
+  show($("saving-box"), !!(s && a1ok));
+  if (s && a1ok) {
+    const cur = currency();
+    $("saving-body").textContent = t("saving_body", { now: fmt(s.billable_contacts), r: fmt(s.removable_contacts),
+      after: fmt(s.contacts_after_cleanup), tierNow: fmt(s.tier_now), tierAfter: fmt(s.tier_after), blocks: fmt(s.blocks_saved),
+      size: fmt(s.block_size), price: fmt(s.price_per_block, 2), saving: fmt(s.estimated_monthly_saving, 2), cur });
+    const extra = [t("saving_linear", { lin: fmt(s.linear_estimate, 2), cur }),
+      t("saving_headroom", { h: fmt(s.headroom_before_next_tier), h2: fmt(s.headroom_after_cleanup) })];
+    if (s.already_pending_non_marketing) extra.push(t("saving_pending", { n: fmt(s.already_pending_non_marketing) }));
+    $("saving-extra").replaceChildren(...extra.map((x) => el("li", { text: x })));
   }
-  const issues = Object.entries(r.data_issues);
-  text($("issues"), issues.length ? "Notes on your file: " + issues.map(([k, v]) => `${k.replace(/_/g, " ")} (${v})`).join(", ") : "");
-  text($("tier-msg"), state.licensed ? "Licensed: full record lists and the fix file are unlocked."
-    : `Free version: up to ${FREE_SAMPLE_IDS} example IDs per check. A license unlocks every ID and a fix file ` +
-      "you can use to filter records in HubSpot." + (PUBLIC_KEY_JWK ? "" : " (Licensing is not configured in this build.)"));
-  $("dl-csv").disabled = !state.licensed;
+  // tier panel
+  $("tier-msg").textContent = licensed ? t("tier_licensed") : t("tier_free");
+  show($("tier-items"), !licensed);
+  $("dl-csv").textContent = licensed ? t("dl_fix") : t("dl_fix_locked");
+  $("dl-csv").disabled = !licensed;
+  show($("dl-actions"), licensed);
+  $("license-ref").textContent = licensed && r.license_ref ? t("tier_ref", { ref: r.license_ref }) : "";
+  show($("free-print"), !licensed);
+  renderLicenseMsg();
+  renderCompare();
   show($("results"), true);
+  const issues = r.findings.filter((f) => !f.not_evaluated && f.count).length;
+  const status = t("status_done", { k, t: total, f: issues });
+  if (status !== ui.lastStatus) { $("status").textContent = status; ui.lastStatus = status; }
+  void lang;
 }
 
-function readFile(file) {
-  if (!file) return;
-  if (file.size > 200 * 1024 * 1024) { setError("That file is larger than 200 MB."); return; }
-  const reader = new FileReader();
-  reader.onload = () => { state.csv = String(reader.result); render(); };
-  reader.onerror = () => setError("The file could not be read.");
-  reader.readAsText(file, "utf-8");
+// ---------------------------------------------------------------------------------------------- compare
+function renderCompare() {
+  const out = $("compare-out");
+  show($("compare-clear"), !!ui.compare);
+  if (!ui.compare || !ui.full) { out.replaceChildren(); return; }
+  let c;
+  try { c = compareResults(audit(ui.compare, readOpts()), ui.full); } catch { out.replaceChildren(); return; }
+  const rows = c.checks.map((x) => el("tr", {}, el("td", { text: `${x.id} ${checkTitle(x, ui.full)}` }),
+    ...(x.comparable ? [fmt(x.before), fmt(x.after), (x.delta > 0 ? "+" : "") + fmt(x.delta), fmt(x.resolved), fmt(x.new)]
+      .map((v) => el("td", { text: v })) : [el("td", { text: t("compare_na"), colspan: "5" })])));
+  out.replaceChildren(
+    el("p", { text: t("compare_totals", { b: fmt(c.contacts.before), a: fmt(c.contacts.after), mb: fmt(c.marketing_contacts.before),
+      ma: fmt(c.marketing_contacts.after), sb: c.health_score.before ?? "—", sa: c.health_score.after ?? "—" }) }),
+    el("div", { class: "table-wrap" }, el("table", { class: "small" },
+      el("thead", {}, el("tr", {}, ...t("compare_head").map((h) => el("th", { text: h, scope: "col" })))), el("tbody", {}, ...rows))));
 }
+
+async function loadCompare(list) {
+  const files = [...(list || [])];
+  if (!files.length) return;
+  try {
+    const texts = [];
+    for (const f of files) texts.push(...await fileToTexts(f.name, new Uint8Array(await f.arrayBuffer()),
+      ui.lang === "zh-TW" ? "big5" : "windows-1252"));
+    ui.compare = prepare(texts.map((x) => ({ name: x.name, text: x.text })), { platform: ui.ds ? ui.ds.platform : "auto" });
+    setError(null);
+  } catch (err) { ui.compare = null; setError(...errorCodeOf(err)); }
+  render();
+}
+
+// ---------------------------------------------------------------------------------------------- license
+const LIC_MSG = { "malformed key": "lic_malformed", "signature does not match": "lic_bad", "invalid key": "lic_bad",
+  "key expired": "lic_expired", "key revoked": "lic_revoked", "no public key configured": "lic_nokey",
+  "key has no valid expiry date": "lic_noexp", "unsupported key version": "lic_bad" };
+function renderLicenseMsg() {
+  const m = $("license-msg");
+  if (!ui.licenseMsg) { m.textContent = ""; return; }
+  m.textContent = t(ui.licenseMsg);
+  m.className = "small " + (ui.licenseMsg === "lic_ok" ? "ok" : "miss");
+}
+async function unlock() {
+  const res = await verifyLicense($("license").value, PUBLIC_KEY_JWK);
+  if (!PUBLIC_KEY_JWK) console.warn("Licensing is not configured in this build (no public key).");
+  ui.license = res.valid ? res : null;
+  ui.licenseMsg = res.valid ? "lic_ok" : (LIC_MSG[res.reason] || "lic_bad");
+  if (ui.ds) render(); else renderLicenseMsg();
+}
+
+// ---------------------------------------------------------------------------------------------- downloads
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = el("a", { href: url, download: name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const stamp = () => (ui.full ? ui.full.as_of : "");
+
+// ---------------------------------------------------------------------------------------------- init
+function debounce(fn, ms) { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; }
 
 function init() {
-  text($("ver"), ENGINE_VERSION);
+  applyStatic();
+  $("lang").addEventListener("click", () => {
+    ui.lang = ui.lang === "zh-TW" ? "en" : "zh-TW";
+    t = makeT(ui.lang);
+    applyStatic();
+    if (ui.error) setError(ui.error.code, ui.error.vars);
+    if (ui.ds) render(); else renderLicenseMsg();
+  });
+  for (const id of ["hubspot", "mailchimp", "other"]) $("tab-" + id).addEventListener("click", () => {
+    for (const j of ["hubspot", "mailchimp", "other"]) {
+      $("tab-" + j).setAttribute("aria-selected", String(j === id));
+      show($("pane-" + j), j === id);
+    }
+  });
   const drop = $("drop");
   drop.addEventListener("click", () => $("file").click());
   drop.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("file").click(); } });
-  $("file").addEventListener("change", (e) => readFile(e.target.files[0]));
+  $("file").addEventListener("change", (e) => { loadFiles(e.target.files); e.target.value = ""; });
   drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
   drop.addEventListener("dragleave", () => drop.classList.remove("over"));
-  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); readFile(e.dataTransfer.files[0]); });
-  $("price").addEventListener("input", render);
-  $("days").addEventListener("change", render);
-  $("unlock").addEventListener("click", async () => {
-    const res = await verifyLicense($("license").value, PUBLIC_KEY_JWK);
-    state.licensed = res.valid;
-    if (!res.valid) setError(`License not accepted: ${res.reason}.`); else setError("");
-    render();
+  drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); loadFiles(e.dataTransfer.files); });
+  const rerender = debounce(() => { if (ui.ds) render(); }, 250);
+  for (const id of ["price", "contracted", "currency", "days", "report-for", "block-custom"]) $(id).addEventListener("input", rerender);
+  $("block").addEventListener("change", () => { show($("block-custom"), $("block").value === "custom"); rerender(); });
+  $("platform").addEventListener("change", () => prepareAndRender(false));
+  $("encoding").addEventListener("change", async () => {
+    if (!ui.raw.length) return;
+    try { ui.texts = await decodeAll(); await prepareAndRender(false); } catch (err) { setError(...errorCodeOf(err)); }
   });
-  $("dl-json").addEventListener("click", () => state.full &&
-    download("contact-audit.json", JSON.stringify(applyTier(state.full, state.licensed), null, 1), "application/json"));
+  $("unlock").addEventListener("click", unlock);
+  $("license").addEventListener("keydown", (e) => { if (e.key === "Enter") unlock(); });
+  $("dl-json").addEventListener("click", () => ui.full &&
+    download(`contact-audit-${stamp()}.json`, JSON.stringify(applyTier(ui.full, ui.license), null, 1), "application/json"));
   $("dl-csv").addEventListener("click", () => {
-    try { download("contact-audit-fix-list.csv", fixCSV(applyTier(state.full, state.licensed)), "text/csv"); }
-    catch (err) { setError(err.message); }
+    try { download(`contact-audit-fix-list-${stamp()}.csv`, fixCSV(applyTier(ui.full, ui.license)), "text/csv"); }
+    catch (err) { setError(...errorCodeOf(err)); }
   });
+  $("dl-actions").addEventListener("click", () => {
+    try {
+      const files = actionFiles(applyTier(ui.full, ui.license), ui.ds);
+      files.forEach((f, i) => setTimeout(() => download(`${stamp()}-${f.name}`, f.csv, "text/csv"), i * 400));
+    } catch (err) { setError(...errorCodeOf(err)); }
+  });
+  $("print").addEventListener("click", () => window.print());
+  $("compare-btn").addEventListener("click", () => $("compare-file").click());
+  $("compare-file").addEventListener("change", (e) => { loadCompare(e.target.files); e.target.value = ""; });
+  $("compare-clear").addEventListener("click", () => { ui.compare = null; render(); });
 }
 init();
 
 // Browser self-test hook: only present in builds made with build({ selfTest }) — never in a normal build.
 if (typeof SELF_TEST !== "undefined" && SELF_TEST) {
-  state.csv = SELF_TEST.csv;
+  ui.texts = [{ name: "selftest.csv", text: SELF_TEST.csv }];
   $("price").value = "10";
-  verifyLicense(SELF_TEST.license, PUBLIC_KEY_JWK).then((res) => {
-    state.licensed = res.valid;
-    render();
+  verifyLicense(SELF_TEST.license, PUBLIC_KEY_JWK).then(async (res) => {
+    ui.license = res.valid ? res : null;
+    await prepareAndRender(false);
     document.body.setAttribute("data-selftest", JSON.stringify({ licensed: res.valid, reason: res.reason || null,
-      cryptoAvailable: !!(globalThis.crypto && crypto.subtle), rows: $("rows").children.length,
+      cryptoAvailable: !!(globalThis.crypto && crypto.subtle), rows: $("findings").children.length,
       score: $("k-score").textContent, csvEnabled: !$("dl-csv").disabled }));
   });
 }

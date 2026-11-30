@@ -1,0 +1,33 @@
+# CI for product/crm-audit: unit, held-out QA, security and real-browser E2E tests on every PR touching it.
+# No secrets are used and nothing is deployed or published by this workflow.
+name: crm-audit CI
+on:
+  pull_request:
+    paths: ["product/crm-audit/**", ".github/workflows/crm-audit-ci.yml"]
+  push:
+    branches: [main]
+    paths: ["product/crm-audit/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: product/crm-audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Unit, held-out QA and security tests (Node)
+        run: npm test
+      - name: Committed preview build matches the source
+        run: node build.mjs --out /tmp/check.html && cmp /tmp/check.html dist/crm-audit.html
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+      - name: Real-browser E2E (Chromium, Firefox, WebKit)
+        env:
+          BROWSERS: chromium,firefox,webkit
+        run: npm run test:e2e

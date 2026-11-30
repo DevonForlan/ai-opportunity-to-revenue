@@ -140,3 +140,25 @@ Note: "Published/updated" is UNKNOWN when the page showed no date.
 ## Phase 3 product 04 — AI 文件自動化（D）與 MarTech 自動化（M）（2026-11-30）
 
 54 筆來源（P4-D01–D28、P4-M01–M26）見 `research/phase3_product/04_sources.csv`（含 evidence_label）；分析見 `research/phase3_product/04_DOC_AND_MARTECH_AUTOMATION.md`。主要來源：Parseur／AWS Textract／Nanonets／Mindee／Veryfi／Rossum／Google Document AI 定價頁、財政部電子發票 API 使用規範與證明聯二維條碼規格 Ver1.9、Shopify App Store 頁、Shopify Magic、Google Business Profile API FAQ、LINE 官方帳號 AI 報導、Tasker／PRO360（沿用 20C）。Azure 價格欄位、Tasker 搜尋頁無法取得；Fiverr／Upwork 數字僅取自搜尋摘要。
+
+## Phase 4 launch 02/03 — 競品差異化與商業模式證據（2026-11-30）
+
+26 筆競品／服務資料（C01–C26）見 `research/phase4_launch/competitors.csv`（含 source_url 與 evidence_label）；分析見 `research/phase4_launch/02_COMPETITIVE_DIFFERENTIATION.md`、`03_BUSINESS_MODEL_EVIDENCE.md`。直接開啟驗證：HubSpot Marketplace（Koalify、Insycle、Dedupely、Portal Audit、CRM Grader）、Insycle 定價頁、HubSpot KB（marketing contacts billing 2026-11-19、set non-marketing 2026-09-07、Data Quality Command Center 2026-07-20）、HubSpot Community t/100836、t/149291、t/119107、t/485、Orange Marketing／Vantage Point 稽核價目、Avidly 文章、Product Hunt（HubSpot Contacts Cleaner、CSV Cleanroom）、Latka（Dedupely、Insycle，皆為估計）、hubspot-marketplace-report-2024（估計）。G2、Fiverr、Upwork、IndieHackers 文章頁、社群 t5/703420 回 403；HubSpot Data Hub 價格頁 404；Reddit 無法取得。
+
+## Phase 4 launch 01 — HubSpot 聯絡人匯出格式與計費（2026-11-30）
+
+分析見 `research/phase4_launch/01_HUBSPOT_EXPORT_FORMAT.md`；機器可讀 `research/phase4_launch/hubspot_schema.json`。直接開啟驗證：HubSpot KB export-records、default contact properties（en／zh-tw／ja／de／fr／es，後五者為機器翻譯，字串已於原始 HTML 確認）、hubspot-language-offerings、marketing-contacts、understand-marketing-contacts-billing、use-lifecycle-stages、hard vs soft bounce、learn-a-contact-s-marketing-email-subscription-status、export-your-content-and-data、sample-import-files（下載 Contacts import CSV 樣本，3 列虛構資料，授權未載明）；developers.hubspot.com Exports API guide 與 contacts object definition（2026-03，內嵌 272 個預設屬性 JSON）；hubspot.com pricing/marketing、marketing-contacts（band 表，未標日期）、legacy contact pricing、legal.hubspot.com Product & Services Catalog；blog.hubspot.com Marketing Hub pricing（2026-09-14）。社群：t/104459、t/69824、t/topic/17722；t5 Sheets 日期串與 owner ID 串僅搜尋摘要。community idi-p/957584 與 Data-Hub 亂碼串回 403。
+
+## Phase 4 launch 04 — 多 CRM 擴充（2026-11-30）
+來源清單見 `research/phase4_launch/04_MULTI_CRM_EXPANSION.md` §6，以及 `crm_export_schemas.json` 的 `sources` 欄位。來源包括 Mailchimp、Salesforce、Zoho、Pipedrive、Klaviyo、ActiveCampaign、Brevo 的官方文件。Salesforce Help、Salesforce developer docs、ActiveCampaign help center 回應 403，所以相關主張只標為 PARTIALLY VERIFIED。
+
+## Phase 4 launch 05 — 資安審查（2026-11-30）
+CSP 與 OWASP 相關的說法來自審查者的既有知識，本輪**沒有實際開啟網頁查證**，標為 UNVERIFIED，上線前請人工查核 MDN CSP 文件（base-uri、frame-ancestors 在 meta CSP 中的限制）。Playwright 1.49 的漏洞 GHSA-7mvr-c777-76hp 來自 `npm audit` 的輸出（已升級到 1.56.1）。
+
+## Phase 4 launch 06 — UX 審查引用的 HubSpot KB（2026-11-30）
+- https://knowledge.hubspot.com/import-and-export/export-records（匯出流程、標題語言、超過 2 MB 會壓縮成 zip）：VERIFIED
+- https://knowledge.hubspot.com/records/set-contacts-as-non-marketing（Set as non-marketing、Clean up contacts、生效時間、方案級距要到續約才調降）：VERIFIED
+- https://knowledge.hubspot.com/records/marketing-contacts（Marketing contact until next update 的意義）：VERIFIED
+
+## Phase 4 launch 08 — 容量與瀏覽器測試（2026-11-30）
+本地實測，不是外部來源：`product/crm-audit/TEST_RESULTS.md` §3（`tools/perf-browser.mjs`）。

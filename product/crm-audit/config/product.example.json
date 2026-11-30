@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy to config/product.json before a release. Public values only (shown in the app). price_display and buy_url are DECISIONS FOR A HUMAN; buy_url must be https. Without product.json the app says licenses are not on sale yet.",
+  "price_display": "US$49",
+  "buy_url": "https://example.com/buy"
+}

@@ -1,70 +1,133 @@
+<!-- STATUS: DRAFT (v0.2 launch copy, 2026-11-30). Not published. -->
+<!-- NEEDS HUMAN REVIEW: replace every {PLACEHOLDER} and resolve every [CHECK ...] / [DECISION NEEDED] before launch. -->
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact Audit for HubSpot — stop paying for contacts you can't email</title>
-<meta name="description" content="Free in-browser audit of your HubSpot contacts export: unsubscribed and bounced marketing contacts, inactive contacts, duplicates and invalid emails. Your data never leaves your computer.">
+<title>Contact Audit — find contacts you pay for but can't email</title>
+<meta name="description" content="In-browser audit of your HubSpot, Mailchimp or CRM contacts export: unsubscribed and bounced contacts you still pay for, inactive contacts, duplicates, invalid emails and data gaps. The file is not uploaded.">
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#5f5f5a;--line:#e2e2dc;--accent:#2f5d50;--accent-fg:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#a3a39c;--line:#33332f;--accent:#8fc5b2;--accent-fg:#10201b}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:920px;margin:0 auto;padding:40px 16px 72px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}
-h2{font-size:24px;margin:48px 0 12px}.muted{color:var(--muted)}.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);
-padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:12px 12px 0 0}.ghost{background:transparent;color:var(--fg);
-border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.card h3{margin:0 0 6px;font-size:18px}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
-.price{font-size:32px;font-weight:700}small{font-size:14px}
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#55554f;--line:#8a8a82;--soft:#e4e4de;--accent:#2f5d50;--accent-fg:#fff;--note:#fff6df;--note-line:#d9b85c}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#b0b0a8;--line:#6c6c66;--soft:#33332f;--accent:#8fc5b2;--accent-fg:#10201b;--note:#2a2516;--note-line:#8a7535}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 16px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:16px 0;font-size:15px}
+nav a{color:var(--fg)}nav .brand{font-weight:700;text-decoration:none;margin-right:auto}
+a{color:var(--accent)}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:24px 0 12px}
+h2{font-size:clamp(22px,3.5vw,28px);margin:56px 0 12px}
+h3{margin:0 0 6px;font-size:18px}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:44em}
+.muted{color:var(--muted)}small{font-size:14px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:12px 12px 0 0}
+.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;margin:0 6px 6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:18px}
+.card p{margin:0}
+.code{font-size:13px;color:var(--muted);float:right}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:18px}
+ol.steps li::before{content:counter(s);display:inline-block;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-fg);text-align:center;font-weight:700;line-height:28px;margin-bottom:8px}
+.note{background:var(--note);border:1px solid var(--note-line);border-radius:8px;padding:10px 14px;font-size:15px}
+.price{font-size:30px;font-weight:700;display:block;margin:6px 0}
+ul.tight{margin:8px 0 0;padding-left:20px}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:14px}
+footer{border-top:1px solid var(--soft);margin-top:64px;padding-top:20px;padding-bottom:48px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">Contact Audit</a>
+    <a href="guide.html">User guide</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
 <main>
-  <p class="muted">Contact Audit for HubSpot · works in your browser · no sign-up</p>
-  <h1>Stop paying for HubSpot marketing contacts you can never email.</h1>
-  <p>Marketing Hub bills by marketing contacts. Unsubscribed, hard-bounced and long-inactive contacts can stay
-    in that billed set unless someone cleans them up. Drop your contacts export into the audit and see, in about a minute, how many you can
-    downgrade — plus duplicates, invalid addresses and missing fields.</p>
+  <p><span class="badge">For HubSpot</span><span class="badge">For Mailchimp</span><span class="badge">Any CRM (CSV)</span><span class="badge">Runs in your browser</span></p>
+  <h1>Find the contacts you pay for but can never email.</h1>
+  <p class="lead">Drop in your contacts export. In your browser, the audit counts billed contacts that unsubscribed or bounced,
+    long-inactive contacts, duplicates, invalid addresses and data gaps — and shows which contact tier you would need after a cleanup,
+    at the price you enter.</p>
   <a class="cta" href="crm-audit.html">Run the free audit</a>
   <a class="cta ghost" href="#privacy">How your data stays private</a>
+  <p class="muted"><small>No sign-up. Your file is not uploaded. Not affiliated with HubSpot or Mailchimp.</small></p>
 
-  <h2>What it checks</h2>
+  <h2 id="how">How it works</h2>
+  <ol class="steps">
+    <li><h3>Export your contacts</h3><p class="muted">From HubSpot (CSV, or the .zip HubSpot emails you), a Mailchimp audience export (.zip), or any CRM as CSV. <a href="guide.html#export">Export steps</a></p></li>
+    <li><h3>Drop the file in</h3><p class="muted">The audit runs inside this browser tab. Optionally enter what you pay per block of contacts to see the tier you would need after cleanup.</p></li>
+    <li><h3>Act on it in your CRM</h3><p class="muted">Each finding says why it matters and how to fix it. The tool never changes your records — you decide what to change.</p></li>
+  </ol>
+
+  <h2 id="checks">What it checks</h2>
   <div class="grid">
-    <div class="card"><h3>Contacts that can't receive email</h3><p class="muted">Marketing contacts who unsubscribed from all email or hard-bounced.</p></div>
-    <div class="card"><h3>Long-inactive contacts</h3><p class="muted">No open, click or activity for a year (you choose the window).</p></div>
-    <div class="card"><h3>Duplicates</h3><p class="muted">Same email (incl. Gmail dot/+tag variants, full-width characters) or same name + company.</p></div>
-    <div class="card"><h3>Invalid & role emails</h3><p class="muted">Broken addresses and inboxes like info@ or sales@ on your billed list.</p></div>
-    <div class="card"><h3>Missing key fields</h3><p class="muted">Lifecycle stage and contact owner fill rates.</p></div>
-    <div class="card"><h3>Unused properties</h3><p class="muted">Custom properties filled on under 1% of contacts.</p></div>
+    <div class="card"><span class="code">A1</span><h3>Contacts you pay for that can't receive email</h3><p class="muted">Billed contacts who unsubscribed from all email, hard-bounced, or were quarantined or marked invalid. In Mailchimp: unsubscribed contacts that still count toward your plan.</p></div>
+    <div class="card"><span class="code">A2</span><h3>No engagement in N days</h3><p class="muted">No open, click or recorded activity in the window you choose. Dates the tool can't read are skipped, not guessed.</p></div>
+    <div class="card"><span class="code">A3</span><h3>Duplicates — and where they came from</h3><p class="muted">Same email (including Gmail dot and +tag variants, full-width characters) or same name + company (including Chinese and Japanese company suffixes, middle initials). Shows which record source the extra copies came from.</p></div>
+    <div class="card"><span class="code">A4</span><h3>Invalid or shared-inbox emails</h3><p class="muted">Addresses in an invalid format and role inboxes such as info@ or sales@. A format check, not a delivery test.</p></div>
+    <div class="card"><span class="code">A5</span><h3>Missing lifecycle stage or owner</h3><p class="muted">Contacts that fall out of reports and assignment rules, with fill rates.</p></div>
+    <div class="card"><span class="code">A6</span><h3>Custom properties almost never filled</h3><p class="muted">Rarely used custom properties. About 270 HubSpot default properties are excluded so they aren't flagged.</p></div>
+  </div>
+  <p class="note">If your file is missing the columns a check needs, that check is shown as <b>not checked</b> — never as zero.</p>
+
+  <h2 id="tier">See the tier you'd need after cleanup</h2>
+  <p>Enter what you pay per block of contacts and the block size. The audit shows your tier now, the tier you would need after removing
+    contacts that can't receive email, how much room you have before the next tier, and a per-contact comparison.</p>
+  <p class="muted"><small>HubSpot sells extra marketing contacts in blocks; an official but undated HubSpot table lists Starter 1,000,
+    Professional 5,000 and Enterprise 10,000 per block — use your own invoice or contract. In HubSpot, non-marketing changes apply on your
+    next marketing-contact update date and your tier is not lowered automatically: savings can only be realised at renewal.
+    The estimate uses only the numbers you enter.</small></p>
+
+  <h2 id="more">Also included</h2>
+  <div class="grid">
+    <div class="card"><h3>Before / after comparison</h3><p class="muted">Load an earlier export of the same account to see what changed — after a cleanup, or to check a CRM migration.</p></div>
+    <div class="card"><h3>Printable report</h3><p class="muted">Add a “Report for” name and print or save as PDF for a client or manager.</p></div>
+    <div class="card"><h3>English and 繁體中文</h3><p class="muted">Switch the interface language at any time.</p></div>
   </div>
 
-  <h2 id="privacy">Your data never leaves your computer</h2>
-  <p>The audit is a single HTML file that runs entirely in your browser. It makes no network requests — its
-    Content-Security-Policy blocks all connections — and stores nothing. The report shows record IDs and counts,
-    never emails or names. You can open it offline, and you can read the source.</p>
+  <h2 id="privacy">Your data stays in your browser — and you can check</h2>
+  <p>The audit is a single HTML file. Its Content-Security-Policy blocks every network request (<code>connect-src 'none'</code>),
+    it has no outbound links, and nothing is kept after you close the tab. The report shows record IDs and counts, not names or emails.</p>
+  <div class="card">
+    <h3>Verify it yourself in one minute</h3>
+    <ol>
+      <li>Open the audit page.</li>
+      <li>Open your browser's developer tools (<kbd>F12</kbd>, or <kbd>Cmd</kbd>+<kbd>Option</kbd>+<kbd>I</kbd> on Mac) and select the <b>Network</b> tab.</li>
+      <li>Drop your file in and wait for the results.</li>
+      <li>The Network tab should show no new requests. You can also disconnect from the internet first — the audit still works.</li>
+    </ol>
+    <p class="muted"><small>Browser extensions you have installed can still read any page you open. For sensitive data, use a browser window without extensions.</small></p>
+  </div>
 
-  <h2>How it works</h2>
-  <ol>
-    <li>In HubSpot, export your contacts as CSV with the columns listed on the audit page.</li>
-    <li>Open the audit and drop the file in. Optionally enter your price per 1,000 marketing contacts.</li>
-    <li>Review the findings, then use HubSpot's own tools (for example “Set as non-marketing”) to act on them.</li>
-  </ol>
-  <p class="muted"><small>Savings are estimates from the price you enter. HubSpot applies non-marketing changes after
-    your next marketing-contact update date, and contact tiers change at renewal.</small></p>
+  <h2 id="pricing">Pricing</h2>
+  <div class="grid">
+    <div class="card"><h3>Free</h3><span class="price">$0</span><p class="muted">Counts for every check, up to 10 example record IDs per check (or up to 3 example duplicate groups), tier estimate, before/after comparison counts, printable summary.</p></div>
+    <div class="card"><h3>Full report — one account</h3><span class="price">{PRICE_PRO}</span><p class="muted">One-time. Every affected record ID, a fix list (CSV), and per-check action files to use in HubSpot or Mailchimp.</p></div>
+    <div class="card"><h3>Agency pack — 10 accounts</h3><span class="price">{PRICE_AGENCY}</span><p class="muted">One-time. The full report for up to 10 client accounts, honour-based.</p></div>
+  </div>
+  <p class="muted"><small>Prices are not final. <a href="pricing.html">Pricing details</a></small></p>
 
-  <h2>Pricing</h2>
-  <table>
-    <tr><th>Free</th><th>Full report</th><th>Agency</th></tr>
-    <tr><td><span class="price">$0</span><br>Score, counts per check and example record IDs.</td>
-        <td><span class="price">$[49]</span> <small>one-time, one portal</small><br>Every record ID and a fix list (CSV) for bulk actions.</td>
-        <td><span class="price">$[29]</span> <small>/ month</small><br>Unlimited client portals, white-label report (planned).</td></tr>
-  </table>
-  <p class="muted"><small>Prices in brackets are being tested and may change.</small></p>
-
-  <h2>FAQ</h2>
-  <p><b>Do I have to connect my HubSpot account?</b> No. You upload an export file to your own browser; nothing is sent anywhere.</p>
-  <p><b>Will it change my records?</b> No. It only reads the file you give it. You decide what to change in HubSpot.</p>
-  <p><b>Is this made by HubSpot?</b> No. It is an independent tool and is not affiliated with or endorsed by HubSpot.</p>
+  <h2 id="faq">Questions</h2>
+  <p><b>Do I have to connect my HubSpot or Mailchimp account?</b><br>No. You give the audit an export file; it is read in your browser and not sent anywhere.</p>
+  <p><b>Will it change my records?</b><br>No. It only reads the file. You decide what to change in your CRM.</p>
+  <p><b>How big a file can it handle?</b><br>Tested up to 1,000,000 rows in Chrome; recommended up to about 500,000 rows / 100 MB. [CHECK TEST_RESULTS]</p>
+  <p><b>Is this made by HubSpot or Mailchimp?</b><br>No. It is an independent tool, not affiliated with or endorsed by either.</p>
+  <p><a href="faq.html">All questions</a></p>
 </main>
+
+<footer>
+  <p>Contact Audit is an independent product by {SELLER_NAME}. It is not affiliated with, endorsed by or sponsored by HubSpot, Inc. or
+    Mailchimp / Intuit Inc. HubSpot and Mailchimp are trademarks of their respective owners and are mentioned only to describe compatible export files.</p>
+  <p>Results are estimates based on the file you provide. Review them before changing records. Nothing here is financial or legal advice.</p>
+  <p><a href="guide.html">User guide</a> · <a href="pricing.html">Pricing</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · Support: {SUPPORT_EMAIL}</p>
+</footer>
 </body>
 </html>

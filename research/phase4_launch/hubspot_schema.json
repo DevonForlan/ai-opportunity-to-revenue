@@ -1,0 +1,1954 @@
+{
+  "schema_version": "0.1",
+  "generated": "2026-11-30",
+  "scope": "HubSpot contacts export (CRM > Contacts > Export) as consumed by product/crm-audit",
+  "evidence_legend": {
+    "VERIFIED": "official HubSpot doc, accessed 2026-11-30",
+    "PARTIALLY VERIFIED": "official but indirect/machine-translated/undated, or consistent community reports",
+    "UNVERIFIED": "single community/3rd-party report or inference",
+    "UNKNOWN": "no public source found"
+  },
+  "export_mechanics": {
+    "formats": {
+      "value": [
+        "CSV",
+        "XLSX",
+        "XLS"
+      ],
+      "evidence": "VERIFIED",
+      "source_url": "https://knowledge.hubspot.com/import-and-export/export-records"
+    },
+    "delimiter": {
+      "value": ",",
+      "evidence": "UNVERIFIED (not documented; CSV implied; Excel re-save in EU locales may produce ';')"
+    },
+    "encoding": {
+      "value": "UTF-8",
+      "evidence": "PARTIALLY VERIFIED (community: Excel garbles non-ASCII unless opened as 65001 UTF-8; HubSpot offers no Shift-JIS)",
+      "bom": "UNKNOWN (garbling in Excel suggests no BOM; UNVERIFIED)",
+      "source_url": [
+        "https://community.hubspot.com/t/topic/17722"
+      ]
+    },
+    "header": {
+      "value": "display labels by default; default-property headers translated to chosen 'Language of column headers' (default = user's language); custom property headers not documented; values NOT translated",
+      "evidence": "VERIFIED",
+      "source_url": [
+        "https://knowledge.hubspot.com/import-and-export/export-records",
+        "https://developers.hubspot.com/docs/api-reference/latest/crm/exports/guide"
+      ]
+    },
+    "internal_names_option": {
+      "value": "Exports API exportInternalValuesOptions NAMES/VALUES; no UI equivalent found",
+      "evidence": "VERIFIED (API) / UNKNOWN (UI)"
+    },
+    "export_header_languages_api": {
+      "value": [
+        "DE",
+        "EN",
+        "ES",
+        "FI",
+        "FR",
+        "IT",
+        "JA",
+        "NL",
+        "PL",
+        "PT",
+        "SV"
+      ],
+      "evidence": "VERIFIED (API doc); whether UI dropdown includes zh-TW: UNKNOWN",
+      "source_url": "https://developers.hubspot.com/docs/api-reference/latest/crm/exports/guide"
+    },
+    "ui_languages": {
+      "value": [
+        "zh-TW",
+        "da",
+        "nl",
+        "en",
+        "fi",
+        "fr",
+        "de",
+        "it",
+        "ja",
+        "ko",
+        "nb",
+        "pl",
+        "pt-BR",
+        "zh-CN",
+        "es",
+        "sv",
+        "th"
+      ],
+      "evidence": "VERIFIED",
+      "source_url": "https://knowledge.hubspot.com/help-and-resources/hubspot-language-offerings"
+    },
+    "column_order": {
+      "value": "view export: view order; all-properties export: alphabetical with Record ID first; associations at end",
+      "evidence": "VERIFIED"
+    },
+    "property_sets": {
+      "value": [
+        "Properties and associations in your view (default)",
+        "All properties on records",
+        "All properties and associations on records"
+      ],
+      "evidence": "VERIFIED"
+    },
+    "row_limits": {
+      "value": "split into multiple files >1,000,000 rows (CSV/XLSX), >65,535 (XLS); CSV >2MB auto-zipped; XLS 256 cols, XLSX 16,384 cols",
+      "evidence": "VERIFIED"
+    },
+    "multiple_emails": {
+      "value": "optional 'Include all email addresses' checkbox; exact column name/format UNKNOWN",
+      "evidence": "VERIFIED (option) / UNKNOWN (format)"
+    },
+    "delivery": {
+      "value": "emailed download link, expires after 30 days",
+      "evidence": "VERIFIED"
+    }
+  },
+  "fields": [
+    {
+      "internal_name": "hs_object_id",
+      "used_by_checks": "id",
+      "type": "number",
+      "fieldType": "number",
+      "labels": {
+        "en": [
+          "Record ID"
+        ],
+        "zh_tw": [
+          "記錄 ID"
+        ],
+        "ja": [
+          "レコードID"
+        ],
+        "de": [
+          "Datensatz-ID"
+        ],
+        "fr": [
+          "ID de fiche d'informations"
+        ],
+        "es": [
+          "ID del registro"
+        ]
+      },
+      "options": [],
+      "value_variants": [
+        "integer digits"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ],
+      "note": "Numeric (type number). Format of very large IDs in CSV: plain digits expected (UNVERIFIED); XLSX may render as number/scientific notation (UNVERIFIED)."
+    },
+    {
+      "internal_name": "email",
+      "used_by_checks": "A3,A4",
+      "type": "string",
+      "fieldType": "text",
+      "labels": {
+        "en": [
+          "Email"
+        ],
+        "zh_tw": [
+          "電子郵件"
+        ],
+        "ja": [
+          "Eメール"
+        ],
+        "de": [
+          "E-Mail"
+        ],
+        "fr": [
+          "E-mail"
+        ],
+        "es": [
+          "Correo electrónico"
+        ]
+      },
+      "options": [],
+      "value_variants": [],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "firstname",
+      "used_by_checks": "A3",
+      "type": "string",
+      "fieldType": "text",
+      "labels": {
+        "en": [
+          "First Name"
+        ],
+        "zh_tw": [
+          "名字"
+        ],
+        "ja": [
+          "名"
+        ],
+        "de": [
+          "Vorname"
+        ],
+        "fr": [
+          "Prénom"
+        ],
+        "es": [
+          "Nombre"
+        ]
+      },
+      "options": [],
+      "value_variants": [],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "lastname",
+      "used_by_checks": "A3",
+      "type": "string",
+      "fieldType": "text",
+      "labels": {
+        "en": [
+          "Last Name"
+        ],
+        "zh_tw": [
+          "姓氏"
+        ],
+        "ja": [
+          "姓"
+        ],
+        "de": [
+          "Nachname"
+        ],
+        "fr": [
+          "Nom"
+        ],
+        "es": [
+          "Apellido"
+        ]
+      },
+      "options": [],
+      "value_variants": [],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "phone",
+      "used_by_checks": "not used (candidate)",
+      "type": "string",
+      "fieldType": "phonenumber",
+      "labels": {
+        "en": [
+          "Phone Number"
+        ],
+        "zh_tw": [
+          "電話號碼"
+        ],
+        "ja": [
+          "電話番号"
+        ],
+        "de": [
+          "Telefonnummer"
+        ],
+        "fr": [
+          "Numéro de téléphone"
+        ],
+        "es": [
+          "Número de teléfono"
+        ]
+      },
+      "options": [],
+      "value_variants": [],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "company",
+      "used_by_checks": "A3",
+      "type": "string",
+      "fieldType": "text",
+      "labels": {
+        "en": [
+          "Company Name"
+        ],
+        "zh_tw": [
+          "公司名稱"
+        ],
+        "ja": [
+          "会社名"
+        ],
+        "de": [
+          "Unternehmensname"
+        ],
+        "fr": [
+          "Nom de l'entreprise"
+        ],
+        "es": [
+          "Nombre de la empresa"
+        ]
+      },
+      "options": [],
+      "value_variants": [],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "lifecyclestage",
+      "used_by_checks": "A5",
+      "type": "enumeration",
+      "fieldType": "radio",
+      "labels": {
+        "en": [
+          "Lifecycle Stage"
+        ],
+        "zh_tw": [
+          "生命週期階段"
+        ],
+        "ja": [
+          "ライフサイクルステージ"
+        ],
+        "de": [
+          "Lifecycle-Phase"
+        ],
+        "fr": [
+          "Cycle de vie"
+        ],
+        "es": [
+          "Etapa del ciclo de vida"
+        ]
+      },
+      "options": [],
+      "value_variants": [],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ],
+      "labels_default": [
+        "Subscriber",
+        "Lead",
+        "Marketing Qualified Lead",
+        "Sales Qualified Lead",
+        "Opportunity",
+        "Customer",
+        "Evangelist",
+        "Other"
+      ],
+      "internal_values_inferred": [
+        "subscriber",
+        "lead",
+        "marketingqualifiedlead",
+        "salesqualifiedlead",
+        "opportunity",
+        "customer",
+        "evangelist",
+        "other"
+      ],
+      "note": "Labels from KB use-lifecycle-stages (VERIFIED as default labels; can be renamed per account). Internal values INFERRED from hs_v2_date_entered_<value> property names in the dev object definition (PARTIALLY VERIFIED). Custom stages: internal value format UNKNOWN (community reports numeric IDs). Exports default to labels, so any label is possible -> treat as free text, only check empty."
+    },
+    {
+      "internal_name": "hubspot_owner_id",
+      "used_by_checks": "A5",
+      "type": "enumeration",
+      "fieldType": "select",
+      "labels": {
+        "en": [
+          "Contact owner"
+        ],
+        "zh_tw": [
+          "聯絡人負責人"
+        ],
+        "ja": [
+          "コンタクト担当者"
+        ],
+        "de": [
+          "Für Kontakt zuständiger Mitarbeiter"
+        ],
+        "fr": [
+          "Propriétaire du contact"
+        ],
+        "es": [
+          "Propietario del contacto"
+        ]
+      },
+      "options": [],
+      "value_variants": [],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ],
+      "note": "UI export: owner name expected (UNVERIFIED; community reports owner shows as numeric ID in some workflow/Sheets exports). Exports API with VALUES -> numeric owner ID. Treat as free text; only emptiness matters for A5."
+    },
+    {
+      "internal_name": "hs_marketable_status",
+      "used_by_checks": "A1,A2,A4",
+      "type": "enumeration",
+      "fieldType": "booleancheckbox",
+      "labels": {
+        "en": [
+          "Marketing contact status"
+        ],
+        "zh_tw": [
+          "行銷聯絡人狀態"
+        ],
+        "ja": [
+          "マーケティングコンタクトのステータス"
+        ],
+        "de": [
+          "Marketingkontaktstatus"
+        ],
+        "fr": [
+          "Contact marketing"
+        ],
+        "es": [
+          "Estado del contacto de marketing"
+        ]
+      },
+      "options": [
+        {
+          "label": "Marketing contact",
+          "value": "true"
+        },
+        {
+          "label": "Non-marketing contact",
+          "value": "false"
+        }
+      ],
+      "value_variants": [
+        "Marketing contact",
+        "true",
+        "Non-marketing contact",
+        "false"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_marketable_until_renewal",
+      "used_by_checks": "not used (candidate)",
+      "type": "enumeration",
+      "fieldType": "booleancheckbox",
+      "labels": {
+        "en": [
+          "Marketing contact until next update"
+        ],
+        "zh_tw": [
+          "行銷聯絡人至下次更新"
+        ],
+        "ja": [
+          "次回の変更反映までのマーケティングコンタクト"
+        ],
+        "de": [
+          "Marketingkontakt bis zur nächsten Aktualisierung"
+        ],
+        "fr": [
+          "Contact marketing jusqu'à la prochaine mise à jour"
+        ],
+        "es": "UNKNOWN"
+      },
+      "options": [
+        {
+          "label": "Yes",
+          "value": "true"
+        },
+        {
+          "label": "--",
+          "value": "false"
+        }
+      ],
+      "value_variants": [
+        "Yes",
+        "true",
+        "--",
+        "false"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ],
+      "note": "Option label '--' for false is as shown in dev docs; in exports a non-Yes value is likely blank (KB says 'Yes or blank'; PARTIALLY VERIFIED)."
+    },
+    {
+      "internal_name": "hs_email_optout",
+      "used_by_checks": "A1",
+      "type": "bool",
+      "fieldType": "booleancheckbox",
+      "labels": {
+        "en": [
+          "Unsubscribed from all email"
+        ],
+        "zh_tw": [
+          "已取消訂閱所有電子郵件"
+        ],
+        "ja": [
+          "すべてのEメールを配信解除済み"
+        ],
+        "de": [
+          "Von allen E-Mails abgemeldet"
+        ],
+        "fr": [
+          "Désabonnement de tous les e-mails"
+        ],
+        "es": [
+          "Darse de baja de todo el correo electrónico"
+        ]
+      },
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "value_variants": [
+        "True",
+        "true",
+        "False",
+        "false"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ],
+      "note": "KB filter UI uses 'True'; KB subscription article says true/false/blank; a Salesforce-sync KB page says Yes/blank. Accept true/True/TRUE/Yes/1 (PARTIALLY VERIFIED)."
+    },
+    {
+      "internal_name": "hs_email_hard_bounce_reason_enum",
+      "used_by_checks": "A1",
+      "type": "enumeration",
+      "fieldType": "radio",
+      "labels": {
+        "en": [
+          "Email hard bounce reason"
+        ],
+        "zh_tw": [
+          "電子郵件硬退信原因"
+        ],
+        "ja": [
+          "Eメールハードバウンスの理由"
+        ],
+        "de": [
+          "Grund für Hard Bounce der E-Mail"
+        ],
+        "fr": [
+          "Raison du rejet permanent de l'e-mail"
+        ],
+        "es": [
+          "Motivo del rebote duro del correo electrónico"
+        ]
+      },
+      "options": [
+        {
+          "label": "Content",
+          "value": "CONTENT"
+        },
+        {
+          "label": "Mailbox full",
+          "value": "MAILBOX_FULL"
+        },
+        {
+          "label": "Other",
+          "value": "OTHER"
+        },
+        {
+          "label": "Policy",
+          "value": "POLICY"
+        },
+        {
+          "label": "Spam",
+          "value": "SPAM"
+        },
+        {
+          "label": "Unknown user",
+          "value": "UNKNOWN_USER"
+        }
+      ],
+      "value_variants": [
+        "Content",
+        "CONTENT",
+        "Mailbox full",
+        "MAILBOX_FULL",
+        "Other",
+        "OTHER",
+        "Policy",
+        "POLICY",
+        "Spam",
+        "SPAM",
+        "Unknown user",
+        "UNKNOWN_USER"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_bounce",
+      "used_by_checks": "not used (candidate)",
+      "type": "number",
+      "fieldType": "number",
+      "labels": {
+        "en": [
+          "Marketing emails bounced"
+        ],
+        "zh_tw": [
+          "行銷電子郵件退信"
+        ],
+        "ja": "UNKNOWN",
+        "de": [
+          "Nicht zugestellte Marketing-E-Mails (Bounce)"
+        ],
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "integer digits"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_quarantined",
+      "used_by_checks": "not used (candidate)",
+      "type": "bool",
+      "fieldType": "booleancheckbox",
+      "labels": {
+        "en": [
+          "Email Address Quarantined"
+        ],
+        "zh_tw": "UNKNOWN",
+        "ja": "UNKNOWN",
+        "de": "UNKNOWN",
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "value_variants": [
+        "True",
+        "true",
+        "False",
+        "false"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "UNKNOWN",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_quarantined_reason",
+      "used_by_checks": "not used (candidate)",
+      "type": "enumeration",
+      "fieldType": "select",
+      "labels": {
+        "en": [
+          "Email address automated quarantine reason"
+        ],
+        "zh_tw": "UNKNOWN",
+        "ja": "UNKNOWN",
+        "de": "UNKNOWN",
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [
+        {
+          "label": "Suspicious List Import",
+          "value": "ON_LIST_IMPORT"
+        },
+        {
+          "label": "High Hard Bounce Rate",
+          "value": "HIGH_HARD_BOUNCE_RATE"
+        },
+        {
+          "label": "Multiple Cancelled Campaigns",
+          "value": "MULTIPLE_CANCELLED_CAMPAIGNS"
+        },
+        {
+          "label": "Suspicious Form Activity",
+          "value": "FORM_ABUSE"
+        },
+        {
+          "label": "Recipient Complaint",
+          "value": "RECIPIENT_COMPLAINT"
+        },
+        {
+          "label": "Suspension Remediation",
+          "value": "SUSPENSION_REMEDIATION"
+        },
+        {
+          "label": "Blocklist Remediation",
+          "value": "BLOCKLIST_REMEDIATION"
+        },
+        {
+          "label": "Trust & Safety Remediation",
+          "value": "TRUST_SAFETY_REMEDIATION"
+        },
+        {
+          "label": "Other",
+          "value": "OTHER"
+        },
+        {
+          "label": "Undeliverable Email Address",
+          "value": "UNDELIVERABLE_ADDRESS"
+        },
+        {
+          "label": "Microsoft Undeliverable - Microsoft reports that address is inactive",
+          "value": "MICROSOFT_UNDELIVERABLE"
+        }
+      ],
+      "value_variants": [
+        "Suspicious List Import",
+        "ON_LIST_IMPORT",
+        "High Hard Bounce Rate",
+        "HIGH_HARD_BOUNCE_RATE",
+        "Multiple Cancelled Campaigns",
+        "MULTIPLE_CANCELLED_CAMPAIGNS",
+        "Suspicious Form Activity",
+        "FORM_ABUSE",
+        "Recipient Complaint",
+        "RECIPIENT_COMPLAINT",
+        "Suspension Remediation",
+        "SUSPENSION_REMEDIATION",
+        "Blocklist Remediation",
+        "BLOCKLIST_REMEDIATION",
+        "Trust & Safety Remediation",
+        "TRUST_SAFETY_REMEDIATION",
+        "Other",
+        "OTHER",
+        "Undeliverable Email Address",
+        "UNDELIVERABLE_ADDRESS",
+        "Microsoft Undeliverable - Microsoft reports that address is inactive",
+        "MICROSOFT_UNDELIVERABLE"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "UNKNOWN",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_bad_address",
+      "used_by_checks": "not used (candidate)",
+      "type": "bool",
+      "fieldType": "booleancheckbox",
+      "labels": {
+        "en": [
+          "Invalid email address"
+        ],
+        "zh_tw": [
+          "電子郵件地址無效"
+        ],
+        "ja": [
+          "無効なEメールアドレス"
+        ],
+        "de": [
+          "Ungültige E-Mail-Adresse"
+        ],
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [
+        {
+          "label": "True",
+          "value": "true"
+        },
+        {
+          "label": "False",
+          "value": "false"
+        }
+      ],
+      "value_variants": [
+        "True",
+        "true",
+        "False",
+        "false"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_last_open_date",
+      "used_by_checks": "A2",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Last marketing email open date"
+        ],
+        "zh_tw": [
+          "最後一次行銷電子郵件開啟日期"
+        ],
+        "ja": [
+          "マーケティングEメール前回開封日"
+        ],
+        "de": [
+          "Datum des letzten Öffnens einer Marketing-E-Mail"
+        ],
+        "fr": [
+          "Date d'ouverture du dernier e-mail marketing"
+        ],
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_last_click_date",
+      "used_by_checks": "A2",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Last marketing email click date"
+        ],
+        "zh_tw": [
+          "最後一次行銷電子郵件點擊日期"
+        ],
+        "ja": [
+          "マーケティングEメール前回クリック日"
+        ],
+        "de": [
+          "Datum des letzten Klicks auf eine Marketing-E-Mail"
+        ],
+        "fr": [
+          "Date du dernier clic effectué dans un e-mail marketing"
+        ],
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_last_send_date",
+      "used_by_checks": "not used (candidate)",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Last marketing email send date"
+        ],
+        "zh_tw": [
+          "最後一封行銷電子郵件寄送日期"
+        ],
+        "ja": [
+          "マーケティングEメール前回送信日"
+        ],
+        "de": [
+          "Sendedatum der letzten Marketing-E-Mail"
+        ],
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_email_sends_since_last_engagement",
+      "used_by_checks": "not used (candidate)",
+      "type": "number",
+      "fieldType": "number",
+      "labels": {
+        "en": [
+          "Sends Since Last Engagement"
+        ],
+        "zh_tw": "UNKNOWN",
+        "ja": "UNKNOWN",
+        "de": "UNKNOWN",
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "integer digits"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "UNKNOWN",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "notes_last_updated",
+      "used_by_checks": "A2",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Last Activity Date"
+        ],
+        "zh_tw": [
+          "最後活動日期"
+        ],
+        "ja": [
+          "前回のアクティビティー日"
+        ],
+        "de": [
+          "Datum der letzten Aktivität"
+        ],
+        "fr": [
+          "Date de la dernière activité"
+        ],
+        "es": [
+          "Última fecha de actividad"
+        ]
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "notes_last_contacted",
+      "used_by_checks": "not used (candidate)",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Last Contacted"
+        ],
+        "zh_tw": [
+          "最後聯絡時間"
+        ],
+        "ja": [
+          "前回の連絡"
+        ],
+        "de": [
+          "Zuletzt kontaktiert"
+        ],
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_last_sales_activity_timestamp",
+      "used_by_checks": "not used (candidate)",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Last Engagement Date"
+        ],
+        "zh_tw": [
+          "最後互動日期"
+        ],
+        "ja": [
+          "前回のエンゲージメント日"
+        ],
+        "de": [
+          "Datum der letzten Interaktion"
+        ],
+        "fr": [
+          "Date du dernier engagement"
+        ],
+        "es": [
+          "Última fecha de interacción"
+        ]
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_sales_email_last_opened",
+      "used_by_checks": "not used (candidate)",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Recent Sales Email Opened Date"
+        ],
+        "zh_tw": "UNKNOWN",
+        "ja": "UNKNOWN",
+        "de": "UNKNOWN",
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "UNKNOWN",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_sales_email_last_clicked",
+      "used_by_checks": "not used (candidate)",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Recent Sales Email Clicked Date"
+        ],
+        "zh_tw": "UNKNOWN",
+        "ja": "UNKNOWN",
+        "de": "UNKNOWN",
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "UNKNOWN",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_sales_email_last_replied",
+      "used_by_checks": "not used (candidate)",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Recent Sales Email Replied Date"
+        ],
+        "zh_tw": "UNKNOWN",
+        "ja": "UNKNOWN",
+        "de": "UNKNOWN",
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "UNKNOWN",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "createdate",
+      "used_by_checks": "A2",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Create Date"
+        ],
+        "zh_tw": [
+          "建立日期"
+        ],
+        "ja": [
+          "作成日"
+        ],
+        "de": [
+          "Erstellungsdatum"
+        ],
+        "fr": [
+          "Date de création"
+        ],
+        "es": [
+          "Fecha de creación"
+        ]
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "lastmodifieddate",
+      "used_by_checks": "not used (candidate)",
+      "type": "datetime",
+      "fieldType": "date",
+      "labels": {
+        "en": [
+          "Last Modified Date"
+        ],
+        "zh_tw": [
+          "最後修改日期"
+        ],
+        "ja": [
+          "最終変更日"
+        ],
+        "de": [
+          "Datum der letzten Änderung"
+        ],
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [],
+      "value_variants": [
+        "see date_formats"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_lead_status",
+      "used_by_checks": "not used (candidate)",
+      "type": "enumeration",
+      "fieldType": "radio",
+      "labels": {
+        "en": [
+          "Lead Status"
+        ],
+        "zh_tw": [
+          "潛在客戶狀態"
+        ],
+        "ja": [
+          "リードステータス"
+        ],
+        "de": [
+          "Leadstatus"
+        ],
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [
+        {
+          "label": "New",
+          "value": "NEW"
+        },
+        {
+          "label": "Open",
+          "value": "OPEN"
+        },
+        {
+          "label": "In Progress",
+          "value": "IN_PROGRESS"
+        },
+        {
+          "label": "Open Deal",
+          "value": "OPEN_DEAL"
+        },
+        {
+          "label": "Unqualified",
+          "value": "UNQUALIFIED"
+        },
+        {
+          "label": "Attempted to Contact",
+          "value": "ATTEMPTED_TO_CONTACT"
+        },
+        {
+          "label": "Connected",
+          "value": "CONNECTED"
+        },
+        {
+          "label": "Bad Timing",
+          "value": "BAD_TIMING"
+        }
+      ],
+      "value_variants": [
+        "New",
+        "NEW",
+        "Open",
+        "OPEN",
+        "In Progress",
+        "IN_PROGRESS",
+        "Open Deal",
+        "OPEN_DEAL",
+        "Unqualified",
+        "UNQUALIFIED",
+        "Attempted to Contact",
+        "ATTEMPTED_TO_CONTACT",
+        "Connected",
+        "CONNECTED",
+        "Bad Timing",
+        "BAD_TIMING"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "PARTIALLY VERIFIED (string present on HubSpot KB page for this language; KB page states it is machine-translated; not confirmed to equal the in-app / export header string)",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/zh-tw/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/ja/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/de/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/fr/properties/hubspots-default-contact-properties",
+        "https://knowledge.hubspot.com/es/properties/hubspots-default-contact-properties"
+      ]
+    },
+    {
+      "internal_name": "hs_marketable_reason_type",
+      "used_by_checks": "not used (candidate)",
+      "type": "enumeration",
+      "fieldType": "select",
+      "labels": {
+        "en": [
+          "Marketing contact status source type"
+        ],
+        "zh_tw": "UNKNOWN",
+        "ja": "UNKNOWN",
+        "de": "UNKNOWN",
+        "fr": "UNKNOWN",
+        "es": "UNKNOWN"
+      },
+      "options": [
+        {
+          "label": "Ad",
+          "value": "AD"
+        },
+        {
+          "label": "Contact Import",
+          "value": "CONTACT_IMPORT"
+        },
+        {
+          "label": "Conversation",
+          "value": "CONVERSATION"
+        },
+        {
+          "label": "Form Submission",
+          "value": "FORM_SUBMISSION"
+        },
+        {
+          "label": "Initial State",
+          "value": "INITIAL_STATE"
+        },
+        {
+          "label": "Integrator Set",
+          "value": "INTEGRATOR_SET"
+        },
+        {
+          "label": "User Set",
+          "value": "USER_SET"
+        },
+        {
+          "label": "Workflow",
+          "value": "WORKFLOW"
+        },
+        {
+          "label": "Email",
+          "value": "EMAIL"
+        },
+        {
+          "label": "Sample Contact",
+          "value": "SAMPLE_CONTACT"
+        },
+        {
+          "label": "Feedback Submission",
+          "value": "FEEDBACK_SUBMISSION"
+        }
+      ],
+      "value_variants": [
+        "Ad",
+        "AD",
+        "Contact Import",
+        "CONTACT_IMPORT",
+        "Conversation",
+        "CONVERSATION",
+        "Form Submission",
+        "FORM_SUBMISSION",
+        "Initial State",
+        "INITIAL_STATE",
+        "Integrator Set",
+        "INTEGRATOR_SET",
+        "User Set",
+        "USER_SET",
+        "Workflow",
+        "WORKFLOW",
+        "Email",
+        "EMAIL",
+        "Sample Contact",
+        "SAMPLE_CONTACT",
+        "Feedback Submission",
+        "FEEDBACK_SUBMISSION"
+      ],
+      "evidence": {
+        "internal_name_en_label_type_options": "VERIFIED (dev docs object definition, accessed 2026-11-30)",
+        "localized_labels": "UNKNOWN",
+        "export_values_are_option_labels": "PARTIALLY VERIFIED (Exports API: values default to human-readable labels; UI export assumed same)"
+      },
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/object-definition",
+        "https://knowledge.hubspot.com/properties/hubspots-default-contact-properties"
+      ]
+    }
+  ],
+  "date_formats": [
+    {
+      "pattern": "YYYY-MM-DD HH:mm",
+      "example": "2024-01-15 10:23",
+      "applies_to": "UI CSV export, datetime properties",
+      "evidence": "UNVERIFIED (single community post 2024-04-10, plus 2024-10-28 reply saying export uses US-style format regardless of account setting)",
+      "timezone": "UNKNOWN (likely account/user timezone, no offset in string; UNVERIFIED)",
+      "source_url": "https://community.hubspot.com/t/ability-to-specify-date-format-for-export/104459"
+    },
+    {
+      "pattern": "YYYY-MM-DD",
+      "example": "2024-01-15",
+      "applies_to": "date-only properties (type=date)",
+      "evidence": "UNVERIFIED"
+    },
+    {
+      "pattern": "epoch milliseconds",
+      "example": "1705314180000",
+      "applies_to": "Exports API with VALUES; workflow/Google Sheets exports",
+      "evidence": "PARTIALLY VERIFIED (API doc says VALUES gives timestamps; community Sheets thread)",
+      "source_url": [
+        "https://developers.hubspot.com/docs/api-reference/latest/crm/exports/guide",
+        "https://community.hubspot.com/t5/Marketing-Integrations/Date-format-when-exporting-to-Google-Sheet/m-p/506170"
+      ]
+    },
+    {
+      "pattern": "M/D/YYYY H:mm (or D/M/YYYY H:mm)",
+      "example": "1/15/2024 10:23",
+      "applies_to": "CSV that the user opened and re-saved in Excel (not a HubSpot output)",
+      "evidence": "UNVERIFIED (Excel behaviour; inference)"
+    },
+    {
+      "pattern": "XLSX native date serial",
+      "example": "45306.43264",
+      "applies_to": "XLSX export if read as raw cell values",
+      "evidence": "UNKNOWN"
+    }
+  ],
+  "billing": {
+    "tiers": [
+      {
+        "edition": "Starter",
+        "included": 1000,
+        "band": 1000,
+        "starting_price_usd_per_band_month": 50
+      },
+      {
+        "edition": "Professional",
+        "included": 2000,
+        "band": 5000,
+        "starting_price_usd_per_band_month": 250
+      },
+      {
+        "edition": "Enterprise",
+        "included": 10000,
+        "band": 10000,
+        "starting_price_usd_per_band_month": 100
+      }
+    ],
+    "tiers_evidence": "PARTIALLY VERIFIED (official hubspot.com/marketing-contacts table, undated; included counts match current pricing page; band prices may be stale and are 'starting' prices)",
+    "tiers_source_url": [
+      "https://www.hubspot.com/marketing-contacts",
+      "https://www.hubspot.com/pricing/marketing"
+    ],
+    "rules": [
+      {
+        "rule": "exceeding tier by 1 contact auto-upgrades to next tier; no mid-term downgrade; downgrade only at renewal",
+        "evidence": "VERIFIED",
+        "source_url": "https://knowledge.hubspot.com/account/understand-marketing-contacts-billing"
+      },
+      {
+        "rule": "set-as-non-marketing takes effect on next update date (monthly sub: renewal day each month; annual sub: 1st of each month), processed 12:00 AM subsidiary timezone",
+        "evidence": "VERIFIED",
+        "source_url": "https://knowledge.hubspot.com/account/understand-marketing-contacts-billing"
+      },
+      {
+        "rule": "flexible seats-and-credits customers do not pay separately for marketing contacts",
+        "evidence": "VERIFIED",
+        "source_url": "https://legal.hubspot.com/hubspot-product-and-services-catalog"
+      },
+      {
+        "rule": "legacy Marketing Hub plans: 1,000-contact increments (Starter banded $50..$30, Pro +$50/1,000, Ent +$10/1,000)",
+        "evidence": "VERIFIED (legacy catalog page; applicability UNKNOWN)",
+        "source_url": "https://www.hubspot.com/hubspot-product-and-services-catalog/legacy-marketing-hub-contact-pricing"
+      }
+    ],
+    "savings_formula": "units(n) = ceil(max(0, n - included) / band); saving_per_month_at_renewal = (units(N_now) - units(N_now - removable)) * price_per_band; N_now should be max(current marketing contacts, user-entered current tier); removable excludes contacts already flagged 'Marketing contact until next update' = Yes; 0 for seats-and-credits pricing"
+  },
+  "default_contact_property_labels_en": [
+    "Annual Revenue",
+    "Average Pageviews",
+    "Bing click id",
+    "Brands",
+    "Broadcast Clicks",
+    "Buying Role",
+    "Campaign of last booking in meetings tool",
+    "Chat Assistant IQL Date",
+    "Chat Assistant Source",
+    "City",
+    "Close Date",
+    "Company Name",
+    "Company size",
+    "Contact creation legal basis source instance ID",
+    "Contact owner",
+    "Contact priority",
+    "Contact unworked",
+    "Country/Region",
+    "Country/Region Code",
+    "Create Date",
+    "Created by user ID",
+    "Cumulative time in \"Customer (Lifecycle Stage Pipeline)\"",
+    "Cumulative time in \"Evangelist (Lifecycle Stage Pipeline)\"",
+    "Cumulative time in \"Lead (Lifecycle Stage Pipeline)\"",
+    "Cumulative time in \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Cumulative time in \"Opportunity (Lifecycle Stage Pipeline)\"",
+    "Cumulative time in \"Other (Lifecycle Stage Pipeline)\"",
+    "Cumulative time in \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Cumulative time in \"Subscriber (Lifecycle Stage Pipeline)\"",
+    "Current Customer",
+    "Currently Enrolled in Prospecting Agent",
+    "Currently in Sequence",
+    "Customer Agent Lead Status",
+    "Date entered \"Customer (Lifecycle Stage Pipeline)\"",
+    "Date entered \"Evangelist (Lifecycle Stage Pipeline)\"",
+    "Date entered \"Lead (Lifecycle Stage Pipeline)\"",
+    "Date entered \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Date entered \"Opportunity (Lifecycle Stage Pipeline)\"",
+    "Date entered \"Other (Lifecycle Stage Pipeline)\"",
+    "Date entered \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Date entered \"Subscriber (Lifecycle Stage Pipeline)\"",
+    "Date entered current stage",
+    "Date exited \"Customer (Lifecycle Stage Pipeline)\"",
+    "Date exited \"Evangelist (Lifecycle Stage Pipeline)\"",
+    "Date exited \"Lead (Lifecycle Stage Pipeline)\"",
+    "Date exited \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Date exited \"Opportunity (Lifecycle Stage Pipeline)\"",
+    "Date exited \"Other (Lifecycle Stage Pipeline)\"",
+    "Date exited \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Date exited \"Subscriber (Lifecycle Stage Pipeline)\"",
+    "Date of birth",
+    "Date of first engagement",
+    "Date of last meeting booked in meetings tool",
+    "Days To Close",
+    "Degree",
+    "Description of first engagement",
+    "Domain to which registration email was sent",
+    "Email",
+    "Email address automated quarantine reason",
+    "Email address quarantine reason",
+    "Email Address Quarantined",
+    "Email Confirmed",
+    "Email Domain",
+    "Email hard bounce reason",
+    "Email live sourcing restricted",
+    "Email type",
+    "Employment change detected date",
+    "Employment Role",
+    "Employment Seniority",
+    "Employment Sub Role",
+    "Enrichment opt out",
+    "Enrichment opt out timestamp",
+    "Event Revenue",
+    "Facebook click id",
+    "Facebook Clicks",
+    "Fax Number",
+    "Field of study",
+    "First Closed Order ID",
+    "First Conversion",
+    "First Conversion Date",
+    "First Deal Created Date",
+    "First marketing email click date",
+    "First marketing email open date",
+    "First marketing email reply date",
+    "First marketing email send date",
+    "First Name",
+    "First Order Closed Date",
+    "First Page Seen",
+    "First Referring Site",
+    "First Touch Converting Campaign",
+    "Follower Count",
+    "Gender",
+    "Google ad click id",
+    "Google Plus Clicks",
+    "GPS Error",
+    "Graduation date",
+    "Has been enriched",
+    "HubSpot Owner Email (legacy)",
+    "HubSpot Owner Name (legacy)",
+    "HubSpot Score",
+    "HubSpot Team",
+    "ID of first engagement",
+    "Industry",
+    "Inferred Language Codes",
+    "Intent Signals active",
+    "Invalid email address",
+    "IP City",
+    "IP Country",
+    "IP Country Code",
+    "IP State Code/Region Code",
+    "IP State/Region",
+    "IP Timezone",
+    "Job change detected date",
+    "Job function",
+    "Job Title",
+    "Journey Stage",
+    "Klout Score",
+    "Last Activity Date",
+    "Last CES survey comment",
+    "Last CES survey date",
+    "Last CES survey rating",
+    "Last Contacted",
+    "Last CSAT survey comment",
+    "Last CSAT survey date",
+    "Last CSAT survey rating",
+    "Last Engagement Date",
+    "Last marketing email click date",
+    "Last marketing email name",
+    "Last marketing email open date",
+    "Last marketing email reply date",
+    "Last marketing email send date",
+    "Last Modified Date",
+    "Last Name",
+    "Last NPS survey comment",
+    "Last NPS survey date",
+    "Last NPS survey rating (deprecated)",
+    "Last Page Seen",
+    "Last Referring Site",
+    "Last sequence ended date",
+    "Last sequence enrolled",
+    "Last sequence enrolled date",
+    "Last Touch Converting Campaign",
+    "Latest Disqualified Lead Date",
+    "Latest NPS survey rating",
+    "Latest Open Lead Date",
+    "Latest Qualified Lead Date",
+    "Latest time in \"Customer (Lifecycle Stage Pipeline)\"",
+    "Latest time in \"Evangelist (Lifecycle Stage Pipeline)\"",
+    "Latest time in \"Lead (Lifecycle Stage Pipeline)\"",
+    "Latest time in \"Marketing Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Latest time in \"Opportunity (Lifecycle Stage Pipeline)\"",
+    "Latest time in \"Other (Lifecycle Stage Pipeline)\"",
+    "Latest time in \"Sales Qualified Lead (Lifecycle Stage Pipeline)\"",
+    "Latest time in \"Subscriber (Lifecycle Stage Pipeline)\"",
+    "Latest Traffic Source",
+    "Latest Traffic Source Date",
+    "Latest Traffic Source Drill-Down 1",
+    "Latest Traffic Source Drill-Down 2",
+    "Latitude",
+    "Lead Rating",
+    "Lead response time",
+    "Lead Status",
+    "Legal basis for processing contact's data",
+    "Lifecycle Stage",
+    "Likelihood to close",
+    "LinkedIn Bio",
+    "LinkedIn click id",
+    "LinkedIn Clicks",
+    "LinkedIn Connections",
+    "LinkedIn URL",
+    "Longitude",
+    "Marital Status",
+    "Marketing contact status",
+    "Marketing contact status source name",
+    "Marketing contact status source type",
+    "Marketing contact until next update",
+    "Marketing email confirmation status",
+    "Marketing emails bounced",
+    "Marketing emails clicked",
+    "Marketing emails delivered",
+    "Marketing emails opened",
+    "Marketing emails replied",
+    "Medium of last booking in meetings tool",
+    "Member email",
+    "Member has accessed private content",
+    "Membership last private content access date",
+    "Membership Notes",
+    "Merged Contact IDs",
+    "Message",
+    "Military status",
+    "Mobile Phone Number",
+    "Most Recent Social Click",
+    "Next Activity Date",
+    "Number of Associated Deals",
+    "Number of Employees",
+    "Number of event completions",
+    "Number of Form Submissions",
+    "Number of Pageviews",
+    "Number of Sales Activities",
+    "Number of sequences enrolled",
+    "Number of Sessions",
+    "Number of times contacted",
+    "Number of Unique Forms Submitted",
+    "Original Traffic Source",
+    "Original Traffic Source Drill-Down 1",
+    "Original Traffic Source Drill-Down 2",
+    "Owner assigned date",
+    "Persona",
+    "Phone Number",
+    "Postal Code",
+    "Predictive Lead Score",
+    "Preferred language",
+    "Prospecting Agent Last Enrolled",
+    "Prospecting Agent Total Enrolled Count",
+    "Quarantined Emails",
+    "Recent Closed Order Date",
+    "Recent Conversion",
+    "Recent Conversion Date",
+    "Recent Deal Amount",
+    "Recent Deal Close Date",
+    "Recent Sales Email Clicked Date",
+    "Recent Sales Email Opened Date",
+    "Recent Sales Email Replied Date",
+    "Record ID",
+    "Record source",
+    "Record source detail 1",
+    "Record source detail 2",
+    "Record source detail 3",
+    "Registered At",
+    "Registered member",
+    "Registration Method",
+    "Relationship Status",
+    "Returning to office detected date",
+    "Salutation",
+    "School",
+    "Sends Since Last Engagement",
+    "Seniority",
+    "Shared teams",
+    "Shared users",
+    "Source of last booking in meetings tool",
+    "Start date",
+    "State/Region",
+    "State/Region Code",
+    "Status",
+    "Street Address",
+    "TikTok click id",
+    "Time between contact creation and deal close",
+    "Time between contact creation and deal creation",
+    "Time enrolled in registration follow up emails",
+    "Time First Seen",
+    "Time in current stage",
+    "Time Last Seen",
+    "Time of First Session",
+    "Time of Last Session",
+    "Time registration email was sent",
+    "Time to move from lead to customer",
+    "Time to move from marketing qualified lead to customer",
+    "Time to move from opportunity to customer",
+    "Time to move from sales qualified lead to customer",
+    "Time to move from subscriber to customer",
+    "Time Zone",
+    "Total Revenue",
+    "Twitter Bio",
+    "Twitter Clicks",
+    "Twitter Profile Photo",
+    "Twitter Username",
+    "Type of first engagement",
+    "Unsubscribed from all email",
+    "Updated by user ID",
+    "Website URL",
+    "WhatsApp Phone Number",
+    "Work email"
+  ],
+  "default_contact_property_labels_en_evidence": "VERIFIED as dev-doc default property labels (2026-11-30); some are portal-dependent; use to avoid flagging HubSpot default columns as 'custom' in A6",
+  "datasets": [
+    {
+      "name": "HubSpot example - Contacts import file (CSV/XLSX)",
+      "url": "https://knowledge.hubspot.com/hubfs/Knowledge_Base_2023-24-25/HubSpot%20example%20-%20Contacts%20import%20file.csv",
+      "shape": "IMPORT template, 5 cols (First Name, Last Name, Email Address, Favorite Food, Mobile phone number), 3 fictional rows; NOT export-shaped",
+      "license": "UNKNOWN (no license stated; (c) HubSpot)",
+      "evidence": "VERIFIED (downloaded)"
+    }
+  ]
+}

@@ -1,2 +1,10 @@
 .claude/
 .agent/
+
+# License signing keys must never be committed (security review S-08)
+*private*.json
+*.private.jwk.json
+*.pem
+*.key
+keys/
+
