@@ -114,14 +114,21 @@ class Pipeline:
             config_version=f"{self.config['config_version']}+{self.config_hash}", status=status)
 
         attempts = self.config["retry"]["attempts"]; backoff = self.config["retry"]["backoff_seconds"]
-        with_retry(lambda: self.store.save_request(key, req, red_subject, red_body), attempts, backoff)
-        with_retry(lambda: self.store.save_result(key, result), attempts, backoff)
-        with_retry(lambda: self.store.upsert_ticket(key, category, result.priority,
-                                                    extracted["order_id"], status), attempts, backoff)
-        self.store.audit("triaged", key, {
+        audit_detail = {
             "category": category, "confidence": confidence, "status": status,
             "reasons": result.escalation_reasons, "kb": result.kb_refs, "config": result.config_version,
-            "provider": getattr(self.provider, "name", "?")})
+            "provider": getattr(self.provider, "name", "?")}
+
+        def persist() -> None:
+            # One transaction: request + result + CRM ticket + audit commit together or not at all,
+            # so `has_result` (the idempotency check) implies the ticket exists. Retried as a unit.
+            with self.store.transaction():
+                self.store.save_request(key, req, red_subject, red_body)
+                self.store.save_result(key, result)
+                self.store.upsert_ticket(key, category, result.priority, extracted["order_id"], status)
+                self.store.audit("triaged", key, audit_detail)
+
+        with_retry(persist, attempts, backoff)
         return {"outcome": status, "idem_key": key, "result": result.to_dict()}
 
     # ------------------------------------------------------------------
@@ -136,12 +143,21 @@ class Pipeline:
             raise ValueError(f"cannot approve item in status {res['status']!r}: {hint}")
         if guardrails.violates_commitments(res["draft_reply"]):
             raise ValueError("draft violates commitment policy")
-        sent = self.store.send(key, res["draft_reply"], approver)
-        self.store.set_status(key, "sent")
-        self.store.upsert_ticket(key, res["category"], res["priority"], res["extracted"].get("order_id"), "replied")
-        self.store.audit("approved_and_sent", key, {"approver": approver, "first_send": sent})
+        with self.store.transaction():  # outbox + status + CRM + audit: all or nothing
+            sent = self.store.send(key, res["draft_reply"], approver)
+            self.store.set_status(key, "sent")
+            self.store.upsert_ticket(key, res["category"], res["priority"],
+                                     res["extracted"].get("order_id"), "replied")
+            self.store.audit("approved_and_sent", key, {"approver": approver, "first_send": sent})
         return {"sent": sent}
 
     def reject(self, key: str, approver: str, reason: str) -> None:
-        self.store.set_status(key, "rejected")
-        self.store.audit("rejected", key, {"approver": approver, "reason": reason})
+        res = self.store.get_result(key)
+        if res is None:
+            raise KeyError(key)
+        with self.store.transaction():
+            self.store.set_status(key, "rejected")
+            # FIX Phase 3: the CRM ticket used to stay 'pending_approval' forever after a rejection.
+            self.store.upsert_ticket(key, res["category"], res["priority"],
+                                     res["extracted"].get("order_id"), "needs_human_reply")
+            self.store.audit("rejected", key, {"approver": approver, "reason": reason})

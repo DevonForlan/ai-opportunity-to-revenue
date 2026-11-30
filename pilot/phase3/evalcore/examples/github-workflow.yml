@@ -1,0 +1,31 @@
+# Example only — copy to .github/workflows/ in YOUR repo. Not active in this repository.
+name: ai-regression
+on:
+  pull_request:
+    paths: ["prompts/**", "kb/**", "workflows/**", "evals/**"]
+permissions:
+  contents: read
+jobs:
+  evalcore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Until evalcore is published, vendor it into your repo (or check it out) and point evalcore-path at it.
+      - uses: ./pilot/phase3/evalcore/action
+        with:
+          suite: evals/support_suite.json
+          target: "python:my_bot.entry:answer"
+          baseline: evals/baseline.json
+          fail-on: critical
+          repeat: "3"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evalcore-results
+          path: |
+            evalcore-current.json
+            evalcore-junit.xml
+            evalcore-report.md

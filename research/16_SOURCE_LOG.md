@@ -132,3 +132,11 @@ Note: "Published/updated" is UNKNOWN when the page showed no date.
 ## Phase 2 validation 20D — 全球 AI 客服設定服務市場（2026-11-30）
 
 64 筆價格／分潤／需求資料點（P01–P64，約 38 個不同頁面）見 `research/phase2_validation/20D_pricing_points.csv`（含 evidence_label）；分析見 `research/phase2_validation/20D_GLOBAL_SERVICE_MARKET.md`。主要來源：Gorgias／Intercom／Tidio／HubSpot 定價頁、Gorgias／Zendesk／Freshworks／HubSpot／Chatbase／Intercom 夥伴與分潤條款、Adelante／Botsify／RevPartners／TalentPop／Shero 公開價目、Contra listing、Freelancer.com 職缺頁、Shopify App Store 與 changelog、Shopify Community 討論串；二手整理 getmacha.com（廠商、有利益衝突）。Fiverr／Upwork／IndieHackers 403，Reddit 無法取得。
+
+## Phase 3 product 03 — AI 客服品質評估／AI 工作流回歸測試市場（2026-11-30）
+
+50 筆來源（Q01–Q50）見 `research/phase3_product/03_qa_sources.csv`（含 direction、type、evidence_label）；分析見 `research/phase3_product/03_AI_QA_TESTING_MARKET.md`。直接開啟驗證：Intercom Fin Evals changelog（2026-11-05）、Zendesk QA for AI agents 說明（7418648293018）、Gorgias Playground 文件、Gorgias Score AI app 頁、getmacha.com Intercom QA app 整理（廠商撰寫、有利益衝突）、Shopify Community t/692225。其餘為搜尋摘要。Zendesk Marketplace（Isara）403、Intercom 社群部分串 404。
+
+## Phase 3 product 04 — AI 文件自動化（D）與 MarTech 自動化（M）（2026-11-30）
+
+54 筆來源（P4-D01–D28、P4-M01–M26）見 `research/phase3_product/04_sources.csv`（含 evidence_label）；分析見 `research/phase3_product/04_DOC_AND_MARTECH_AUTOMATION.md`。主要來源：Parseur／AWS Textract／Nanonets／Mindee／Veryfi／Rossum／Google Document AI 定價頁、財政部電子發票 API 使用規範與證明聯二維條碼規格 Ver1.9、Shopify App Store 頁、Shopify Magic、Google Business Profile API FAQ、LINE 官方帳號 AI 報導、Tasker／PRO360（沿用 20C）。Azure 價格欄位、Tasker 搜尋頁無法取得；Fiverr／Upwork 數字僅取自搜尋摘要。

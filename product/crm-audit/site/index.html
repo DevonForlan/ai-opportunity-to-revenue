@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Audit for HubSpot — stop paying for contacts you can't email</title>
+<meta name="description" content="Free in-browser audit of your HubSpot contacts export: unsubscribed and bounced marketing contacts, inactive contacts, duplicates and invalid emails. Your data never leaves your computer.">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#5f5f5a;--line:#e2e2dc;--accent:#2f5d50;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#a3a39c;--line:#33332f;--accent:#8fc5b2;--accent-fg:#10201b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 16px 72px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}
+h2{font-size:24px;margin:48px 0 12px}.muted{color:var(--muted)}.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);
+padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:600;margin:12px 12px 0 0}.ghost{background:transparent;color:var(--fg);
+border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.card h3{margin:0 0 6px;font-size:18px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.price{font-size:32px;font-weight:700}small{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <p class="muted">Contact Audit for HubSpot · works in your browser · no sign-up</p>
+  <h1>Stop paying for HubSpot marketing contacts you can never email.</h1>
+  <p>Marketing Hub bills by marketing contacts. Unsubscribed, hard-bounced and long-inactive contacts can stay
+    in that billed set unless someone cleans them up. Drop your contacts export into the audit and see, in about a minute, how many you can
+    downgrade — plus duplicates, invalid addresses and missing fields.</p>
+  <a class="cta" href="crm-audit.html">Run the free audit</a>
+  <a class="cta ghost" href="#privacy">How your data stays private</a>
+
+  <h2>What it checks</h2>
+  <div class="grid">
+    <div class="card"><h3>Contacts that can't receive email</h3><p class="muted">Marketing contacts who unsubscribed from all email or hard-bounced.</p></div>
+    <div class="card"><h3>Long-inactive contacts</h3><p class="muted">No open, click or activity for a year (you choose the window).</p></div>
+    <div class="card"><h3>Duplicates</h3><p class="muted">Same email (incl. Gmail dot/+tag variants, full-width characters) or same name + company.</p></div>
+    <div class="card"><h3>Invalid & role emails</h3><p class="muted">Broken addresses and inboxes like info@ or sales@ on your billed list.</p></div>
+    <div class="card"><h3>Missing key fields</h3><p class="muted">Lifecycle stage and contact owner fill rates.</p></div>
+    <div class="card"><h3>Unused properties</h3><p class="muted">Custom properties filled on under 1% of contacts.</p></div>
+  </div>
+
+  <h2 id="privacy">Your data never leaves your computer</h2>
+  <p>The audit is a single HTML file that runs entirely in your browser. It makes no network requests — its
+    Content-Security-Policy blocks all connections — and stores nothing. The report shows record IDs and counts,
+    never emails or names. You can open it offline, and you can read the source.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>In HubSpot, export your contacts as CSV with the columns listed on the audit page.</li>
+    <li>Open the audit and drop the file in. Optionally enter your price per 1,000 marketing contacts.</li>
+    <li>Review the findings, then use HubSpot's own tools (for example “Set as non-marketing”) to act on them.</li>
+  </ol>
+  <p class="muted"><small>Savings are estimates from the price you enter. HubSpot applies non-marketing changes after
+    your next marketing-contact update date, and contact tiers change at renewal.</small></p>
+
+  <h2>Pricing</h2>
+  <table>
+    <tr><th>Free</th><th>Full report</th><th>Agency</th></tr>
+    <tr><td><span class="price">$0</span><br>Score, counts per check and example record IDs.</td>
+        <td><span class="price">$[49]</span> <small>one-time, one portal</small><br>Every record ID and a fix list (CSV) for bulk actions.</td>
+        <td><span class="price">$[29]</span> <small>/ month</small><br>Unlimited client portals, white-label report (planned).</td></tr>
+  </table>
+  <p class="muted"><small>Prices in brackets are being tested and may change.</small></p>
+
+  <h2>FAQ</h2>
+  <p><b>Do I have to connect my HubSpot account?</b> No. You upload an export file to your own browser; nothing is sent anywhere.</p>
+  <p><b>Will it change my records?</b> No. It only reads the file you give it. You decide what to change in HubSpot.</p>
+  <p><b>Is this made by HubSpot?</b> No. It is an independent tool and is not affiliated with or endorsed by HubSpot.</p>
+</main>
+</body>
+</html>
