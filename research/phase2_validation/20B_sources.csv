@@ -1,0 +1,38 @@
+id,title,publisher,url,year,type,key_number,evidence_label,accessed,note
+S01,LINE官方帳號 2026 價格方案調整公告,LINE Taiwan (tw.linebiz.com),https://tw.linebiz.com/column/LINEOA-2026-Price-Plan/,2026,PRICING,"2026/11/1起(未稅):輕用量 NT$0/200則;中用量 NT$800→1,000/3,000則不可加購;高用量 NT$1,200→1,400/6,000則;加購 NT$0.2/則(1-50,000)、NT$0.15/則(50,001起)",VERIFIED,2026-11-30,官方公告頁;WebFetch 摘要讀取;OA PLUS 對中/高用量免費升級
+S02,LINE官方帳號 產品頁,LINE Taiwan (tw.linebiz.com),https://tw.linebiz.com/service/account-solutions/line-official-account/,2026,PRICING,一對一聊天/自動回應/歡迎訊息/Reply API 訊息不計入則數;聊天進階方案(測試版)建議好友數<25,000,VERIFIED,2026-11-30,方案金額在圖片中未取得;計費規則文字已讀
+S03,LINE 官方帳號聊天進階方案懶人包,kikinote(部落格),https://kikinote.net/163412,2025,MEDIA,聊天進階方案 NT$100/月(2025/3/4 預告;開發中可能調整),PARTIALLY VERIFIED,2026-11-30,二手部落格;官方現行價格未核對
+S04,Omnichat 方案頁,Omnichat,https://www.omnichat.ai/tw/pricing/,2026,PRICING,未公開價格;僅年費訂閱;依活躍聯絡人與客服人數計價;LINE/WhatsApp API 訊息費另計,VERIFIED,2026-11-30,方案頁未提 AI 功能
+S05,SleekFlow 價格頁(香港),SleekFlow,https://sleekflow.io/zh-hk/pricing,2026,PRICING,Pro HK$1199/月(年繳)3席含3000 AI credits;Premium HK$2499/月(年繳)5席15000 credits;加購 US$20/5000 credits,VERIFIED,2026-11-30,香港頁 HKD;台灣定價未取得
+S06,漸強實驗室 MAAC/CAAC 方案頁,Crescendo Lab,https://www.cresclab.com/tw/pricing,2026,PRICING,Growth/Scale/Professional/Enterprise 均未公開價格;依月活躍聯絡人計費,VERIFIED,2026-11-30,含 CAAC AI 對話引擎
+S07,BotBonnie 方案頁,BotBonnie,https://www.botbonnie.com/pricing,2026,PRICING,基本版 $1999/月(年繳$1600);標準版 $3999/月(年繳$3200)@1萬訂閱者;AI客服 Agent 僅企業版(報價制),VERIFIED,2026-11-30,幣別頁面未標示(推定 TWD 未稅)
+S08,YOCTOL.AI Creator pricing,G2,https://g2.com/products/yoctol-ai-creator/pricing,2024,PRICING,未公開價格;須與賣方議價(G2 2024/10 更新),UNVERIFIED,2026-11-30,僅搜尋摘要;官方價格不明
+S09,Intercom Pricing,Intercom,https://www.intercom.com/pricing,2026,PRICING,Essential US$19-29/席/月(年繳);Advanced US$85;Expert US$132;Fin AI Agent US$0.99/outcome;Copilot US$29-35/席,VERIFIED,2026-11-30,
+S10,Zendesk 定價(台灣站),Zendesk,https://www.zendesk.tw/pricing/,2026,PRICING,Support Team US$19(年)/25(月);Suite Team 55/69;Suite Professional 115/149 每客服/月;Copilot US$50;AI agent 依自動解決計費但單價未列,VERIFIED,2026-11-30,USD
+S11,Freshdesk Pricing,Freshworks,https://www.freshworks.com/freshdesk/pricing/,2026,PRICING,Growth US$19/Pro 55/Enterprise 89 每客服/月(年繳);Freddy AI Agent 首500 sessions 免費 之後 US$49/100 sessions;Copilot US$29,VERIFIED,2026-11-30,
+S12,respond.io Pricing,respond.io,https://respond.io/pricing,2026,PRICING,Starter US$79(年)/99(月) 5人;Growth 159/199;Advanced 279/349;AI credits 加購 US$15/1000,VERIFIED,2026-11-30,台灣代理商文章(S21)亦引用
+S13,CYBERBIZ 方案價格,CYBERBIZ,https://www.cyberbiz.io/pricing,2026,PRICING,專業版+ 年28350(月均2363);進階版+ 49350(4113);高手版+ 68040(5670);企業版 43000/年+建置費53550,VERIFIED,2026-11-30,CHAT BOX 未列價格/AI說明
+S14,CYBERBIZ 論壇推出智慧客服 CHAT BOX,INSIDE,https://www.inside.com.tw/article/39861-2025-cyberbiz,2025,MEDIA,CHAT BOX 為智能客服功能;未公布價格,UNVERIFIED,2026-11-30,403 未能讀取;搜尋摘要
+S15,SHOPLINE AI Application,SHOPLINE (HK),https://shopline.hk/en/ai-application,2026,PRICING,訊息中心含 AI Knowledge Base、AI Response Suggestions;頁面未列價格,VERIFIED,2026-11-30,台灣定價頁 404
+S16,香港零售店 AI 工具成本(SHOPLINE 等),UD (ud.hk),https://ud.hk/zh-Hant/blogs/insight/article/ai-tools-retail-shops-cost-hk-2026-09-25,2026,MEDIA,SHOPLINE HK 年繳月費 HK$499-2249 + 0.3-0.8% 流量費;AI 回覆建議/知識庫為加購;自動回覆機器人需 Social Pro,UNVERIFIED,2026-11-30,僅搜尋摘要(頁面內容未取得);香港非台灣
+S17,91APP AI,91APP,https://91app.com/en/91app-ai/,2026,PRICING,AI Agent 含 Customer Service Assistant(自動回答FAQ、意圖分流)與 Conversation Labeling;無公開價格,VERIFIED,2026-11-30,
+S18,Shopify Inbox,Shopify App Store,https://apps.shopify.com/inbox,2026,PRICING,Free;內含 AI 銷售助理/AI chatbot,VERIFIED,2026-11-30,
+S19,EasyStore 台灣方案,EasyStore,https://www.easystore.co/zh-tw/pricing,2026,PRICING,標準版 NT$2624/月(最低1469);商務版 5249(2939);成長版 9449(5669);全能版 12599(7349);含顧客聊天室/訊息中心 未見 AI 客服,VERIFIED,2026-11-30,
+S20,開店平台比較,PRO360,https://www.pro360.com.tw/guide/shop_platform_vs,2026,MEDIA,最低月費:91APP $4999(抽5.5%);CYBERBIZ $2250;EasyStore $1399;SHOPLINE $3333(1.5-2%);Shopify $599;WACA $599,PARTIALLY VERIFIED,2026-11-30,二手整理 2026/01/02 更新;WACA 官方頁 404
+S21,AI 客服系統費用 2026,ACTGSYS 藍圖思維(供應商),https://actgsys.com/zh/blog/ai-customer-service-system-cost-guide-2026,2026,MEDIA,FIRST LINE $1900-3900+點數;Chatbotta NT$1999(300次AI對話)/6999(1500);管理王 NT$5000-19900;Kufu NT$5000-20000/年;客製:單管道FAQ NT$5-15萬+月維護5千-1萬,PARTIALLY VERIFIED,2026-11-30,供應商自述且有利益衝突;第三方價格為其轉述(2026/10 查核)
+S22,113年職類別薪資調查統計結果(含圖表),勞動部,https://www.mol.gov.tw/media/ey1n5az2/附件_113年職類別薪資調查統計結果-含圖表.pdf,2025,SALARY,批發及零售業 事務支援人員 月薪(經常性)3.7萬、年薪(112年)50.0萬;服務及銷售工作人員 3.6萬/50.1萬;服務業事務支援 3.9萬,VERIFIED,2026-11-30,pdftotext 抽取;表格排版錯位已以年薪列交叉核對;客服屬事務支援大類(細職類未取得)
+S23,職類別薪資調查 網頁,勞動部,https://www.mol.gov.tw/1607/1632/1640/80495/,2025,GOV,113年 有效樣本 9953 家;主管 7.8萬 專業 6.6萬 基層 3.2萬,VERIFIED,2026-11-30,
+S24,2025 中小企業白皮書發布,經濟部,https://www.moea.gov.tw/Mns/populace/news/News.aspx?kind=1&menu_id=40&news_id=121491,2025,GOV,2024 中小企業 171.6萬家(98.9%);就業 919.4萬;銷售額約 31 兆,UNVERIFIED,2026-11-30,403;數字來自搜尋摘要與媒體(31.1 vs 31.7 兆不一致)
+S25,2025 零售網路銷售額,工商時報(引經濟部統計處),https://www.ctee.com.tw/news/20260127700708-431202,2026,MEDIA,2025 零售業網路銷售額 NT$6716億(+2.8%);電商占零售約13.9%;Q4 14.8%,PARTIALLY VERIFIED,2026-11-30,媒體轉述官方統計
+S26,MIC:四大產業 AI 導入率,TechNews(引資策會MIC),https://technews.tw/?p=1493707,2026,SURVEY,2025 整體 AI 導入率約25%;金融41.8%;營建36.7%;批發零售 AI 支出成長44%;樣本數未揭露,PARTIALLY VERIFIED,2026-11-30,非 SME 專屬
+S27,2025 年中小企業 AI 運用現況調查,中時新聞網(引中企署/工研院),https://wantrich.chinatimes.com/news/20251226900494-420501,2025,SURVEY,樣本 1207 家(<=199人);92% 不了解或僅大致了解AI;15% 具AI人才;最大障礙「尚無明確應用需求」,UNVERIFIED,2026-11-30,403;搜尋摘要
+S28,產發署輔導逾2000家導入AI,聯合新聞網,https://udn.com/news/story/7238/9439018,2026,MEDIA,截至2026/3底輔導 2058 家導入AI 中小企業占91%,UNVERIFIED,2026-11-30,搜尋摘要
+S29,MIC AI客服行為與意向大調查,中時新聞網(引資策會MIC),https://wantrich.chinatimes.com/news/20261026900061-420501,2026,SURVEY,87% 網友用過AI客服;42% 滿意 23% 不滿意;重視答案正確67%、溝通52%、轉真人46%,UNVERIFIED,2026-11-30,403;搜尋摘要;樣本數不明
+S30,Top 1000 中小企業 AI 決策力調查,CIO Taiwan(引鄧白氏/AIF),https://www.cio.com.tw/119998/,2026,SURVEY,近八成已規劃導入AI;優先場景營運效率39%、客戶開發與銷售26%;41% 已導入 ERP/CRM,PARTIALLY VERIFIED,2026-11-30,樣本為 Top1000 菁英 SME 有偏差;樣本數未揭露
+S31,訊息多到回不完?打造 LINE AI Chatbot,數位時代(授權轉載),https://www.bnext.com.tw/article/79069,2024,MEDIA,質性:開 LINE OA 後詢問量累積、範本回覆答非所問;無量化數據,VERIFIED,2026-11-30,
+S32,台灣小賣家真的需要 AI 自動化嗎?,Dcard 創業版,https://www.dcard.tw/f/startup/p/261586704,2026,FORUM,小賣家下班後手動回蝦皮/LINE 訊息;擔心 AI 回錯,UNVERIFIED,2026-11-30,403;搜尋摘要
+S33,[問題] 蝦皮的聊聊回應率,PTT e-seller,https://www.ptt.cc/bbs/e-seller/M.1487920732.A.3DE.html,2017,FORUM,網友稱需 12 小時內回覆;優選賣家需回應率80%以上,UNVERIFIED,2026-11-30,403;舊文;須以蝦皮官方規範為準
+S34,各位蝦皮賣家還好嗎,Dcard 網路購物版,https://www.dcard.tw/f/buyonline/p/255132071,2025,FORUM,賣家自述對難搞/催出貨客人延後處理、不讀不回,UNVERIFIED,2026-11-30,403;搜尋摘要
+S35,AI 客服轉人工困難報導,工商時報,https://www.ctee.com.tw/news/20250217700486-430801,2025,MEDIA,質性:轉人工需繞 AI 指令、排隊久,UNVERIFIED,2026-11-30,搜尋摘要
+S36,LINE官方帳號代操 案件,PRO360,https://www.pro360.com.tw/case/Line官方帳號代操,2026,MEDIA,單案收到5筆報價 約3000-28000;有客戶月預算<1萬,UNVERIFIED,2026-11-30,搜尋摘要
+S37,提升AI回覆正確性的方式,Mobile01,https://www.mobile01.com/topicdetail.php?f=14&t=7231999,2026,FORUM,網友:不用AI就得養大量真人客服;AI客服無處理權限反浪費客戶時間,UNVERIFIED,2026-11-30,搜尋摘要
