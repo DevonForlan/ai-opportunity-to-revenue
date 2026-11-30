@@ -124,3 +124,11 @@ Note: "Published/updated" is UNKNOWN when the page showed no date.
 | Nextbrick Kafka consulting | https://nextbrick.com/apache-kafka-consulting | 廠商頁 | 2026-11-11 | UNKNOWN | C | 2-4 週 architecture review | Low | 僅搜尋摘要，未開頁 |
 | Datavail MongoDB Health Check | https://www.datavail.com/service-overview/Datavail_SO-MongoDB_Health_Check_Services.pdf | 廠商 PDF | 2026-11-11 | UNKNOWN | C | 存在性 | Low | 僅搜尋結果，無價格 |
 | Fiverr RAG chatbot gigs | https://www.fiverr.com/novatoresols/create-ai-chatbot-with-rag-and-custom-knowledge-base (及搜尋結果其他 gig) | Gig listing | 2026-11-11 | UNKNOWN | C | RAG 價格帶 | Low | 價格取自搜尋摘要，未開頁驗證 |
+
+## Phase 2 validation 20A — AI 客服生產力公開證據（2026-11-30）
+
+29 筆來源（S01–S29）的完整清單見 `research/phase2_validation/20A_sources.csv`（欄位含 type 與 evidence_label）；分析見 `research/phase2_validation/20A_AI_SUPPORT_PRODUCTIVITY.md`。主要來源：NBER w31161 / QJE 2025（Brynjolfsson 等）、arXiv 2603.29888（阿里巴巴 RCT）、Science 2023（Noy & Zhang）、St. Louis Fed 2025、Microsoft CSS、Klarna、Intercom、Salesforce、Gorgias、Gartner、Air Canada／Cursor 事件。
+
+## Phase 2 validation 20D — 全球 AI 客服設定服務市場（2026-11-30）
+
+64 筆價格／分潤／需求資料點（P01–P64，約 38 個不同頁面）見 `research/phase2_validation/20D_pricing_points.csv`（含 evidence_label）；分析見 `research/phase2_validation/20D_GLOBAL_SERVICE_MARKET.md`。主要來源：Gorgias／Intercom／Tidio／HubSpot 定價頁、Gorgias／Zendesk／Freshworks／HubSpot／Chatbase／Intercom 夥伴與分潤條款、Adelante／Botsify／RevPartners／TalentPop／Shero 公開價目、Contra listing、Freelancer.com 職缺頁、Shopify App Store 與 changelog、Shopify Community 討論串；二手整理 getmacha.com（廠商、有利益衝突）。Fiverr／Upwork／IndieHackers 403，Reddit 無法取得。

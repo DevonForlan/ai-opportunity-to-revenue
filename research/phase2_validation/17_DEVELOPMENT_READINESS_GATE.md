@@ -37,6 +37,10 @@
 **U1＋U2 完成 → 重新評估 Gate（可轉為「GO TO BUILD：服務＋內部工具 v0.1」或 NO-GO）；U3 是擴大投入的前提。**
 
 ### U2 計時協定（讓人工時間第一次被量到）
+> **2026-11-30 更新：** U2 計時測試已**取消**，改由公開研究回答，見 `21_DESK_RESEARCH_SYNTHESIS.md`。U3 改為「市集實測」：由使用者在 Tasker 對既有案件提案。不開發產品。判定仍為 **HOLD**，前提是 U1。
+>
+> **2026-11-29 更新：** 碼表已改成指令 `timed-review`，會自動計時，並把 30 筆信件交替分成「手寫基準組」與「工具輔助組」，所以基準不必另外量。完整步驟見 `19_UNLOCK_KIT.md` §U2。以下為原協定，保留作為紀錄。
+
 1. 設定：`cd pilot/phase2/supportdesk`；`python -m supportdesk.cli run data/sample_requests.jsonl`。
 2. 你扮演客服核准者，用 `review` 看 24 筆待核准草稿與 6 筆升級案；每筆**用碼表**記錄閱讀＋決定（approve/reject＋原因）的秒數；升級案另記「自己寫回覆」的分鐘。
 3. 另計：閱讀 `08_PILOT_A_ASSESSMENT_REPORT.md` 並標註錯誤的分鐘數。
