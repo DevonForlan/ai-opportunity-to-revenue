@@ -3,79 +3,198 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
-<title>Contact Audit for HubSpot</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __SCRIPT_SRC__; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Contact Audit</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#5f5f5a;--line:#e2e2dc;--accent:#2f5d50;--accent-fg:#fff;
---high:#b3261e;--med:#9a5b00;--low:#3d6b3d;--warn-bg:#fff6e0}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#a3a39c;
---line:#33332f;--accent:#8fc5b2;--accent-fg:#10201b;--high:#ff8a80;--med:#ffb74d;--low:#a5d6a7;--warn-bg:#2b2410}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:980px;margin:0 auto;padding:24px 16px 64px}h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px}
-.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
-#drop{border:2px dashed var(--line);border-radius:10px;padding:32px 16px;text-align:center;cursor:pointer}
-#drop.over{border-color:var(--accent)}label{display:block;font-size:14px;color:var(--muted);margin-top:12px}
-input[type=number],input[type=text]{width:100%;max-width:320px;padding:8px;border:1px solid var(--line);border-radius:6px;
-background:var(--card);color:var(--fg);font:inherit}button{background:var(--accent);color:var(--accent-fg);border:0;border-radius:6px;
-padding:9px 14px;font:inherit;cursor:pointer;margin:8px 8px 0 0}button[disabled]{opacity:.45;cursor:not-allowed}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi b{display:block;font-size:28px}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
-.sev-high{color:var(--high);font-weight:600}.sev-medium{color:var(--med);font-weight:600}.sev-low{color:var(--low)}
-.warn{background:var(--warn-bg);border-radius:8px;padding:12px;margin-top:12px}.ids{font-family:ui-monospace,monospace;font-size:13px;
-word-break:break-all;color:var(--muted)}.hidden{display:none}.table-wrap{overflow-x:auto}code{font-size:14px}
+:root{--bg:#f6f6f3;--card:#fff;--fg:#1b1b19;--muted:#55554f;--line:#8a8a82;--soft:#e4e4dd;--accent:#2f5d50;--accent-fg:#fff;
+--high:#b3261e;--med:#8a5200;--low:#3d6b3d;--warn-bg:#fff4d6;--ok-bg:#e6f2ea;--chip:#efefea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#b4b4ad;
+--line:#7c7c75;--soft:#33332f;--accent:#8fc5b2;--accent-fg:#10201b;--high:#ff8a80;--med:#ffb74d;--low:#a5d6a7;--warn-bg:#2f2710;
+--ok-bg:#16291f;--chip:#2a2a27}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 64px}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:21px;margin:28px 0 10px}h3{font-size:17px;margin:0}
+.muted{color:var(--muted)}.small{font-size:14px}.card{background:var(--card);border:1px solid var(--soft);border-radius:12px;padding:16px;margin-top:12px}
+.privacy{background:var(--ok-bg);border-radius:10px;padding:10px 14px;margin-top:12px}
+.privacy summary{cursor:pointer;font-weight:600}
+button,.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:9px 14px;font:inherit;cursor:pointer;
+margin:6px 8px 0 0;text-decoration:none;display:inline-block}
+button.secondary{background:transparent;color:var(--accent);border:1px solid var(--line)}
+button.link{background:none;border:0;color:var(--accent);text-decoration:underline;padding:0;margin:0}
+button[disabled]{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#drop:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}.tabs button{margin:0}
+.tabs button[aria-selected="false"]{background:var(--chip);color:var(--fg)}
+ol li{margin:4px 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--soft);vertical-align:top;font-size:15px}
+.table-wrap{overflow-x:auto}
+#drop{border:2px dashed var(--line);border-radius:12px;padding:28px 16px;text-align:center;cursor:pointer}
+#drop.over{border-color:var(--accent);background:var(--ok-bg)}
+.drop-mobile{display:none}
+@media (max-width:600px){.drop-desktop{display:none}.drop-mobile{display:inline}}
+label{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+input[type=number],input[type=text],select{width:100%;max-width:340px;padding:8px;border:1px solid var(--line);border-radius:8px;
+background:var(--card);color:var(--fg);font:inherit}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1 1 220px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}@media (max-width:600px){.kpis{grid-template-columns:1fr}}
+.kpi b{display:block;font-size:28px;line-height:1.2}
+.warn{background:var(--warn-bg);border-radius:10px;padding:12px 14px;margin-top:12px}
+.error{background:var(--warn-bg);border-left:4px solid var(--high);border-radius:8px;padding:12px 14px;margin-top:12px}
+.finding{border-left:5px solid var(--soft)}.finding.high{border-left-color:var(--high)}.finding.medium{border-left-color:var(--med)}.finding.low{border-left-color:var(--low)}
+.finding-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.badge{font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;background:var(--chip)}
+.badge.high{color:var(--high)}.badge.medium{color:var(--med)}.badge.low{color:var(--low)}
+.count{font-size:18px;font-weight:600;margin:6px 0}
+.ids{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--muted);word-break:normal;overflow-wrap:anywhere;
+max-height:220px;overflow:auto}
+.colcheck li{list-style:none;margin:2px 0}.colcheck ul{padding-left:0;columns:2;column-gap:24px}
+@media (max-width:600px){.colcheck ul{columns:1}}
+.ok{color:var(--low)}.miss{color:var(--high)}
+.hidden{display:none !important}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.report-title{font-weight:600}
+footer{margin-top:32px;font-size:14px}
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}.no-print,header .lang,#onboarding,#step2,#settings,#tier .actions,#tier .buy,#license-box,
+  #compare-controls,button{display:none !important}
+  .card{border:1px solid #999;break-inside:avoid}.finding{break-inside:avoid}.ids{max-height:none;overflow:visible}
+  .kpis{grid-template-columns:repeat(4,1fr)}a{color:#000}
+}
 </style>
 </head>
 <body>
 <main>
-  <h1>Contact Audit for HubSpot</h1>
-  <p class="muted">Find marketing contacts you are paying for but can never email, duplicates and data gaps —
-    in your browser. <b>Your file never leaves this computer</b>: this page makes no network requests.</p>
-
-  <section class="card">
-    <div id="drop" tabindex="0" role="button" aria-label="Choose a HubSpot contacts CSV export">
-      <b>Drop your HubSpot contacts export (.csv) here</b><br><span class="muted">or click to choose a file</span>
+  <header>
+    <div>
+      <h1 data-i18n="title">Contact Audit</h1>
+      <p class="muted" style="margin:0" data-i18n="subtitle"></p>
     </div>
-    <input id="file" type="file" accept=".csv,text/csv" class="hidden">
-    <label for="price">Your price per 1,000 marketing contacts per month (optional, from your HubSpot invoice)</label>
-    <input id="price" type="number" min="0" step="0.01" placeholder="e.g. 10">
-    <label for="days">Count a marketing contact as inactive after this many days without engagement</label>
-    <input id="days" type="number" min="30" step="1" value="365">
-    <details style="margin-top:12px"><summary>Which columns should I export?</summary>
-      <p class="muted">In HubSpot, export contacts with these properties (others are optional): Record ID, Email,
-        First name, Last name, Company name, Lifecycle stage, Contact owner, Marketing contact status,
-        Unsubscribed from all email, Email hard bounce reason, Last marketing email open date,
-        Last marketing email click date, Last activity date, Create date. Checks whose columns are missing are
-        shown as “not evaluated”, never as clean.</p></details>
+    <button id="lang" class="secondary lang" type="button" data-i18n="lang_toggle">中文</button>
+  </header>
+  <details class="privacy"><summary data-i18n="privacy"></summary><p class="small" style="margin:6px 0 0" data-i18n="privacy_more"></p></details>
+
+  <section id="onboarding" class="card" aria-labelledby="step1-h">
+    <details id="step1" open>
+      <summary><h2 id="step1-h" style="display:inline;margin:0" data-i18n="step1_h"></h2></summary>
+      <div class="tabs" role="tablist" style="margin-top:12px">
+        <button type="button" role="tab" id="tab-hubspot" aria-selected="true" aria-controls="pane-hubspot" data-i18n="step1_hubspot"></button>
+        <button type="button" role="tab" id="tab-mailchimp" aria-selected="false" aria-controls="pane-mailchimp" data-i18n="step1_mailchimp"></button>
+        <button type="button" role="tab" id="tab-other" aria-selected="false" aria-controls="pane-other" data-i18n="step1_other"></button>
+      </div>
+      <div id="pane-hubspot" role="tabpanel" aria-labelledby="tab-hubspot">
+        <ol data-i18n-list="hs_steps"></ol><p class="small muted" data-i18n="hs_perm"></p>
+        <h3 data-i18n="columns_h"></h3>
+        <div class="table-wrap"><table class="small"><thead><tr data-i18n-row="col_head"></tr></thead><tbody id="col-table"></tbody></table></div>
+      </div>
+      <div id="pane-mailchimp" role="tabpanel" aria-labelledby="tab-mailchimp" class="hidden">
+        <ol data-i18n-list="mc_steps"></ol><p class="small muted" data-i18n="mc_note"></p>
+      </div>
+      <div id="pane-other" role="tabpanel" aria-labelledby="tab-other" class="hidden"><ol data-i18n-list="other_steps"></ol></div>
+    </details>
   </section>
 
-  <p id="error" class="warn hidden" role="alert"></p>
+  <section id="step2" class="card" aria-labelledby="step2-h">
+    <h2 id="step2-h" style="margin-top:0" data-i18n="step2_h"></h2>
+    <div id="drop" tabindex="0" role="button" aria-describedby="file-status">
+      <b class="drop-desktop" data-i18n="drop_main"></b><b class="drop-mobile" data-i18n="drop_mobile"></b><br>
+      <span class="muted drop-desktop"><span data-i18n="drop_or"></span> <u data-i18n="choose_file"></u></span>
+    </div>
+    <input id="file" type="file" multiple accept=".csv,.txt,.tsv,.zip,text/csv,application/zip" class="hidden">
+    <p id="file-status" class="small muted" role="status"></p>
+    <div id="file-list" class="small"></div>
+  </section>
 
-  <section id="results" class="hidden" aria-live="polite">
-    <h2>Results</h2>
+  <section id="settings" class="card" aria-labelledby="step3-h">
+    <details>
+      <summary><h2 id="step3-h" style="display:inline;margin:0" data-i18n="step3_h"></h2></summary>
+      <div class="row">
+        <div><label for="platform" data-i18n="platform_label"></label>
+          <select id="platform"><option value="auto" data-i18n="platform_auto"></option><option value="hubspot">HubSpot</option>
+            <option value="mailchimp">Mailchimp</option><option value="generic">Generic CSV</option></select>
+          <span id="platform-detected" class="small muted"></span></div>
+        <div><label for="encoding" data-i18n="encoding_label"></label>
+          <select id="encoding"><option value="auto" data-i18n="enc_auto"></option><option value="big5">Big5 (繁體中文)</option>
+            <option value="shift_jis">Shift_JIS (日本語)</option><option value="gb18030">GB18030 (简体中文)</option>
+            <option value="windows-1252">Windows-1252 (Western)</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="price" data-i18n="price_label"></label>
+          <input id="price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 50">
+          <p class="small muted" style="margin:4px 0" data-i18n="price_help"></p></div>
+        <div><label for="block" data-i18n="block_label"></label>
+          <select id="block"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option>
+            <option value="custom" data-i18n="block_custom"></option></select>
+          <input id="block-custom" type="number" min="1" step="1" class="hidden" aria-label="Contacts per block">
+          <p class="small muted" style="margin:4px 0" data-i18n="block_help"></p></div>
+      </div>
+      <div class="row">
+        <div><label for="contracted" data-i18n="contracted_label"></label><input id="contracted" type="number" min="0" step="1"></div>
+        <div><label for="currency" data-i18n="currency_label"></label><input id="currency" type="text" maxlength="8" value="USD"></div>
+      </div>
+      <div class="row">
+        <div><label for="days" data-i18n="days_label"></label><input id="days" type="number" min="30" step="1" value="365">
+          <p id="days-msg" class="small muted hidden" style="margin:4px 0" data-i18n="days_min"></p></div>
+        <div><label for="report-for" data-i18n="report_for_label"></label><input id="report-for" type="text" maxlength="80" autocomplete="off"></div>
+      </div>
+    </details>
+  </section>
+
+  <div id="error" class="error hidden" role="alert"></div>
+
+  <section id="results" class="hidden" aria-labelledby="results-h">
+    <h2 id="results-h" tabindex="-1" data-i18n="results_h"></h2>
+    <p id="report-title" class="report-title"></p>
+    <div id="colcheck" class="card colcheck no-print"><h3 id="colcheck-h"></h3><ul id="colcheck-list"></ul></div>
+    <div id="coverage" class="warn hidden"></div>
     <div class="kpis">
-      <div class="card kpi"><b id="k-score">–</b><span class="muted">health score (heuristic)</span></div>
-      <div class="card kpi"><b id="k-removable">–</b><span class="muted">marketing contacts to downgrade</span></div>
-      <div class="card kpi"><b id="k-saving">–</b><span class="muted" id="k-saving-label">estimated monthly saving</span></div>
-      <div class="card kpi"><b id="k-contacts">–</b><span class="muted">contacts audited</span></div>
+      <div class="card kpi"><b id="k-removable"></b><span class="muted small" data-i18n="kpi_removable"></span></div>
+      <div class="card kpi"><b id="k-saving"></b><span class="muted small" id="k-saving-label"></span></div>
+      <div class="card kpi"><b id="k-score"></b><span class="muted small" data-i18n="kpi_score"></span>
+        <details class="small no-print"><summary>?</summary><span data-i18n="score_help"></span></details></div>
+      <div class="card kpi"><b id="k-contacts"></b><span class="muted small" data-i18n="kpi_contacts"></span></div>
     </div>
-    <p id="saving-note" class="muted"></p>
-    <div id="not-evaluated" class="warn hidden"></div>
-    <div class="table-wrap"><table>
-      <thead><tr><th>Priority</th><th>Check</th><th>Affected</th><th>Share</th><th>What to do</th></tr></thead>
-      <tbody id="rows"></tbody></table></div>
-    <p id="issues" class="muted"></p>
+    <div id="notes" class="warn hidden"></div>
+    <p class="small muted" data-i18n="priority_help"></p>
+    <div id="findings"></div>
 
-    <h2>Full lists and fix file</h2>
-    <div class="card">
-      <p id="tier-msg" class="muted"></p>
-      <label for="license">License key</label>
-      <input id="license" type="text" autocomplete="off" spellcheck="false" placeholder="paste your key">
-      <button id="unlock">Unlock</button>
-      <div><button id="dl-json">Download results (JSON)</button><button id="dl-csv" disabled>Download fix list (CSV)</button></div>
+    <div id="saving-box" class="card hidden"><h3 data-i18n="saving_h"></h3><p id="saving-body"></p><ul id="saving-extra" class="small"></ul>
+      <ul class="small muted" data-i18n-list="saving_caveats"></ul></div>
+
+    <div id="compare" class="card"><h3 data-i18n="compare_h"></h3>
+      <p class="small muted" data-i18n="compare_help"></p>
+      <div id="compare-controls"><button id="compare-btn" type="button" class="secondary" data-i18n="compare_choose"></button>
+        <button id="compare-clear" type="button" class="secondary hidden" data-i18n="compare_clear"></button>
+        <input id="compare-file" type="file" multiple accept=".csv,.txt,.tsv,.zip,text/csv,application/zip" class="hidden"></div>
+      <div id="compare-out"></div>
     </div>
+
+    <section id="tier" class="card" aria-labelledby="tier-h">
+      <h3 id="tier-h" data-i18n="tier_h"></h3>
+      <p id="tier-msg"></p>
+      <ul id="tier-items" data-i18n-list="tier_paid_items"></ul>
+      <div class="buy"><span id="price-line" class="small"></span> <span id="buy" class="hidden"></span>
+        <span id="buy-unavailable" class="small muted hidden" data-i18n="buy_unavailable"></span></div>
+      <details id="license-box"><summary data-i18n="have_key"></summary>
+        <label for="license" data-i18n="license_label"></label>
+        <input id="license" type="text" autocomplete="off" spellcheck="false">
+        <button id="unlock" type="button" data-i18n="unlock"></button>
+        <p id="license-msg" class="small" aria-live="polite"></p></details>
+      <div class="actions">
+        <button id="dl-csv" type="button"></button>
+        <button id="dl-actions" type="button" class="secondary hidden" data-i18n="dl_actions"></button>
+        <button id="print" type="button" class="secondary" data-i18n="print"></button>
+        <button id="dl-json" type="button" class="link" data-i18n="dl_json"></button>
+      </div>
+      <p id="license-ref" class="small muted"></p>
+      <p id="free-print" class="small hidden" data-i18n="free_print"></p>
+    </section>
   </section>
-  <p class="muted" style="margin-top:32px;font-size:14px">Not affiliated with or endorsed by HubSpot. Engine <span id="ver"></span>.
-    Results are estimates; review before changing records.</p>
+  <p id="status" class="visually-hidden" role="status"></p>
+  <footer class="muted" id="footer"></footer>
 </main>
 <!--APP-->
 </body>

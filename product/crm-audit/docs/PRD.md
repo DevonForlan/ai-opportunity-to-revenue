@@ -1,6 +1,7 @@
-# PRD — CRM Contact Audit（暫定名稱）v0.1
+# PRD — Contact Audit（暫定名稱）v0.2
 
-- 日期：2026-11-30。狀態：MVP 開發中。依據：`research/phase3_product/05`、`07`。
+- 日期：2026-11-30。狀態：v0.2 可預覽、待發布。依據：`research/phase3_product/05`、`07`，以及 `research/phase4_launch/`。
+- v0.2 的變更摘要見本文最後的「v0.2 增補」；與 v0.1 衝突時，以增補內容為準。
 - 名稱為暫定，上市前需要查商標；名稱不使用 HubSpot 商標，只寫「for HubSpot」。
 
 ## 1. 問題
@@ -74,3 +75,44 @@
 ## 8. 成功指標（上市後才能量測，目前 UNKNOWN）
 - 免費健檢的使用次數、免費轉付費的比例、第一筆付款，以及退款率。
 - 停止條件見 `research/phase3_product/09_GO_TO_MARKET.md`。
+
+## v0.2 增補（Phase 4，2026-11-30）
+
+### 範圍變更
+- **F1 匯入擴充：**
+  - 可讀 zip，以及 UTF-16、Big5、Shift_JIS、GB18030、Windows-1252 編碼。
+  - 自動偵測 `; Tab |` 分隔字元。
+  - 一次可以處理多個檔案。
+  - Excel、PDF 檔給出明確錯誤。
+- **新增平台 adapter：**
+  - HubSpot：新增 zh-TW、ja、de、fr、es 標題，屬於 PARTIALLY VERIFIED。
+  - Mailchimp。
+  - Generic CSV。
+  - 選擇理由見 `04_MULTI_CRM_EXPANSION.md`：Salesforce、Zoho、Pipedrive 按使用者人數計費，「節省」的訴求不成立。
+- **F3 補強：**
+  - A1 加入 quarantined 與 invalid address。
+  - A2 對無法判讀的日期會略過並計數，加入更多互動日期欄位。
+  - A3 新增來源分析，並支援 CJK／日文公司名與中間名縮寫。
+  - A6 排除 272 個 HubSpot 預設屬性。
+- **F4 改為依級距計算：** 使用者輸入「每區塊價格、區塊大小、目前合約級距」。已排定降級的聯絡人不計入。原本的線性數字保留作為對照。
+- **新增 F9：前後比較。** 比較兩份匯出檔，看清理成效或驗證 CRM 搬遷。
+- **新增 F10：動作檔（付費）。** HubSpot 是 Record ID 清單；Mailchimp 是在本機產生的 email 清單。
+  - AC7 例外：這份檔案是使用者自己的資料，只在本機產生、不會傳到任何地方；JSON 報告與修正清單仍然不含 email。
+- **新增 F11：EN／zh-TW 介面、列印報告、無障礙、RWD。**
+- **授權：** 隨機訂單編號、`exp` 必填、撤銷清單、`license_ref` 浮水印、agency 方案。
+- **v0.2 仍然不包含：**
+  - OAuth、API 直連、自動寫回。
+  - 模糊比對。
+  - 完整的 xlsx 解析。
+  - 伺服器、帳號系統、金流串接。
+
+### 新增驗收標準
+
+| ID | 標準 | 驗證 |
+|---|---|---|
+| AC10 | 在 Chrome、Edge、Firefox、WebKit 中實際操作：上傳、拖放、zip、錯誤訊息、授權（無效、過期、有效）、下載、語言切換、列印、重新載入，而且頁面沒有發出任何網路請求 | `npm run test:e2e` |
+| AC11 | 390／768 px 寬度下，頁面不會水平捲動 | e2e |
+| AC12 | 盲測 held-out 驗收的第一次執行結果要記錄下來，不能事後調整 | `tests/heldout/RESULTS.md`（103/111） |
+| AC13 | 上傳上限下的最大檔案，必須能在 2 GiB heap 預算內完成 | `tests/security/resource-limits.test.mjs`、`tools/perf-browser.mjs` |
+| AC14 | CSP 的 script 只允許 sha256；頁面沒有 `<a>`、`<img>` 或任何外部 URL；script 只用 LF 換行 | `tests/build.test.mjs`、`tests/security/csp.test.mjs` |
+| AC15 | 無法判讀的日期，不能被算成不活躍 | independent、heldout、adapters 測試 |

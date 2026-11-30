@@ -1,9 +1,9 @@
 # CURRENT_STATUS
 
 - **Project**: ai-opportunity-to-revenue
-- **Current Phase**: Phase 2 — Decision Closure + Pilot Validation（完成；判定 HOLD；見 research/phase2_validation/；Phase 1A/1B 為 baseline，1B 排名已被審計修正）
+- **Current Phase**: Phase 4 — Product Validation & Launch Readiness（完成；判定 CONDITIONAL GO；見 research/phase4_launch/10）。Phase 2 判定為 HOLD，Phase 3 選定產品並完成 MVP
 - **Current Status**: 文件 01–17 已產出並已 push 至 private repo DevonForlan/ai-opportunity-to-revenue；雲端 ChatOps 架構已建立（待設定 Secret 後實測）
-- **Last Updated**: 2026-11-17（Phase 2）
+- **Last Updated**: 2026-11-30（Phase 4）
 
 ## Completed
 01–17 全部文件、research/data/*.csv、research/_sources/*；Source Log 已合併（16）。
@@ -87,3 +87,26 @@ U2 計時測試取消，只記錄了 1 筆，不採用。改由 5 份公開資�
 4. 選定主機與網域，並決定是否建立公開 repo。
 
 獲客計畫與停止條件見 `09_GO_TO_MARKET.md`；總結見 `10_PHASE3_FINAL_REPORT.md`。
+
+## Phase 4（2026-11-30）：產品驗證與上市準備
+判定：**CONDITIONAL GO**（工程面已可預覽、待發布；正式開賣前需要真人完成真實匯出檔驗證、名稱、收款、hosting、法務審閱）。詳見 `research/phase4_launch/10_LAUNCH_READINESS_REPORT.md`。
+
+**產品 v0.2：**
+- 平台：HubSpot（含繁中、日等標題，PARTIALLY VERIFIED）、Mailchimp、Generic CSV。
+- 檔案：可讀 zip，支援多種編碼與分隔字元。
+- 檢查與報告：依級距計算節省金額、前後比較、EN／繁中介面、列印報告。
+- 授權 v2：訂單編號、撤銷清單、浮水印。
+
+**測試：**
+- Node：400 個（399 通過、1 個 release gate 在預覽版跳過）。
+- E2E：Chrome、Edge、Firefox、WebKit 共 8/8 通過。
+- **盲測 held-out 第一次執行：103/111（獨立驗收數字）。**
+- 容量：50 萬列 7–18 秒；產品上限 100 MB。
+
+**營運：** CI、release 腳本（已用丟棄式金鑰演練）、OPERATIONS、LICENSING_AND_PAYMENTS、SECURITY_CHECKLIST。
+
+**上市素材（草稿）：** site 下 6 頁加 `_headers`，以及 SEO、demo、marketplace listing、launch checklist。
+
+**最大風險：** 沒有任何真實匯出檔；沒有任何直接付費證據。
+
+**下一步（使用者）：** 用 HubSpot 免費帳號建立假聯絡人並匯出，在本機跑過後，只回報欄位標題與錯誤訊息。

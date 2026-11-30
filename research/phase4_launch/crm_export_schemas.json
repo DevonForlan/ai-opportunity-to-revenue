@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "purpose": "Phase 4E multi-CRM expansion: export schemas per platform for crm-audit header-alias adapters",
+    "access_date": "2026-11-30",
+    "label_legend": "VERIFIED = stated on official page read 2026-11-30; PARTIALLY VERIFIED = official page via search snippet / older version / indirect; UNVERIFIED = third-party or inference; UNKNOWN = not found",
+    "caveat": "Header labels may change with UI language, account customisation, and product updates. Always confirm against one real export before shipping. Matching in engine is case/space-insensitive.",
+    "fields_key_semantics": {
+      "status_or_stage": "lifecycle / lead status / subscription status",
+      "optout": "email opt-out / unsubscribed",
+      "bounce": "hard bounce / cleaned / email bounced",
+      "marketing_flag": "the platform concept that determines billable contacts"
+    }
+  },
+  "hubspot": {
+    "export_method": "Contacts index > Export (CSV/XLS/XLSX); existing adapter in product/crm-audit/engine/mapping.js",
+    "encoding": "see existing PRD (out of scope here)",
+    "delimiter": ",",
+    "date_formats": ["see existing adapter"],
+    "fields": {
+      "email": ["Email"], "firstname": ["First Name"], "lastname": ["Last Name"], "company": ["Company Name"],
+      "owner": ["Contact owner"], "status_or_stage": ["Lifecycle Stage", "Lead Status"], "createdate": ["Create Date"],
+      "last_activity": ["Last Activity Date"], "optout": ["Unsubscribed from all email"], "bounce": ["Email hard bounce reason"],
+      "marketing_flag": ["Marketing contact status"], "id": ["Record ID"]
+    },
+    "value_variants": {},
+    "billing_model": "Marketing Hub billed by marketing contacts (VERIFIED in earlier phase-3 research S39)",
+    "evidence": {"fields": "VERIFIED (existing adapter)", "billing_model": "VERIFIED (phase3 02_martech_sources.csv S39)"},
+    "sources": ["product/crm-audit/engine/mapping.js", "research/phase3_product/02_martech_sources.csv"]
+  },
+  "mailchimp": {
+    "export_method": "Audience > Export audience > Export CSV (or segment/tag/group export). Owners/Admins only. Download may be a ZIP containing separate CSVs for subscribed, unsubscribed, non-subscribed and cleaned contacts; SMS contacts in separate folder. Available 30 days.",
+    "encoding": "UNKNOWN (INFERENCE: UTF-8; confirm on real export)",
+    "delimiter": ", (INFERENCE from .csv; not stated)",
+    "date_formats": ["UNKNOWN: official page says only 'Our system is based on UTC time'", "UNVERIFIED: a third-party forum shows OPTIN_TIME as day/month/year + 24h time in one user's file", "UNVERIFIED: API uses ISO 8601"],
+    "fields": {
+      "email": ["Email Address", "EMAIL", "Email"],
+      "firstname": ["First Name", "FNAME"],
+      "lastname": ["Last Name", "LNAME"],
+      "company": ["UNKNOWN (not a confirmed default audience field)", "Company"],
+      "owner": [],
+      "status_or_stage": ["(derived from which CSV in the ZIP: subscribed / unsubscribed / non-subscribed / cleaned; file names UNKNOWN)"],
+      "createdate": ["OPTIN_TIME", "CONFIRM_TIME"],
+      "last_activity": ["LAST_CHANGED (record change, NOT engagement)", "MEMBER_RATING (1-5 engagement proxy)"],
+      "optout": ["(implied by unsubscribed CSV)", "UNSUB_TIME (UNVERIFIED)"],
+      "bounce": ["(implied by cleaned CSV)", "CLEAN_TIME (UNVERIFIED)"],
+      "marketing_flag": ["(none: subscribed + unsubscribed + non-subscribed all billable; cleaned/archived not billable)"],
+      "id": ["LEID", "EUID"]
+    },
+    "other_columns_verified": ["MEMBER_RATING", "OPTIN_TIME", "OPTIN_IP", "CONFIRM_TIME", "CONFIRM_IP", "LATITUDE", "LONGITUDE", "GMTOFF", "DSTOFF", "TIMEZONE", "CC", "REGION", "LAST_CHANGED", "LEID", "EUID", "NOTES", "TAGS"],
+    "value_variants": {
+      "MEMBER_RATING": ["1", "2", "3", "4", "5"],
+      "status": ["subscribed", "unsubscribed", "non-subscribed", "cleaned"]
+    },
+    "billing_model": "Contact-count tiers. Subscribed, unsubscribed and non-subscribed contacts count toward contact count and price; archived, cleaned, deleted do not. Overage charged as extra contact blocks. Archived contacts don't count toward billing tier.",
+    "evidence": {
+      "export_method": "VERIFIED",
+      "column_names_uppercase": "VERIFIED",
+      "Email Address / First Name / Last Name labels": "PARTIALLY VERIFIED (merge tag EMAIL verified; first/last name fields exist by default verified; exact export labels from a 2013 third-party thread only)",
+      "date_format": "UNKNOWN",
+      "billing_model": "VERIFIED",
+      "archive_removes_billing": "VERIFIED"
+    },
+    "sources": [
+      "https://mailchimp.com/help/view-export-contacts/",
+      "https://mailchimp.com/help/about-mailchimp-pricing-plans/",
+      "https://mailchimp.com/help/mailchimp-pricing-tiers/",
+      "https://mailchimp.com/help/archive-unarchive-contacts/",
+      "https://mailchimp.com/help/getting-started-with-merge-tags/",
+      "https://mailchimp.com/help/manage-audience-signup-form-fields/",
+      "https://mailchimp.com/help/remove-inactive-contacts/"
+    ]
+  },
+  "salesforce": {
+    "export_method": "(a) Setup > Data Export (Data Export Service): ZIP of per-object CSVs (Contact.csv, Lead.csv, Account.csv ...), weekly (every 7 days; Enterprise/Performance/Unlimited) or monthly (every 29 days; Professional/Developer); encoding selectable. (b) Report export: 'Formatted Report' (.xlsx) or 'Details Only' (.xlsx/.xls/.csv), columns = report column labels.",
+    "encoding": "Selectable on Data Export Service and Details Only CSV export (examples show ISO-8859-1 default in some locales) - PARTIALLY VERIFIED",
+    "delimiter": ",",
+    "date_formats": ["Data Export (API field values): INFERENCE ISO 8601 e.g. 2026-11-30T08:15:00.000Z for datetime, 2026-11-30 for date - UNVERIFIED", "Report export: user-locale formatted - UNVERIFIED"],
+    "fields": {
+      "email": ["Email"],
+      "firstname": ["FirstName", "First Name"],
+      "lastname": ["LastName", "Last Name"],
+      "company": ["AccountId (Contact; ID only)", "Account Name (report)", "Company (Lead)"],
+      "owner": ["OwnerId (ID only)", "Contact Owner (report)", "Lead Owner (report)"],
+      "status_or_stage": ["Status (Lead)", "Lead Status (report)", "LeadSource", "Lead Source"],
+      "createdate": ["CreatedDate", "Created Date"],
+      "last_activity": ["LastActivityDate", "Last Activity"],
+      "optout": ["HasOptedOutOfEmail", "Email Opt Out"],
+      "bounce": ["IsEmailBounced", "EmailBouncedDate", "EmailBouncedReason", "Email Bounced Date", "Email Bounced Reason"],
+      "marketing_flag": ["(none in Sales Cloud; Account Engagement/Marketing Cloud have own contact counts)"],
+      "id": ["Id", "Contact ID", "Lead ID"]
+    },
+    "value_variants": {"booleans_data_export": ["true", "false"], "booleans_report": ["1", "0"]},
+    "billing_model": "Sales Cloud: per user per month (seat). Marketing Cloud Account Engagement editions include contact allowances (10,000 / 75,000) - contact-count pain exists only there.",
+    "evidence": {
+      "API field names": "PARTIALLY VERIFIED (official developer.salesforce.com object reference via search snippets; page fetch blocked 403)",
+      "report labels": "UNVERIFIED (labels shown are standard UI labels; not confirmed on an official page this session)",
+      "Data Export frequency": "PARTIALLY VERIFIED (Trailhead)",
+      "report export formats": "UNVERIFIED (third-party blogs)",
+      "billing_model": "PARTIALLY VERIFIED (salesforce.com pricing pages via search snippet)"
+    },
+    "sources": [
+      "https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_contact.htm",
+      "https://developer.salesforce.com/docs/atlas.en-us.api_asynch.meta/api_asynch/datafiles_field_names.htm",
+      "https://trailhead.salesforce.com/content/learn/modules/lex_implementation_data_management/lex_implementation_data_export",
+      "https://trailhead.salesforce.com/content/learn/projects/create-reports-and-dashboards-for-sales-and-marketing-managers/manage-reported-data",
+      "https://www.salesforce.com/sales/pricing/",
+      "https://www.salesforce.com/marketing/b2b-automation/pricing/"
+    ]
+  },
+  "zoho_crm": {
+    "export_method": "Setup > Data Administration > Export: module export as CSV (max 200,000 records, charset selectable) or XLSX (max 50,000); ZIP download, link valid 7 days; requires 'Export (Module)' permission. Full Data Backup also produces zipped CSVs.",
+    "encoding": "Selectable for CSV (VERIFIED); XLSX no encoding option",
+    "delimiter": ",",
+    "date_formats": ["UI export: UNKNOWN", "API: ISO 8601 with offset e.g. 2020-07-31T18:27:24+05:30 (VERIFIED for API response, not export)"],
+    "fields": {
+      "email": ["Email"],
+      "firstname": ["First Name", "First_Name"],
+      "lastname": ["Last Name", "Last_Name"],
+      "company": ["Account Name", "Account_Name", "Company (Leads; UNVERIFIED)"],
+      "owner": ["Contact Owner", "Owner", "Lead Owner (UNVERIFIED)"],
+      "status_or_stage": ["Lead Source", "Lead_Source", "Lead Status (Leads; UNVERIFIED)"],
+      "createdate": ["Created Time (UNVERIFIED label)", "Created_Time"],
+      "last_activity": ["Last Activity Time (UNVERIFIED label)", "Last_Activity_Time"],
+      "optout": ["Email Opt Out", "Email_Opt_Out"],
+      "bounce": ["UNKNOWN (no standard bounce field in Contacts standard-field list)"],
+      "marketing_flag": [],
+      "id": ["Record Id (UNVERIFIED label; Record ID column included by default per export doc)", "id"]
+    },
+    "value_variants": {"Email_Opt_Out": ["true", "false"]},
+    "billing_model": "Per user per month (Standard/Professional/Enterprise/Ultimate). Enterprise US$40/user/mo annual (official edition page via snippet).",
+    "evidence": {
+      "export_method": "VERIFIED",
+      "UI labels": "VERIFIED for Contact Owner, First Name, Last Name, Account Name, Email, Email Opt Out, Lead Source (standard fields page); Created Time / Last Activity Time labels UNVERIFIED",
+      "API names": "VERIFIED (contacts-response sample)",
+      "billing_model": "PARTIALLY VERIFIED"
+    },
+    "sources": [
+      "https://help.zoho.com/portal/en/kb/crm/data-administration/export-data/articles/export-crm-data",
+      "https://help.zoho.com/portal/en/kb/crm-v2-1/sales-force-automation/contacts/articles/crm-v2-standard-fields-contacts",
+      "https://www.zoho.com/crm/developer/docs/api/contacts-response.html",
+      "https://www.zoho.com/crm/zohocrm-pricing-enterprise.html"
+    ]
+  },
+  "pipedrive": {
+    "export_method": "(a) Tools and apps > Export data > People > CSV or Excel (global admin only; all person fields + linked organization). (b) People list view > filter > gear (choose columns) > '...' > Export filter results. Files available 28 days.",
+    "encoding": "UNKNOWN",
+    "delimiter": "UNKNOWN (INFERENCE ',')",
+    "date_formats": ["UNKNOWN"],
+    "fields": {
+      "email": ["UNKNOWN (INFERENCE: 'Email' / 'Person - Email')"],
+      "firstname": ["UNKNOWN"],
+      "lastname": ["UNKNOWN"],
+      "company": ["UNKNOWN (INFERENCE: 'Organization')"],
+      "owner": ["UNKNOWN (INFERENCE: 'Owner')"],
+      "status_or_stage": ["UNKNOWN"],
+      "createdate": ["UNKNOWN"],
+      "last_activity": ["UNKNOWN"],
+      "optout": ["UNKNOWN (marketing status exists with Campaigns add-on; label UNKNOWN)"],
+      "bounce": ["UNKNOWN"],
+      "marketing_flag": ["UNKNOWN"],
+      "id": ["UNKNOWN"]
+    },
+    "value_variants": {},
+    "billing_model": "CRM per seat (Lite/Growth/Premium/Ultimate; ~US$14-79/seat/mo annual per third parties). Campaigns add-on priced by subscriber tier (VERIFIED that tier depends on subscriber limit).",
+    "evidence": {"export_method": "VERIFIED", "fields": "UNKNOWN (official article does not list headers)", "billing_model": "PARTIALLY VERIFIED"},
+    "sources": [
+      "https://support.pipedrive.com/en/article/exporting-data-from-pipedrive",
+      "https://support.pipedrive.com/en/article/data-fields-in-pipedrive",
+      "https://support.pipedrive.com/en/article/campaigns-add-on-tiers",
+      "https://www.pipedrive.com/en/pricing"
+    ]
+  },
+  "klaviyo": {
+    "export_method": "Lists & segments > Manage list/segment > Export list/segment to CSV; choose all or selected properties; max 700 columns; Owner/Admin/Analyst; download from Settings > Other > Downloads (30 days).",
+    "encoding": "UNKNOWN",
+    "delimiter": ",",
+    "date_formats": ["UNKNOWN"],
+    "fields": {
+      "email": ["UNKNOWN (INFERENCE: 'Email')"],
+      "firstname": ["UNKNOWN (INFERENCE: 'First Name')"],
+      "lastname": ["UNKNOWN (INFERENCE: 'Last Name')"],
+      "company": ["UNKNOWN (INFERENCE: 'Organization')"],
+      "owner": [],
+      "status_or_stage": ["UNKNOWN (email consent status exportable; label UNKNOWN)"],
+      "createdate": ["Profile Created On (PARTIALLY VERIFIED: named in help article as exportable date field)"],
+      "last_activity": ["Last Active", "Last Open", "Last Click", "First Active"],
+      "optout": ["UNKNOWN"],
+      "bounce": ["UNKNOWN"],
+      "marketing_flag": ["(billing = active profiles: has email and not suppressed)"],
+      "id": ["UNKNOWN"]
+    },
+    "value_variants": {},
+    "billing_model": "Profiles and Email plan billed on active profiles (emailable, not suppressed, any consent). Suppressed/deleted don't count. No automatic downgrade; counts refresh up to 72h.",
+    "evidence": {"export_method": "VERIFIED", "date field names": "PARTIALLY VERIFIED", "billing_model": "VERIFIED"},
+    "sources": [
+      "https://help.klaviyo.com/hc/en-us/articles/115005078687",
+      "https://help.klaviyo.com/hc/en-us/articles/115000976672-How-Klaviyo-Bills-Customers-for-Emails"
+    ]
+  },
+  "activecampaign": {
+    "export_method": "UNKNOWN (not researched in depth this session)",
+    "encoding": "UNKNOWN",
+    "delimiter": "UNKNOWN",
+    "date_formats": ["UNKNOWN"],
+    "fields": {"email": [], "firstname": [], "lastname": [], "company": [], "owner": [], "status_or_stage": ["list status: active/unconfirmed/unsubscribed/bounced (PARTIALLY VERIFIED)"], "createdate": [], "last_activity": [], "optout": [], "bounce": [], "marketing_flag": [], "id": []},
+    "value_variants": {},
+    "billing_model": "Contact-count tiers. Official help: either active contacts or all contacts count depending on plan; accounts created on/before 2025-11-02 count only active contacts. Third parties say accounts from 2025-11-03 billed on all contacts incl. unsubscribed/bounced.",
+    "evidence": {"billing_model": "PARTIALLY VERIFIED (official help via search snippet; fetch 403)"},
+    "sources": [
+      "https://help.activecampaign.com/hc/en-us/articles/115000337324",
+      "https://help.activecampaign.com/hc/en-us/articles/221073788"
+    ]
+  },
+  "brevo": {
+    "export_method": "not researched (billing model disqualifies savings story)",
+    "encoding": "UNKNOWN", "delimiter": "UNKNOWN", "date_formats": ["UNKNOWN"],
+    "fields": {"email": [], "firstname": [], "lastname": [], "company": [], "owner": [], "status_or_stage": [], "createdate": [], "last_activity": [], "optout": [], "bounce": [], "marketing_flag": [], "id": []},
+    "value_variants": {},
+    "billing_model": "Marketing plans priced by emails sent per month, not contacts stored; per-plan contact storage caps (Free up to 100K).",
+    "evidence": {"billing_model": "PARTIALLY VERIFIED (official help/pricing via snippet)"},
+    "sources": ["https://help.brevo.com/hc/en-us/articles/208589409", "https://www.brevo.com/pricing/"]
+  },
+  "generic_csv": {
+    "export_method": "Any spreadsheet/CRM 'Save as CSV'. Users map columns manually or rely on union of all aliases above.",
+    "encoding": "Must handle UTF-8 (with/without BOM); Windows-1252/ISO-8859-1 possible from Salesforce/Excel; Excel 'CSV UTF-8' option exists (INFERENCE)",
+    "delimiter": "',' default; ';' common in European-locale Excel (INFERENCE) - sniff first line",
+    "date_formats": ["YYYY-MM-DD", "YYYY-MM-DDTHH:mm:ss(.sss)Z / +hh:mm", "MM/DD/YYYY", "DD/MM/YYYY (ambiguous - flag)", "epoch ms"],
+    "fields": {
+      "email": ["email", "e-mail", "email address", "emailaddress", "mail"],
+      "firstname": ["first name", "firstname", "first_name", "given name", "fname"],
+      "lastname": ["last name", "lastname", "last_name", "surname", "family name", "lname"],
+      "company": ["company", "company name", "organization", "organisation", "account name", "account"],
+      "owner": ["owner", "contact owner", "lead owner", "record owner", "assigned to"],
+      "status_or_stage": ["status", "lead status", "lifecycle stage", "stage"],
+      "createdate": ["created", "created date", "create date", "created at", "created time", "date added"],
+      "last_activity": ["last activity", "last activity date", "last activity time", "last active", "last contacted"],
+      "optout": ["unsubscribed", "opt out", "email opt out", "opted out", "do not email"],
+      "bounce": ["bounced", "email bounced", "hard bounce", "bounce reason"],
+      "marketing_flag": ["marketing contact", "marketing status", "subscribed"],
+      "id": ["id", "record id", "contact id"]
+    },
+    "value_variants": {"booleans": ["true/false", "yes/no", "1/0", "TRUE/FALSE", "checked/blank"]},
+    "billing_model": "n/a (user supplies price per contact manually)",
+    "evidence": {"all": "INFERENCE (design proposal, not platform-verified)"},
+    "sources": []
+  },
+  "excel_xlsx": {
+    "export_method": "Many platforms offer XLSX (Salesforce report export, Zoho module export <=50k rows, Pipedrive 'Excel'). OOXML = ZIP of XML parts (sheet XML + sharedStrings.xml + styles.xml).",
+    "encoding": "UTF-8 XML inside ZIP (deflate)",
+    "delimiter": "n/a",
+    "date_formats": ["Excel serial number (days since 1899-12-30, 1900 system) identified only via cell style numFmt", "inline strings"],
+    "fields": {"email": [], "firstname": [], "lastname": [], "company": [], "owner": [], "status_or_stage": [], "createdate": [], "last_activity": [], "optout": [], "bounce": [], "marketing_flag": [], "id": []},
+    "value_variants": {},
+    "billing_model": "n/a",
+    "evidence": {"DecompressionStream deflate-raw support": "VERIFIED (MDN: Baseline widely available since May 2023)", "build cost": "INFERENCE ~250-400 LOC, 1-2 dev days + test fixtures"},
+    "sources": ["https://developer.mozilla.org/en-US/docs/Web/API/DecompressionStream/DecompressionStream"]
+  }
+}

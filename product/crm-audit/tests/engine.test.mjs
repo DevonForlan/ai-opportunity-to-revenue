@@ -72,7 +72,8 @@ test("AC5 free tier limits IDs and blocks the fix list; license unlocks; tampere
   const priv = await crypto.subtle.exportKey("jwk", kp.privateKey);
   const sub = await sha256Hex("buyer@example.com");
   const key = await signLicense({ v: 1, sub, plan: "pro", exp: "2027-12-31" }, priv);
-  assert.deepEqual(await verifyLicense(key, pub, new Date("2026-12-01")), { valid: true, plan: "pro", exp: "2027-12-31" });
+  const ok = await verifyLicense(key, pub, new Date("2026-12-01"));
+  assert.deepEqual([ok.valid, ok.plan, ok.exp], [true, "pro", "2027-12-31"]);
   assert.equal((await verifyLicense(key, pub, new Date("2028-01-02"))).reason, "key expired");
   const [p, s] = key.split(".");
   const forged = Buffer.from(JSON.stringify({ v: 1, sub, plan: "pro", exp: "2099-12-31" })).toString("base64url");
@@ -94,10 +95,11 @@ test("AC7 outputs contain no emails, names or phone numbers", () => {
 
 test("AC8 bad files raise friendly errors, never crash", () => {
   assert.throws(() => runAudit("", {}), /empty/);
-  assert.throws(() => runAudit("Email,Name\na@b.co,x\n", {}), /Record ID/);
+  assert.throws(() => runAudit("Email,Name\na@b.co,x\n", { platform: "hubspot" }), /Record ID/);
+  assert.equal(runAudit("Email,Name\na@b.co,x\n", {}).platform, "generic"); // no Record ID -> generic adapter
   const onlyHeader = runAudit("Record ID,Email\n", { asOf: AS_OF });
   assert.equal(onlyHeader.totals.contacts, 0);
-  assert.equal(onlyHeader.health_score, 100);
+  assert.equal(onlyHeader.health_score, null); // no contacts -> no score (QA #11)
   const binaryish = runAudit("Record ID,Email\n\u0000\u0001,ÿ\n1,\"x\n", { asOf: AS_OF });
   assert.ok(binaryish.totals.contacts >= 1);
   const dupIds = runAudit("Record ID,Email\n1,a@b.co\n1,c@d.co\n", { asOf: AS_OF });
@@ -106,8 +108,12 @@ test("AC8 bad files raise friendly errors, never crash", () => {
 
 test("AC9 savings uses only the entered price and states when it applies", () => {
   const r = runAudit(fixture, { asOf: AS_OF, pricePer1000: 12.5 });
-  assert.equal(r.savings.estimated_monthly_saving, Math.round(expected.removable / 1000 * 12.5 * 100) / 100);
-  assert.match(r.savings.note, /next marketing-contact update date/);
+  assert.equal(r.savings.linear_estimate, Math.round(expected.removable / 1000 * 12.5 * 100) / 100);
+  const s = r.savings; // tier-aware: only whole 1,000-contact blocks are saved
+  assert.equal(s.tier_now, Math.ceil(s.billable_contacts / 1000) * 1000);
+  assert.equal(s.tier_after, Math.max(1, Math.ceil((s.billable_contacts - expected.removable) / 1000)) * 1000);
+  assert.equal(s.estimated_monthly_saving, (s.tier_now - s.tier_after) / 1000 * 12.5);
+  assert.match(r.savings.note, /next marketing-contact update/);
   assert.match(r.savings.note, /renewal/);
   assert.equal(runAudit(fixture, { asOf: AS_OF }).savings, null);
 });

@@ -1,0 +1,120 @@
+<!-- STATUS: DRAFT (v0.2 launch copy, 2026-11-30). Not published. -->
+<!-- NEEDS HUMAN REVIEW: replace {PLACEHOLDERS}; confirm [CHECK TEST_RESULTS] capacity numbers; resolve [DECISION NEEDED] items. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — Contact Audit</title>
+<meta name="description" content="Frequently asked questions about Contact Audit: privacy, supported exports, file size, licensing and what the checks mean.">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#55554f;--line:#8a8a82;--soft:#e4e4de;--accent:#2f5d50;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#b0b0a8;--line:#6c6c66;--soft:#33332f;--accent:#8fc5b2;--accent-fg:#10201b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 16px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:16px 0;font-size:15px}
+nav a{color:var(--fg)}nav .brand{font-weight:700;text-decoration:none;margin-right:auto}
+a{color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:24px 0 12px}
+h2{font-size:clamp(20px,3vw,24px);margin:44px 0 8px}
+details{background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+details p,details ul{margin:10px 0 4px}
+.muted{color:var(--muted)}small{font-size:14px}
+footer{border-top:1px solid var(--soft);margin-top:64px;padding-top:20px;padding-bottom:48px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">Contact Audit</a>
+    <a href="guide.html">User guide</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html" aria-current="page">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Frequently asked questions</h1>
+
+  <h2>Privacy and security</h2>
+  <details open><summary>Is my file uploaded anywhere?</summary>
+    <p>No. The audit is a single HTML file that runs in your browser. Its Content-Security-Policy blocks all network requests
+      (<code>connect-src 'none'</code>), the page has no outbound links, and nothing is stored after you close the tab.</p></details>
+  <details><summary>How can I check that myself?</summary>
+    <p>Open the audit, open your browser's developer tools (F12, or Cmd+Option+I on Mac), select the <b>Network</b> tab, then drop your file in.
+      No new requests should appear. You can also disconnect from the internet before you start — the audit still works.</p></details>
+  <details><summary>Do I need to connect my HubSpot or Mailchimp account?</summary>
+    <p>No. There is no login and no app permission. You export a file from your CRM yourself and open it in the audit.</p></details>
+  <details><summary>Can browser extensions see my data?</summary>
+    <p>Extensions you have installed can read pages you open, including this one. That is outside the audit's control. For sensitive data,
+      use a browser window or profile without extensions.</p></details>
+  <details><summary>Does the report contain names or emails?</summary>
+    <p>The on-screen report shows record IDs and counts, not names or emails. Some paid action files for Mailchimp are email lists,
+      because Mailchimp needs emails to find contacts; those files are created on your computer and saved only where you save them.</p></details>
+  <details><summary>Will it change my records?</summary>
+    <p>No. It only reads the file. You decide what to change in your CRM.</p></details>
+
+  <h2>Files and platforms</h2>
+  <details><summary>Which exports does it support?</summary>
+    <ul>
+      <li><b>HubSpot</b> contacts export — the CSV, or the .zip that HubSpot emails for larger exports.</li>
+      <li><b>Mailchimp</b> audience export — the .zip with one CSV per contact status. Mailchimp file names and some columns are not yet confirmed against a real export, so the audit shows the status it assigned to each file for you to check.</li>
+      <li><b>Generic CSV</b> from any CRM, including Salesforce- or Zoho-style column names.</li>
+    </ul>
+    <p>Comma, semicolon and tab separated files work. Text encodings UTF-8, UTF-16, Big5 and Shift_JIS are supported.</p></details>
+  <details><summary>Can I use an Excel file?</summary>
+    <p>Not directly. The audit will ask you to export again as CSV, or to use Save As → “CSV UTF-8” in Excel.</p></details>
+  <details><summary>My HubSpot is in Chinese / Japanese / German / French / Spanish. Will it work?</summary>
+    <p>Choosing <b>English</b> for “Language of column headers” when you export is recommended. Headers in those five languages are also recognised,
+      but this is only partially verified, because it is based on HubSpot's translated documentation rather than real exports.</p></details>
+  <details><summary>How large a file can it handle?</summary>
+    <p>Tested up to 1,000,000 rows in Chrome; recommended up to about 500,000 rows / 100 MB. Very large files depend on your computer's memory. [CHECK TEST_RESULTS]</p></details>
+  <details><summary>Which browsers work?</summary>
+    <p>Automated tests run in Chrome, Edge, Firefox and WebKit (the engine behind Safari). Safari on a Mac has not been tested yet.</p></details>
+  <details><summary>A check says “not checked”. Why?</summary>
+    <p>Your file is missing a column that check needs. The audit says so instead of showing zero. The column check lists what to add — in HubSpot, choosing
+      <b>All properties on records</b> when exporting usually includes everything.</p></details>
+
+  <h2>Results</h2>
+  <details><summary>How is the saving estimated?</summary>
+    <p>From the price per block and the block size you enter — nothing else. The audit shows your tier now, the tier you would need after removing contacts
+      that can't receive email, the room before the next tier, and a per-contact comparison. In HubSpot, non-marketing changes apply on your next
+      marketing-contact update date, and your tier is not lowered automatically — it can only be lowered at renewal. Check your invoice or contract.</p></details>
+  <details><summary>Are the “invalid email” results confirmed undeliverable?</summary>
+    <p>No. It is a format check and a list of role inboxes (such as info@). It does not send email or contact any mail server.</p></details>
+  <details><summary>Why weren't some contacts counted as inactive?</summary>
+    <p>If a date can't be read, that contact is skipped rather than guessed, and the audit tells you how many were skipped.</p></details>
+  <details><summary>How accurate is the duplicate check?</summary>
+    <p>Email matches (including Gmail dot and +tag variants) are strong signals. Name + company matches can be different people — check them by eye before merging.
+      We don't publish an accuracy percentage.</p></details>
+  <details><summary>HubSpot already has a “Clean up contacts” tool. Why use this?</summary>
+    <p>HubSpot's tool lists unsubscribed and bounced marketing contacts by default, and you should use it to make the change. This audit adds the other checks
+      (inactivity, duplicates and their source, invalid addresses, missing fields, unused properties), the tier estimate, a before/after comparison and a
+      report you can hand to someone — without connecting an app to your account.</p></details>
+
+  <h2>Buying and licensing</h2>
+  <details><summary>What do I get if I pay?</summary>
+    <p>Every affected record ID, a fix list (CSV), and per-check action files. See <a href="pricing.html">Pricing</a>.</p></details>
+  <details><summary>How does the license key work?</summary>
+    <p>You paste it into the audit page. It is checked offline using a digital signature. It contains a random order reference, your plan and an expiry date —
+      not your name or email.</p></details>
+  <details><summary>Can an agency use one license for several clients?</summary>
+    <p>The full report license is for one account. The agency pack covers up to 10 client accounts. Both are honour-based: the tool cannot see which account an export came from.</p></details>
+  <details><summary>Do you offer refunds?</summary>
+    <p>{REFUND_POLICY} [DECISION NEEDED]</p></details>
+  <details><summary>Is this made by HubSpot or Mailchimp?</summary>
+    <p>No. It is an independent product and is not affiliated with or endorsed by HubSpot or Mailchimp.</p></details>
+  <details><summary>How do I get help?</summary>
+    <p>Email {SUPPORT_EMAIL}. Please don't send your contact file — describe the problem or send the on-screen message instead.</p></details>
+</main>
+
+<footer>
+  <p>Contact Audit is an independent product by {SELLER_NAME}. Not affiliated with, endorsed by or sponsored by HubSpot, Inc. or Mailchimp / Intuit Inc.</p>
+  <p><a href="index.html">Home</a> · <a href="guide.html">User guide</a> · <a href="pricing.html">Pricing</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+</body>
+</html>

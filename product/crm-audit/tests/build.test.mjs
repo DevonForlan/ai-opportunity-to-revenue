@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import vm from "node:vm";
 import { build } from "../build.mjs";
 
 const fixture = readFileSync(new URL("./fixtures/portal.csv", import.meta.url), "utf8");
@@ -36,47 +35,18 @@ test("build refuses a private key", async () => {
   assert.throws(() => build({ publicKeyPath: priv, out: join(dir, "x.html") }), /PRIVATE key/);
 });
 
-// --- UI smoke test with a minimal DOM stub (no browser available in CI) ---
-function makeDom() {
-  const els = new Map();
-  const mk = (id = null) => {
-    const el = { id, textContent: "", value: "", disabled: false, className: "", children: [], listeners: {},
-      files: [], hidden: true,
-      classList: { toggle(c, on) { if (c === "hidden") el.hidden = on; }, add() {}, remove() {} },
-      addEventListener(t, f) { el.listeners[t] = f; }, replaceChildren() { el.children = []; },
-      append(...c) { el.children.push(...c); }, appendChild(c) { el.children.push(c); }, remove() {}, click() {},
-      focus() {} };
-    return el;
-  };
-  const document = { getElementById: (id) => { if (!els.has(id)) els.set(id, mk(id)); return els.get(id); },
-    createElement: () => mk(), body: mk() };
-  return { document, els };
-}
+// The UI is tested in real browsers (Chrome, Edge, Firefox, WebKit) by tests/e2e/e2e.test.mjs (npm run test:e2e).
 
-test("UI smoke: page script runs, renders results from a dropped file, gates the fix list", async () => {
-  const { dir } = await tmpKeys();
-  const { out } = build({ publicKeyPath: null, out: join(dir, "page.html") });
-  const html = readFileSync(out, "utf8");
-  const script = html.slice(html.lastIndexOf("<script>") + 8, html.lastIndexOf("</script>"));
-  const { document, els } = makeDom();
-  let readerText = null;
-  class FileReader { readAsText() { this.result = readerText; this.onload(); } }
-  const ctx = vm.createContext({ document, FileReader, URL, Blob, TextEncoder, TextDecoder, crypto, atob, btoa,
-    setTimeout, console });
-  vm.runInContext(script, ctx);
-  assert.equal(els.get("ver").textContent, "0.1.0");
-  readerText = fixture;
-  els.get("price").value = "10";
-  els.get("file").listeners.change({ target: { files: [{ size: fixture.length }] } });
-  assert.equal(els.get("error").hidden, true, els.get("error").textContent);
-  assert.equal(els.get("results").hidden, false);
-  assert.match(els.get("k-score").textContent, /^\d+\/100$/);
-  assert.ok(els.get("rows").children.length >= 5);
-  assert.equal(els.get("dl-csv").disabled, true);
-  assert.match(els.get("tier-msg").textContent, /Licensing is not configured/);
-  // A file without a Record ID column shows a friendly error instead of crashing.
-  readerText = "Email\na@b.co\n";
-  els.get("file").listeners.change({ target: { files: [{ size: 10 }] } });
-  assert.equal(els.get("error").hidden, false);
-  assert.match(els.get("error").textContent, /Record ID/);
+test("CSP allows only the inline script by hash, and blocks base/forms/network", async () => {
+  const { dir, pub } = await tmpKeys();
+  const html = readFileSync(build({ publicKeyPath: pub, out: join(dir, "p.html") }).out, "utf8");
+  const csp = html.match(/Content-Security-Policy" content="([^"]+)"/)[1];
+  assert.match(csp, /script-src 'sha256-[A-Za-z0-9+\/=]+'/);
+  assert.ok(!/script-src[^;]*unsafe-inline/.test(csp), "scripts must not use unsafe-inline");
+  for (const d of ["default-src 'none'", "connect-src 'none'", "form-action 'none'", "base-uri 'none'"]) assert.ok(csp.includes(d), d);
+  const body = html.slice(html.lastIndexOf("<script>") + 8, html.lastIndexOf("</script>"));
+  const { createHash } = await import("node:crypto");
+  assert.ok(csp.includes(createHash("sha256").update(body, "utf8").digest("base64")), "hash matches the script");
+  // Regression (Phase 4): a CRLF source file made the browser's hash differ and blocked the app entirely.
+  assert.ok(!/\r/.test(body), "script must be LF-only (browsers normalise CR before hashing)");
 });

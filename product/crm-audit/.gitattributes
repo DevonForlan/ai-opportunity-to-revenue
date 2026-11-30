@@ -1,0 +1,4 @@
+# Keep LF everywhere: the built page's CSP hash and the dist reproducibility check depend on exact bytes.
+* text=auto eol=lf
+*.zip binary
+*.png binary

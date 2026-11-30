@@ -1,0 +1,219 @@
+<!-- STATUS: DRAFT (v0.2 user guide, 2026-11-30). Not published. -->
+<!-- NEEDS HUMAN REVIEW: HubSpot paths marked "Checked against" come from official help articles (research/phase4_launch/06_UX_REVIEW.md §3, 01 §6); everything else says "in HubSpot" on purpose. Re-check in a real HubSpot account before launch. -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User Guide — Contact Audit</title>
+<meta name="description" content="How to export contacts from HubSpot, Mailchimp or another CRM, read the Contact Audit results, and act on them.">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#55554f;--line:#8a8a82;--soft:#e4e4de;--accent:#2f5d50;--accent-fg:#fff;--note:#fff6df;--note-line:#d9b85c}
+@media (prefers-color-scheme:dark){:root{--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#b0b0a8;--line:#6c6c66;--soft:#33332f;--accent:#8fc5b2;--accent-fg:#10201b;--note:#2a2516;--note-line:#8a7535}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI","Noto Sans TC",sans-serif}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 16px}
+nav{display:flex;flex-wrap:wrap;gap:4px 18px;padding:16px 0;font-size:15px}
+nav a{color:var(--fg)}nav .brand{font-weight:700;text-decoration:none;margin-right:auto}
+a{color:var(--accent)}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:24px 0 12px}
+h2{font-size:clamp(22px,3.2vw,28px);margin:56px 0 10px;padding-top:8px;border-top:1px solid var(--soft)}
+h3{font-size:19px;margin:28px 0 6px}
+.muted{color:var(--muted)}small{font-size:14px}
+.toc{background:var(--card);border:1px solid var(--soft);border-radius:10px;padding:12px 18px}
+.toc ol{margin:6px 0;padding-left:20px}
+.note{background:var(--note);border:1px solid var(--note-line);border-radius:8px;padding:10px 14px;font-size:15px;margin:12px 0}
+.src{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:15px}
+th,td{border-bottom:1px solid var(--soft);padding:8px;text-align:left;vertical-align:top}
+li{margin:4px 0}
+footer{border-top:1px solid var(--soft);margin-top:64px;padding-top:20px;padding-bottom:48px;font-size:14px;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">Contact Audit</a>
+    <a href="guide.html" aria-current="page">User guide</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</header>
+
+<main>
+  <h1>User guide</h1>
+  <p>Three parts: get an export file, read the results, and fix things in your CRM. HubSpot menu paths marked
+    <b>“Checked against HubSpot help”</b> come from HubSpot's official help articles as read on 30 November 2026; HubSpot may change its
+    interface. Where we haven't confirmed the exact path, this guide says “in HubSpot” instead of naming buttons.</p>
+  <div class="toc"><b>Contents</b>
+    <ol>
+      <li><a href="#export">Export your contacts</a> — <a href="#export-hubspot">HubSpot</a>, <a href="#export-mailchimp">Mailchimp</a>, <a href="#export-other">other CRMs</a></li>
+      <li><a href="#run">Run the audit</a></li>
+      <li><a href="#read">Read the results</a></li>
+      <li><a href="#fix-hubspot">Fix things in HubSpot</a></li>
+      <li><a href="#fix-mailchimp">Fix things in Mailchimp</a></li>
+      <li><a href="#files">Paid files: fix list and action files</a></li>
+      <li><a href="#compare">Compare before and after</a></li>
+    </ol>
+  </div>
+
+  <h2 id="export">1. Export your contacts</h2>
+
+  <h3 id="export-hubspot">HubSpot</h3>
+  <ol>
+    <li>In HubSpot, go to <b>CRM &gt; Contacts</b> and open the <b>All contacts</b> view.</li>
+    <li>Open <b>View settings</b> (the settings icon at the top right of the view), then choose <b>Export</b>.</li>
+    <li>Set <b>File format</b> to <b>CSV</b>.</li>
+    <li>Set <b>Language of column headers</b> to <b>English</b> (recommended). It defaults to your account language. Chinese, Japanese, German, French and Spanish headers are also recognised but less tested.</li>
+    <li>Click <b>Customize</b> and choose <b>All properties on records</b> — or make sure your view includes the columns in the table below.</li>
+    <li>Click <b>Export</b>. HubSpot emails you a download link. CSV files larger than 2 MB arrive as a <b>.zip</b> — you can drop the .zip into the audit directly.</li>
+    <li>Don't open and re-save the file in Excel first. It can change IDs, dates or Chinese characters.</li>
+  </ol>
+  <p>You need the <b>Export</b> permission in HubSpot. If you don't see Export, ask your HubSpot admin.</p>
+  <p class="src">Checked against HubSpot help: knowledge.hubspot.com/import-and-export/export-records (export options, header language default, zip over 2 MB, email delivery). “All contacts” is our wording of HubSpot's “All [records]” view.</p>
+
+  <p><b>Columns the audit uses</b> (English header names):</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th scope="col">Column</th><th scope="col">Used for</th><th scope="col">Check</th></tr></thead>
+    <tbody>
+      <tr><td>Record ID</td><td>Identifies each record (required for HubSpot)</td><td>All</td></tr>
+      <tr><td>Marketing contact status</td><td>Is the contact billed as a marketing contact?</td><td>A1, A2, A4</td></tr>
+      <tr><td>Unsubscribed from all email; Email hard bounce reason</td><td>Can't receive email</td><td>A1</td></tr>
+      <tr><td>Last marketing email open date, Last marketing email click date, Last activity date</td><td>Last engagement</td><td>A2</td></tr>
+      <tr><td>Create date</td><td>When never-engaged contacts were created</td><td>A2</td></tr>
+      <tr><td>Email</td><td>Duplicates and invalid addresses</td><td>A3, A4</td></tr>
+      <tr><td>First name, Last name, Company name</td><td>Duplicates by name + company</td><td>A3</td></tr>
+      <tr><td>Record source</td><td>Where duplicate copies came from</td><td>A3</td></tr>
+      <tr><td>Lifecycle stage, Contact owner</td><td>Key field fill rates</td><td>A5</td></tr>
+      <tr><td>Any custom properties</td><td>Rarely used custom properties</td><td>A6</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3 id="export-mailchimp">Mailchimp</h3>
+  <ol>
+    <li>In Mailchimp, export your audience as CSV. Only account Owners and Admins can export.</li>
+    <li>Mailchimp gives you a <b>.zip</b> with one CSV per contact status (subscribed, unsubscribed, non-subscribed, cleaned). Drop the whole .zip into the audit.</li>
+    <li>If you only have separate CSV files, select all of them together.</li>
+    <li>After loading, check the status the audit assigned to each file. Mailchimp's exact file names and some column names have not yet been confirmed against a real export.</li>
+  </ol>
+  <p class="src">Source: mailchimp.com/help/view-export-contacts/ (export as a zip with one file per status; Owner/Admin only). The exact menu path is not reproduced here — follow Mailchimp's help article.</p>
+
+  <h3 id="export-other">Other CRMs (Generic CSV)</h3>
+  <ol>
+    <li>Export contacts from your CRM as CSV with a header row.</li>
+    <li>Useful columns: ID, Email, First name, Last name, Company, Owner, Status or stage, Created date, Last activity date, Unsubscribed / opt-out, Bounced. Salesforce- and Zoho-style column names are recognised.</li>
+    <li>If the file isn't detected automatically, choose <b>Generic CSV</b> as the platform in Step 3 (Settings). If there is no ID column, row numbers are used as IDs.</li>
+    <li>Excel files: save as “CSV UTF-8” first.</li>
+  </ol>
+
+  <h2 id="run">2. Run the audit</h2>
+  <ol>
+    <li>Open the audit page (<a href="crm-audit.html">crm-audit.html</a>). It also works offline once saved to your computer.</li>
+    <li>Drop your file on the page, or choose it.</li>
+    <li>Optional settings:
+      <ul>
+        <li><b>Price per block</b> and <b>contacts per block</b> — from your invoice or contract — to estimate the tier you'd need after cleanup.</li>
+        <li><b>Contacts in your current tier</b> — if you pay for more than you use.</li>
+        <li><b>Inactive after N days</b> — minimum 30.</li>
+        <li><b>Report for</b> — a client or account name for the printed report. It stays in your browser.</li>
+        <li><b>Encoding</b> — only if names look garbled (for example a Big5 or Shift_JIS file).</li>
+      </ul></li>
+  </ol>
+  <p class="note">Tested up to 1,000,000 rows in Chrome; recommended up to about 500,000 rows / 100 MB. [CHECK TEST_RESULTS]</p>
+
+  <h2 id="read">3. Read the results</h2>
+  <ul>
+    <li><b>Column check</b> — which columns were found, and which checks a missing column would enable.</li>
+    <li><b>Coverage banner</b> — if any check couldn't run, it says so first. Those checks show <b>not checked</b>, never zero, and are left out of the totals.</li>
+    <li><b>Summary cards</b> — contacts you can likely stop paying for, estimated saving per month at your price, a health score, and contacts checked.</li>
+    <li><b>Health score</b> — a rough 0–100 indicator calculated by this tool. It is not a HubSpot metric and not a comparison with other companies.</li>
+    <li><b>Priority</b> — High: costs money or breaks sending now. Medium: worth reviewing. Low: housekeeping.</li>
+    <li><b>Finding cards</b> — a plain-language title, why it matters, how to fix it, and example IDs (all IDs with a license). Duplicates are shown as groups, with the record sources the extra copies came from.</li>
+    <li><b>Notes on your file</b> — skipped rows, unreadable dates (skipped, not guessed), separators and encoding.</li>
+    <li><b>How the saving estimate works</b> — billed contacts now and after removing contacts that can't receive email, tier now → tier needed, room before the next tier, and what a per-contact price would give for comparison. Contacts already set to become non-marketing at the next update are not counted again.</li>
+  </ul>
+  <p class="note">The saving is an estimate from the numbers you entered. In HubSpot your tier is not lowered automatically; it can be lowered at renewal. Check your invoice or contract before relying on it.</p>
+  <p class="src">Checked against HubSpot help: knowledge.hubspot.com/account/understand-marketing-contacts-billing (no downgrade mid-term; update date timing). Block sizes (Starter 1,000 / Professional 5,000 / Enterprise 10,000) come from an official but undated HubSpot table at hubspot.com/marketing-contacts — use your contract.</p>
+
+  <h2 id="fix-hubspot">4. Fix things in HubSpot</h2>
+
+  <h3>A1 — Contacts you pay for that can't receive email</h3>
+  <ol>
+    <li>Easiest: in HubSpot, click your account name &gt; <b>Account &amp; Billing</b> &gt; <b>Marketing Contacts</b>, then <b>Clean up contacts</b>. Unsubscribed and bounced contacts are listed there by default. Review, click <b>Continue</b>, then <b>Schedule changes</b>.</li>
+    <li>Or in <b>CRM &gt; Contacts</b>, select the contacts, click <b>More</b> &gt; <b>Set as non-marketing contacts</b>, and confirm.</li>
+    <li>On Professional or Enterprise you can also use a workflow with the <b>Set marketing contact status</b> action.</li>
+    <li>The change takes effect on your next marketing-contact update date. Until then the contact shows <b>Marketing contact until next update = Yes</b>. Your tier is not lowered automatically; it can change at renewal.</li>
+  </ol>
+  <p class="src">Checked against HubSpot help: knowledge.hubspot.com/records/set-contacts-as-non-marketing; knowledge.hubspot.com/records/marketing-contacts.</p>
+
+  <h3>A2 — No engagement in N days</h3>
+  <ol>
+    <li>Decide with your team whether to send a re-engagement email first. These contacts may still be valuable.</li>
+    <li>For contacts you decide to drop, set them as non-marketing using the A1 steps.</li>
+    <li>A2 contacts are not included in the saving estimate.</li>
+  </ol>
+
+  <h3>A3 — Duplicates</h3>
+  <ol>
+    <li>Open the records in each group and merge them in HubSpot, keeping the record with the most history.</li>
+    <li>Check name + company matches by eye — they can be different people.</li>
+    <li>If most extra copies come from one record source (an import, a form, an integration), fix that source too, or the duplicates will come back.</li>
+  </ol>
+  <p class="src">The exact HubSpot merge path is not confirmed in this guide yet.</p>
+
+  <h3>A4 — Invalid or shared-inbox addresses</h3>
+  <ol>
+    <li>Correct typos where you know the right address.</li>
+    <li>For role inboxes (info@, sales@), decide whether they should stay marketing contacts.</li>
+  </ol>
+  <p class="src">This is a format check by this tool, not a delivery test.</p>
+
+  <h3>A5 — Missing lifecycle stage or owner</h3>
+  <ol>
+    <li>Fill the fields in bulk in HubSpot, for example by editing the records or re-importing with Record ID.</li>
+    <li>Consider making these fields required where contacts are created.</li>
+  </ol>
+
+  <h3>A6 — Custom properties almost never filled</h3>
+  <ol>
+    <li>Before hiding or archiving a property in HubSpot, check with your team that it isn't used in forms, workflows or integrations.</li>
+  </ol>
+
+  <h3>Finding a contact by Record ID</h3>
+  <p>The IDs in the report are HubSpot Record IDs. Search or filter by Record ID in HubSpot to find a contact. <span class="muted">(The exact way to filter many IDs at once is not confirmed in this guide yet.)</span></p>
+
+  <h2 id="fix-mailchimp">5. Fix things in Mailchimp</h2>
+  <ul>
+    <li>Mailchimp counts subscribed, unsubscribed and non-subscribed contacts toward your plan. Archived, cleaned and deleted contacts don't count.</li>
+    <li><b>Archive</b> unsubscribed contacts you no longer need. Archived contacts don't count toward your billing tier, and you can unarchive them later.</li>
+    <li>For inactive subscribed contacts, Mailchimp suggests trying re-engagement before archiving.</li>
+  </ul>
+  <p class="src">Sources: mailchimp.com/help/about-mailchimp-pricing-plans/; mailchimp.com/help/archive-unarchive-contacts/; mailchimp.com/help/remove-inactive-contacts/ (the last one read only as a search summary).</p>
+
+  <h2 id="files">6. Paid files: fix list and action files</h2>
+  <ul>
+    <li><b>Fix list (CSV)</b> — one row per record and issue (record ID + issue code). Work through it in your CRM.</li>
+    <li><b>Action files</b> — one file per check. For HubSpot: a list of Record IDs. For Mailchimp: a list of email addresses, generated on your computer.</li>
+    <li>Licensed reports and files show your order reference. Cells that could be read as spreadsheet formulas are escaped.</li>
+  </ul>
+
+  <h2 id="compare">7. Compare before and after</h2>
+  <p>Load an earlier export of the same account under <b>Before / after comparison</b>. You'll see, per check, the count before and after, how many
+    were resolved and how many are new — plus contacts, billed contacts and score before → after. Use it after a cleanup, or to check that a CRM
+    migration carried the data over.</p>
+
+  <p class="muted"><small>Questions? See the <a href="faq.html">FAQ</a> or email {SUPPORT_EMAIL} (please don't attach your contact file).</small></p>
+</main>
+
+<footer>
+  <p>Contact Audit is an independent product by {SELLER_NAME}. Not affiliated with, endorsed by or sponsored by HubSpot, Inc. or Mailchimp / Intuit Inc.
+    Menu names belong to those products and may change.</p>
+  <p><a href="index.html">Home</a> · <a href="pricing.html">Pricing</a> · <a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>
+</footer>
+</body>
+</html>
