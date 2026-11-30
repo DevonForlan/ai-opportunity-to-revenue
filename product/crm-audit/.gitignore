@@ -1,0 +1,4 @@
+# Never commit signing keys. Only config/public.jwk.json may be committed (it is public by design).
+*private*.json
+*.pem
+node_modules/

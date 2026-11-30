@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'">
+<title>Contact Audit for HubSpot</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--fg:#1d1d1b;--muted:#5f5f5a;--line:#e2e2dc;--accent:#2f5d50;--accent-fg:#fff;
+--high:#b3261e;--med:#9a5b00;--low:#3d6b3d;--warn-bg:#fff6e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1c1c1a;--fg:#ecece8;--muted:#a3a39c;
+--line:#33332f;--accent:#8fc5b2;--accent-fg:#10201b;--high:#ff8a80;--med:#ffb74d;--low:#a5d6a7;--warn-bg:#2b2410}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:24px 16px 64px}h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 8px}
+.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+#drop{border:2px dashed var(--line);border-radius:10px;padding:32px 16px;text-align:center;cursor:pointer}
+#drop.over{border-color:var(--accent)}label{display:block;font-size:14px;color:var(--muted);margin-top:12px}
+input[type=number],input[type=text]{width:100%;max-width:320px;padding:8px;border:1px solid var(--line);border-radius:6px;
+background:var(--card);color:var(--fg);font:inherit}button{background:var(--accent);color:var(--accent-fg);border:0;border-radius:6px;
+padding:9px 14px;font:inherit;cursor:pointer;margin:8px 8px 0 0}button[disabled]{opacity:.45;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.kpi b{display:block;font-size:28px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+.sev-high{color:var(--high);font-weight:600}.sev-medium{color:var(--med);font-weight:600}.sev-low{color:var(--low)}
+.warn{background:var(--warn-bg);border-radius:8px;padding:12px;margin-top:12px}.ids{font-family:ui-monospace,monospace;font-size:13px;
+word-break:break-all;color:var(--muted)}.hidden{display:none}.table-wrap{overflow-x:auto}code{font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Contact Audit for HubSpot</h1>
+  <p class="muted">Find marketing contacts you are paying for but can never email, duplicates and data gaps —
+    in your browser. <b>Your file never leaves this computer</b>: this page makes no network requests.</p>
+
+  <section class="card">
+    <div id="drop" tabindex="0" role="button" aria-label="Choose a HubSpot contacts CSV export">
+      <b>Drop your HubSpot contacts export (.csv) here</b><br><span class="muted">or click to choose a file</span>
+    </div>
+    <input id="file" type="file" accept=".csv,text/csv" class="hidden">
+    <label for="price">Your price per 1,000 marketing contacts per month (optional, from your HubSpot invoice)</label>
+    <input id="price" type="number" min="0" step="0.01" placeholder="e.g. 10">
+    <label for="days">Count a marketing contact as inactive after this many days without engagement</label>
+    <input id="days" type="number" min="30" step="1" value="365">
+    <details style="margin-top:12px"><summary>Which columns should I export?</summary>
+      <p class="muted">In HubSpot, export contacts with these properties (others are optional): Record ID, Email,
+        First name, Last name, Company name, Lifecycle stage, Contact owner, Marketing contact status,
+        Unsubscribed from all email, Email hard bounce reason, Last marketing email open date,
+        Last marketing email click date, Last activity date, Create date. Checks whose columns are missing are
+        shown as “not evaluated”, never as clean.</p></details>
+  </section>
+
+  <p id="error" class="warn hidden" role="alert"></p>
+
+  <section id="results" class="hidden" aria-live="polite">
+    <h2>Results</h2>
+    <div class="kpis">
+      <div class="card kpi"><b id="k-score">–</b><span class="muted">health score (heuristic)</span></div>
+      <div class="card kpi"><b id="k-removable">–</b><span class="muted">marketing contacts to downgrade</span></div>
+      <div class="card kpi"><b id="k-saving">–</b><span class="muted" id="k-saving-label">estimated monthly saving</span></div>
+      <div class="card kpi"><b id="k-contacts">–</b><span class="muted">contacts audited</span></div>
+    </div>
+    <p id="saving-note" class="muted"></p>
+    <div id="not-evaluated" class="warn hidden"></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Priority</th><th>Check</th><th>Affected</th><th>Share</th><th>What to do</th></tr></thead>
+      <tbody id="rows"></tbody></table></div>
+    <p id="issues" class="muted"></p>
+
+    <h2>Full lists and fix file</h2>
+    <div class="card">
+      <p id="tier-msg" class="muted"></p>
+      <label for="license">License key</label>
+      <input id="license" type="text" autocomplete="off" spellcheck="false" placeholder="paste your key">
+      <button id="unlock">Unlock</button>
+      <div><button id="dl-json">Download results (JSON)</button><button id="dl-csv" disabled>Download fix list (CSV)</button></div>
+    </div>
+  </section>
+  <p class="muted" style="margin-top:32px;font-size:14px">Not affiliated with or endorsed by HubSpot. Engine <span id="ver"></span>.
+    Results are estimates; review before changing records.</p>
+</main>
+<!--APP-->
+</body>
+</html>

@@ -147,7 +147,8 @@ def run_suite(suite: dict, target=None, repeat: int = 1, store_outputs: str = "r
                 checked = [{"type": "target_error", "severity": "critical", "passed": False,
                             "detail": error, "path": None, "label": ""}]
             else:
-                checked = [run_check(output, chk, case) for chk in checks]
+                ctx = {"latency_ms": ms if target is not None else None}
+                checked = [run_check(output, chk, case, ctx) for chk in checks]
             runs.append({"output": output, "checks": checked, "error": error, "ms": ms})
         first = runs[0]
         verdicts = [tuple(c["passed"] for c in r["checks"]) for r in runs]

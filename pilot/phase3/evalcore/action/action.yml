@@ -1,0 +1,61 @@
+name: "evalcore regression gate"
+description: "Re-run an AI workflow test suite and fail the job when checks regress against a baseline."
+inputs:
+  suite:
+    description: "Path to the suite (.json / .jsonl / .csv)."
+    required: true
+  target:
+    description: "Target spec: python:module:function | cmd:<command> | http:<url>. Empty = offline grading."
+    required: false
+    default: ""
+  baseline:
+    description: "Path to a committed baseline results JSON. Empty = no comparison (fail on critical failures only)."
+    required: false
+    default: ""
+  fail-on:
+    description: "critical | any | none"
+    required: false
+    default: "critical"
+  repeat:
+    description: "Repeat each case N times to detect flaky behaviour."
+    required: false
+    default: "1"
+  evalcore-path:
+    description: "Directory that contains the evalcore package (until it is published to PyPI)."
+    required: false
+    default: "pilot/phase3/evalcore"
+outputs:
+  gate:
+    description: "PASS or FAIL"
+    value: ${{ steps.gate.outputs.gate }}
+runs:
+  using: "composite"
+  steps:
+    - id: gate
+      shell: bash
+      env:
+        EC_SUITE: ${{ inputs.suite }}
+        EC_TARGET: ${{ inputs.target }}
+        EC_BASELINE: ${{ inputs.baseline }}
+        EC_FAIL_ON: ${{ inputs.fail-on }}
+        EC_REPEAT: ${{ inputs.repeat }}
+        EC_PATH: ${{ inputs.evalcore-path }}
+      run: |
+        set +e
+        export PYTHONPATH="$EC_PATH:$PYTHONPATH"
+        TARGET_ARGS=()
+        if [ -n "$EC_TARGET" ]; then TARGET_ARGS=(--target "$EC_TARGET"); fi
+        python -m evalcore run "$EC_SUITE" "${TARGET_ARGS[@]}" --repeat "$EC_REPEAT" \
+          --out evalcore-current.json --junit evalcore-junit.xml --report evalcore-report.md
+        run_rc=$?
+        if [ "$run_rc" -eq 2 ]; then echo "gate=FAIL" >> "$GITHUB_OUTPUT"; exit 2; fi
+        if [ -n "$EC_BASELINE" ]; then
+          python -m evalcore compare "$EC_BASELINE" evalcore-current.json --fail-on "$EC_FAIL_ON" \
+            --report evalcore-report.md --junit evalcore-junit.xml
+          rc=$?
+        else
+          rc=$run_rc
+        fi
+        cat evalcore-report.md >> "$GITHUB_STEP_SUMMARY"
+        if [ "$rc" -eq 0 ]; then echo "gate=PASS" >> "$GITHUB_OUTPUT"; else echo "gate=FAIL" >> "$GITHUB_OUTPUT"; fi
+        exit $rc

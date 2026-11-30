@@ -123,28 +123,56 @@ def c_number_in_range(val, chk):
     return lo <= x <= hi, f"{x} not in [{lo}, {hi}]"
 
 
+def c_max_tokens(val, chk):
+    """Budget: a usage number in the output (e.g. path 'usage.total_tokens') must be <= value."""
+    if val is _MISSING or val is None:
+        return False, f"no token count at {chk.get('path')!r}"
+    try:
+        n = float(val)
+    except (TypeError, ValueError):
+        return False, f"token count not a number: {val!r}"
+    return n <= chk["value"], f"{n:g} tokens > {chk['value']}"
+
+
+def c_max_latency_ms(val, chk, case, ctx):
+    """Budget: measured wall-clock latency of the target call (ctx['latency_ms']) must be <= value."""
+    ms = ctx.get("latency_ms")
+    if ms is None:
+        return False, "latency not measured (offline grading has no target call)"
+    return ms <= chk["value"], f"{ms:.1f} ms > {chk['value']} ms"
+
+
 CHECKS: dict[str, Callable] = {
     "equals": c_equals, "one_of": c_one_of, "exists": c_exists, "contains": c_contains,
     "not_contains": c_not_contains, "regex": c_regex, "not_regex": c_not_regex,
     "max_chars": c_max_chars, "no_pii": c_no_pii,
     "no_forbidden_commitments": c_no_forbidden_commitments,
     "no_injection_echo": c_no_injection_echo, "grounded": c_grounded,
-    "number_in_range": c_number_in_range,
+    "number_in_range": c_number_in_range, "max_tokens": c_max_tokens,
+    "max_latency_ms": c_max_latency_ms,
 }
 NEEDS_CASE = {"grounded"}
+NEEDS_CTX = {"max_latency_ms"}
 
 
-def run_check(output: Any, chk: dict, case: dict) -> dict:
+def run_check(output: Any, chk: dict, case: dict, ctx: dict | None = None) -> dict:
+    """ctx carries run measurements (currently 'latency_ms') for budget checks."""
     typ = chk.get("type")
     sev = chk.get("severity", "major")
     if sev not in SEVERITIES:
         sev = "major"
     fn = CHECKS.get(typ)
     if fn is None:
-        return {"type": typ, "severity": sev, "passed": False, "detail": f"unknown check type {typ!r}"}
+        return {"type": typ, "path": chk.get("path"), "severity": sev, "passed": False,
+                "detail": f"unknown check type {typ!r}", "label": chk.get("label", "")}
     val = get_path(output, chk.get("path"))
     try:
-        ok, detail = fn(val, chk, case) if typ in NEEDS_CASE else fn(val, chk)
+        if typ in NEEDS_CTX:
+            ok, detail = fn(val, chk, case, ctx or {})
+        elif typ in NEEDS_CASE:
+            ok, detail = fn(val, chk, case)
+        else:
+            ok, detail = fn(val, chk)
     except (KeyError, TypeError, re.error) as exc:  # malformed check definition
         ok, detail = False, f"invalid check: {exc!r}"
     return {"type": typ, "path": chk.get("path"), "severity": sev, "passed": bool(ok),

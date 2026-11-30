@@ -1,0 +1,14 @@
+{
+  "name": "crm-contact-audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local, in-browser contact health audit for HubSpot exports (prototype MVP).",
+  "scripts": {
+    "test": "node --test tests/engine.test.mjs tests/build.test.mjs",
+    "build": "node build.mjs",
+    "selftest:browser": "node tools/browser-selftest.mjs",
+    "fixtures": "python tools/make_fixture.py"
+  },
+  "engines": { "node": ">=20" }
+}

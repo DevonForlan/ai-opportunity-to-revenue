@@ -117,3 +117,40 @@ def make_portal(n: int = 5000, seed: int = 7):
         lists.append(lst)
     portal = {"contacts": contacts, "properties": props, "workflows": workflows, "lists": lists}
     return portal, {k_: sorted(v) for k_, v in truth.items()}
+
+
+# HubSpot display labels (VERIFIED against knowledge.hubspot.com default contact properties, 2026-11-30).
+# Value formats in real exports (e.g. "Marketing contact") are NOT verified -> exported in mixed forms.
+CSV_COLUMNS = [("Record ID", None), ("First Name", "firstname"), ("Last Name", "lastname"), ("Email", "email"),
+               ("Phone Number", "phone"), ("Company Name", "company"), ("Lifecycle Stage", "lifecyclestage"),
+               ("Contact owner", "hubspot_owner_id"), ("Marketing contact status", "hs_marketable_status"),
+               ("Unsubscribed from all email", "hs_email_optout"),
+               ("Email hard bounce reason", "hs_email_hard_bounce_reason_enum"),
+               ("Last marketing email open date", "hs_email_last_open_date"),
+               ("Last marketing email click date", "hs_email_last_click_date"),
+               ("Last activity date", "notes_last_updated"), ("Create date", "createdate")]
+
+
+def _export_value(field: str | None, v: str, i: int) -> str:
+    if field == "hs_marketable_status":
+        return ("Marketing contact" if v == "true" else "Non-marketing contact") if i % 2 else v
+    if v and field and field.endswith(("date", "_updated")) and v[:4].isdigit() and "T" in v and i % 3 == 0:
+        return v[:16].replace("T", " ")  # "2026-10-01 12:00" style for a third of rows
+    return v
+
+
+def to_hubspot_csv(portal: dict) -> str:
+    """Export the contacts the Python loader would keep, as a HubSpot-style CSV (labels as headers)."""
+    import csv
+    import io
+    custom = [p["name"] for p in portal["properties"] if p.get("hubspotDefined") is False]
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\r\n")
+    w.writerow([c for c, _ in CSV_COLUMNS] + custom)
+    for i, rec in enumerate(portal["contacts"]):
+        if not isinstance(rec, dict) or rec.get("id") in (None, "") or rec.get("archived") is True:
+            continue
+        props = rec["properties"] if isinstance(rec.get("properties"), dict) else {}
+        row = [str(rec["id"])] + [_export_value(f, str(props.get(f) or ""), i) for _, f in CSV_COLUMNS[1:]]
+        w.writerow(row + [str(props.get(c) or "") for c in custom])
+    return "﻿" + buf.getvalue()  # HubSpot-like UTF-8 BOM
