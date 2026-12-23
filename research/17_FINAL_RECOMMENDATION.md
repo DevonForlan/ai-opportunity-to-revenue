@@ -1,34 +1,34 @@
 # 17 Final Recommendation
 
-## 判定：**CONDITIONAL GO**（範圍受限的半自動系統；不是「全自動 AI 副業」）
+## Decision: **CONDITIONAL GO** (Limited Semi-Automated System, Not a Fully Automated AI Side Business)
 
 ## Why / Main Evidence
-1. **GitHub bounty 路線 NO-GO**：28 個詳查、0 個同時未指派/未結算/有人回應/付款可證；最高 Fit 48/100；Algora 平台實質萎縮（bounties 頁 404、首頁轉 recruiting；是否正式關閉 UNKNOWN）；Opire claim 不保證付款；搜尋結果 ~72–87% 疑似 farm。（04, 03）
-2. **接案平台低價紅海 + 可得資料有限**：Freelancer 樣本多為 $4–50/hr；Upwork 公開頁 403，需求/價格 UNKNOWN。（05）
-3. **唯一有公開付費證據的方向 = 標準化 DB/Data 審計服務**：Percona 審計起價 $11,400、AVP $490（VERIFIED，個人顧問可成交價 UNKNOWN）。與用戶最強技能（MongoDB/Kafka/Data）重合。（05, 07）
-4. **現成 OSS 只涵蓋「蒐集+去重」**，不涵蓋證據驗證/核准/收入追蹤；TIP 的價格是作者推測；Shipwright 太重。→ Hybrid。（02）
+1. **GitHub bounty route NO-GO:** 28 inspected, zero simultaneously unassigned/unsettled/responsive/with verifiable payment; top Fit 48/100. Algora has materially declined (bounties page 404, homepage shifted toward recruiting; formal closure UNKNOWN). Opire claim does not guarantee payment; approximately 72–87% of search results are suspected farms. (04, 03)
+2. **Crowded low-price freelance platforms and limited available data:** Most Freelancer samples were $4–50/hr; public Upwork page returned 403, making demand/pricing UNKNOWN. (05)
+3. **Only route with publicly documented paid offerings = standardized DB/Data audit service:** Percona audit starts at $11,400, AVP $490 (VERIFIED; achievable individual consulting price UNKNOWN). Overlaps the user's strongest skills (MongoDB/Kafka/Data). (05, 07)
+4. **Existing OSS covers only collection and deduplication**, not evidence verification/approval/revenue tracking. TIP prices are author estimates; Shipwright is too heavy. → Hybrid. (02)
 
 ## Expected First Revenue Route
-Productized「MongoDB / Data Pipeline Health Check」，人主導、AI 加速診斷腳本與報告產出；通路：直接外聯 + Contra 類（Contra 官方列台灣可收 USDC/PayPal/銀行）。
+Productized MongoDB / Data Pipeline Health Check, human-led, with AI accelerating diagnostic scripts and report delivery. Channels: direct outreach and Contra-like services (Contra officially lists Taiwan for USDC/PayPal/bank payments).
 
 ## Expected MVP
-SQLite + CLI + 3 collectors + 每日 Markdown 報告 + 人工 approve（~2–3 天）。無 dashboard、無 multi-agent。
+SQLite + CLI + three collectors + daily Markdown report + manual approve (approximately 2–3 days). No dashboard or multi-agent system.
 
 ## Required Human Involvement
-所有對外動作（帳號、提案、聯絡、合約、收款、報稅）全人工；驗證付款證據人工。
+All external actions (accounts, proposals, outreach, contracts, payments, tax filing) are entirely human-led; humans verify payment evidence.
 
 ## Main Risks
-雇主兼職/NDA（未知，必先查）、台灣稅務類別（服務在台執行可能屬台灣來源所得，需會計師）、組織政策禁止將客戶資料餵 AI、單一價格證據（兩個 anchor 相差 20 倍）、樣本小。
+Employer moonlighting/NDA (unknown, check first), Taiwan tax classification (services performed in Taiwan may be Taiwan-source income; consult an accountant), organizational policy prohibits feeding client data into AI, limited pricing evidence (two anchors differ by approximately 20×), and small samples.
 
 ## Priority
-- **P1** Productized DB/Data 服務　**P2** Data/DB freelancing（Contra 等）、AI agent 機會型案件　**P3** Python/API/RAG 接案
-- **Avoid for now**：OSS bounty、Micro-SaaS、Dev tool、Newsletter
+- **P1** Productized DB/Data services; **P2** Data/DB freelancing (Contra, etc.) and opportunistic AI agent projects; **P3** Python/API/RAG freelancing.
+- **Avoid for now:** OSS bounty, Micro-SaaS, Dev tool, Newsletter.
 
-## 「要自動化多少才合理？」
-自動化到「發現→驗證輔助→評分→任務包」即止（~2–3 天工程）；之後半自動。全自動無證據支持，ROI 不如人工主導。
+## How Much Automation Is Justified?
+Stop at discovery → verification assistance → scoring → task package (approximately 2–3 days of engineering); use a semi-automated workflow thereafter. No evidence supports full automation; its ROI is less favorable than human-led work.
 
 ## Kill Criteria
-見 15。**升級為 GO 的條件**：30 天內拿到 ≥1 筆已入帳且可驗證的收入，且有效時薪高於用戶底線。
+See 15. **Upgrade to GO only if:** at least one verified payment is received within 30 days, and the effective hourly rate exceeds the user's floor.
 
-## 已知限制（誠實聲明）
-未達 brief 目標：bounty 20 筆（實得 28 筆詳查但 0 可行，屬 finding）；接案樣本 30 筆但僅 9 筆逐頁驗證、Upwork 等未取得；成本模型多為 UNKNOWN；build-DNA repo 未確認；以上結論需人工複核。
+## Known Limitations (Transparency Statement)
+Brief targets not met: 20 bounty samples (28 inspected, zero actionable, itself a finding); 30 freelance samples but only nine individually verified, with Upwork and others unavailable; most cost model entries UNKNOWN; build-DNA repo not confirmed. These conclusions require human review.
