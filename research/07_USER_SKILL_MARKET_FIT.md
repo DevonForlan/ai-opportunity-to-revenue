@@ -1,17 +1,17 @@
 # 07 User Skill × Market Fit
 
-> 評分為**定性判斷（1–5，5 最佳；Competition 5=競爭低）**，非量測數據。依據：05（Freelancer 抽樣 30 筆，多為低價）、04、02、Productized 服務公開價格。Upwork/Contra/Toptal 等需求量 **UNKNOWN**（403 / 未嘗試）。
+> Scores are **qualitative judgments (1–5, 5 is best; Competition 5 means low competition)**, not measured data. Basis: 05 (30 Freelancer samples, largely low-priced), 04, 02, and published productized service prices. Demand on Upwork/Contra/Toptal and similar platforms is **UNKNOWN** (403 / not attempted).
 
 | Skill | Market Demand | Typical Budget | Competition | AI Leverage | User Fit | Priority |
 |---|---:|---|---:|---:|---:|---|
-| MongoDB（health check / upgrade / 調校） | UNKNOWN（有公開付費服務：Percona 審計起價 $11,400、AVP $490，VERIFIED） | 高（顧問型） | 3 | 3（診斷腳本化，判斷仍需人） | 5 | **P1** |
-| Database Migration | UNKNOWN | UNKNOWN | 3 | 4 | 5 | P1–P2（與 MongoDB 綁成同一服務線） |
-| Data Engineering / ETL / Pipeline | 部分驗證（Freelancer 有案，價格偏低 $4–50/hr） | 低–中 | 2 | 4 | 5 | P2 |
-| Kafka | 部分驗證（Confluent 論壇 1 筆 $90/hr，2026-04，已過 60 天） | 中–高但案少 | 4 | 3 | 5 | P2（利基） |
-| Python Automation | 高量但低價（Freelancer） | 低 | 1 | 5 | 5 | P3（紅海，易被壓價） |
-| API Integration | 有量 | 低–中 | 2 | 5 | 5 | P3 |
-| AI Agent / Claude | 少量高價離群（1 筆 $5–10k） | 不穩定 | 2 | 5 | 5 | P2（機會型，非主力） |
-| RAG | 有量；Fiverr 價 UNVERIFIED | 低–中 | 1 | 5 | 4 | P3 |
+| MongoDB (health checks / upgrades / tuning) | UNKNOWN (published paid services: Percona audit from $11,400, AVP $490, VERIFIED) | High (consulting) | 3 | 3 (scriptable diagnostics, human judgment still required) | 5 | **P1** |
+| Database Migration | UNKNOWN | UNKNOWN | 3 | 4 | 5 | P1–P2 (bundle with MongoDB as one service line) |
+| Data Engineering / ETL / Pipeline | Partially verified (Freelancer listings, low prices $4–50/hr) | Low–medium | 2 | 4 | 5 | P2 |
+| Kafka | Partially verified (one Confluent forum listing at $90/hr, 2026-04, over 60 days old) | Medium–high, few listings | 4 | 3 | 5 | P2 (niche) |
+| Python Automation | High volume, low prices (Freelancer) | Low | 1 | 5 | 5 | P3 (crowded market, price pressure) |
+| API Integration | Listings exist | Low–medium | 2 | 5 | 5 | P3 |
+| AI Agent / Claude | Few high-priced outliers (one $5–10k listing) | Unstable | 2 | 5 | 5 | P2 (opportunistic, not core) |
+| RAG | Listings exist; Fiverr prices UNVERIFIED | Low–medium | 1 | 5 | 4 | P3 |
 | MCP | UNKNOWN | UNKNOWN | UNKNOWN | 5 | 4 | UNKNOWN |
 
-**結論**：AI 並非 ROI 最高處。AI Leverage 高的領域（Python 自動化、RAG、API）同時競爭最高、價格最低；用戶稀缺的深度技能（MongoDB/Kafka/DB migration）競爭較低、單價較高、公開有人買。**直接偏向 DB/Data 顧問型服務，AI 當作降低交付工時的工具**。限制：此判斷基於小樣本與定性評分，需以 30 天實驗驗證。
+**Conclusion:** AI is not necessarily the highest-ROI area. High-AI-leverage areas (Python automation, RAG, APIs) also have the highest competition and lowest prices. The user's scarce deep skills (MongoDB/Kafka/DB migration) face lower competition, command higher prices, and have public evidence of paid offerings. **Favor DB/Data consulting services, using AI to reduce delivery hours.** Limitation: this assessment relies on small samples and qualitative scoring and must be validated through a 30-day experiment.
