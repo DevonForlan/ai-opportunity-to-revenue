@@ -1,47 +1,47 @@
 # CURRENT_STATUS
 
 - **Project**: ai-opportunity-to-revenue
-- **Current Phase**: Phase 0 — Evidence-first Research（初版完成，待人工複核）
-- **Current Status**: 文件 01–17 已產出並已 push 至 private repo DevonForlan/ai-opportunity-to-revenue；雲端 ChatOps 架構已建立（待設定 Secret 後實測）
+- **Current Phase**: Phase 0 — Evidence-first Research (initial version complete, pending human review)
+- **Current Status**: Documents 01–17 produced and pushed to DevonForlan/ai-opportunity-to-revenue, which was private at the time of this status report; cloud ChatOps architecture established (live testing pending Secret setup).
 - **Last Updated**: 2026-11-11
 
 ## Completed
-01–17 全部文件、research/data/*.csv、research/_sources/*；Source Log 已合併（16）。
+All documents 01–17, research/data/*.csv, research/_sources/*; Source Log consolidated (16).
 
 ## In Progress
-無。
+None.
 
 ## Pending
-- 人工複核（尤其 04/05 樣本、06 稅務）
-- 補查：官方成本價（09 多為 UNKNOWN）、Upwork/Fiverr 內容與 ToS、Contra/Toptal/Arc/Lemon.io 樣本、build-DNA 正確 repo、PCC 標案 API 實測
+- Human review, especially samples 04/05 and tax 06.
+- Additional checks: official costs (09 mostly UNKNOWN), Upwork/Fiverr content and ToS, Contra/Toptal/Arc/Lemon.io samples, correct build-DNA repo, and live PCC procurement API testing.
 
 ## Key Findings
-- OSS bounty：28 個詳查 0 個可行；最高 Fit 48/100；Algora 實質萎縮（正式關閉 UNKNOWN）
-- Freelancer 樣本多為低價（$4–50/hr）；Upwork 403
-- 有公開付費證據的方向：標準化 DB 審計（Percona 起價 $11,400；AVP $490，VERIFIED；個人可成交價 UNKNOWN）
-- radar 可部分 reuse（MIT），TIP 無程式/價格為推測，idea-hunt 只取 workflow，Shipwright 只參考
-- Taiwan：Polar、Contra 官方列台灣；Stripe 自開帳號 UNVERIFIED
+- OSS bounty: 28 inspected, zero actionable; highest Fit 48/100; Algora has materially declined (formal closure UNKNOWN).
+- Freelancer samples are largely low-priced ($4–50/hr); Upwork 403.
+- Route with public paid offerings: standardized DB audit (Percona starts at $11,400; AVP $490, VERIFIED; achievable individual price UNKNOWN).
+- radar partially reusable (MIT); TIP has no code and prices are guesses; idea-hunt workflow only; Shipwright reference only.
+- Taiwan: Polar and Contra officially list Taiwan; independent Stripe account UNVERIFIED.
 
 ## Important Risks
-雇主兼職/NDA（未知）、台灣稅務類別、組織政策禁止客戶資料入 AI、平台 ToS 自動化（UNVERIFIED）、樣本小。
+Employer moonlighting/NDA (unknown), Taiwan tax classification, organizational prohibition on feeding client data to AI, platform automation ToS (UNVERIFIED), and small samples.
 
 ## Blockers
-- 需使用者在 GitHub UI 設定 `CLAUDE_CODE_OAUTH_TOKEN` secret 與「Allow Actions to create PRs」（見 docs/CHATOPS_SETUP.md）；端到端尚未驗證
+- User must set the `CLAUDE_CODE_OAUTH_TOKEN` secret and "Allow Actions to create PRs" in GitHub UI (see docs/CHATOPS_SETUP.md); end-to-end testing not yet verified.
 
 ## Unknowns
-成本實價、P_accept/P_pay、個人顧問可成交價、Upwork/Fiverr 市場、build-DNA（候選：Sudiddii/build-DNA，未確認）。
+Actual costs, P_accept/P_pay, achievable individual consulting prices, Upwork/Fiverr market, and build-DNA (candidate: Sudiddii/build-DNA, unconfirmed).
 
 ## Open Questions
-2. build-DNA 的正確 owner/repo？
-3. 雇主兼職規定？
+2. Correct owner/repo for build-DNA?
+3. Employer moonlighting rules?
 
 ## Current Recommendation
-**CONDITIONAL GO**：Hybrid 半自動系統，P1 = Productized MongoDB/Data 健檢服務（人主導）；Avoid = OSS bounty、Micro-SaaS、Dev tool、Newsletter。見 17。
+**CONDITIONAL GO:** Hybrid semi-automated system, P1 = productized MongoDB/Data health check service (human-led); Avoid = OSS bounty, Micro-SaaS, Dev tool, Newsletter. See 17.
 
 ## Next Actions
-1. 使用者複核並回答 Open Questions
-2. 完成 Day-0 前置（雇主政策、稅務、收款）
-3. 通過後依 15 啟動 7 天 MVP
+1. User reviews and answers Open Questions.
+2. Complete Day-0 prerequisites (employer policy, tax, payments).
+3. If passed, start the seven-day MVP as described in 15.
 
-## Cloud Architecture（2026-11-14）
-改為 anthropics/claude-code-action + `CLAUDE_CODE_OAUTH_TOKEN`（取代 gh-aw，PR 待 merge）；Control Issue #2 ChatOps；work job 無 push 權，guard 步驟 push `agent/*` 分支並開 draft PR。詳見 docs/CHATOPS_SETUP.md。
+## Cloud Architecture (2026-11-14)
+Changed to anthropics/claude-code-action + `CLAUDE_CODE_OAUTH_TOKEN` (replacing gh-aw; PR pending merge). Control Issue #2 ChatOps; work job has no push permission; guard step pushes `agent/*` branches and opens draft PRs. See docs/CHATOPS_SETUP.md.
